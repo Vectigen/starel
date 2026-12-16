@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "panels": {
+    "single_star": {
+      "single": {
+        "n": 1152,
+        "accepted": 982,
+        "accepted_covered": 881,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444,
+        "accepted_miss_rate": 0.0876736111111111,
+        "mean_absolute_error_k": 31.542532770531434,
+        "average_width_k": 45.052083333333336,
+        "passes": true,
+        "crps_k": 25.59493656626838,
+        "draws_passing": 23
+      },
+      "mixture": {
+        "n": 1152,
+        "accepted": 913,
+        "accepted_covered": 826,
+        "acceptance": 0.7925347222222222,
+        "conditional_coverage": 0.904709748083242,
+        "joint_yield": 0.7170138888888888,
+        "accepted_miss_rate": 0.07552083333333333,
+        "mean_absolute_error_k": 47.50429910190465,
+        "average_width_k": 93.92361111111111,
+        "passes": true,
+        "crps_k": 33.9575220545509,
+        "draws_passing": 22
+      },
+      "widen": {
+        "n": 1152,
+        "accepted": 981,
+        "accepted_covered": 914,
+        "acceptance": 0.8515625,
+        "conditional_coverage": 0.9317023445463812,
+        "joint_yield": 0.7934027777777778,
+        "accepted_miss_rate": 0.058159722222222224,
+        "mean_absolute_error_k": 31.542532770531434,
+        "average_width_k": 129.16666666666666,
+        "passes": true,
+        "crps_k": 25.59493656626838,
+        "draws_passing": 28
+      }
+    },
+    "blend": {
+      "single": {
+        "n": 1152,
+        "accepted": 925,
+        "accepted_covered": 477,
+        "acceptance": 0.8029513888888888,
+        "conditional_coverage": 0.5156756756756756,
+        "joint_yield": 0.4140625,
+        "accepted_miss_rate": 0.3888888888888889,
+        "mean_absolute_error_k": 64.02929672076837,
+        "average_width_k": 43.142361111111114,
+        "passes": false,
+        "crps_k": 57.29678536416878,
+        "draws_passing": 0
+      },
+      "mixture": {
+        "n": 1152,
+        "accepted": 885,
+        "accepted_covered": 808,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888,
+        "accepted_miss_rate": 0.06684027777777778,
+        "mean_absolute_error_k": 46.69256318686223,
+        "average_width_k": 105.64236111111111,
+        "passes": true,
+        "crps_k": 35.92029115347188,
+        "draws_passing": 20
+      },
+      "widen": {
+        "n": 1152,
+        "accepted": 925,
+        "accepted_covered": 913,
+        "acceptance": 0.8029513888888888,
+        "conditional_coverage": 0.987027027027027,
+        "joint_yield": 0.7925347222222222,
+        "accepted_miss_rate": 0.010416666666666666,
+        "mean_absolute_error_k": 64.02929672076837,
+        "average_width_k": 134.375,
+        "passes": true,
+        "crps_k": 57.29678536416878,
+        "draws_passing": 29
+      }
+    }
+  },
+  "criteria": {
+    "blend_error_decreased": true,
+    "blend_crps_decreased": true,
+    "blend_beats_both_yields": false,
+    "single_mae_budget": false,
+    "single_yield_budget": false,
+    "blend_floors": true,
+    "single_floors": true
+  },
+  "all_criteria_met": false,
+  "inputs": {
+    "protocol_sha256": "1b356c44310a43d169bfeb28be1fdbd3ba5dc5d42cd90d0054fee89dd7e3d020",
+    "preparation_record_sha256": "a1d11a3f5f2592616f8932c1c42cf510e10f714e0604a6eba17fe2fe84484b37",
+    "manifest_sha256": "5b27266454916ed3be4ec175e7689431ce1b8754aee0be7ad74cb46eb07a1698",
+    "canonical_grid_sha256": "ece152e796209f8a05803068c0f1849735d15d4e4f1224e74da265b209fdf51b",
+    "bobcat_sha256": "2198426d1ca0e410fda7b63c3b7f45f3890a8d9f2fcf0a3a1e36e14185283ca5",
+    "design_sha256": "5a81efa18b6a428da9a4bcff90b6fb065241d37703c0c820bfe3406ec3fba45b"
+  },
+  "table_sha256": {
+    "decisions.csv": "211898dd250a6903d3ed36349a48b0bc36e57484b4b953988aa5996d469927d2",
+    "changes.csv": "1402cd3325099637af08307030679acb5b6acee1df56f29338ecb98ac8cfb08a"
+  }
+}
