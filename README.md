@@ -40,11 +40,13 @@ exercise the accept path; it is invalid as general RCTE qualification. An earlie
 demo that omitted boundary abstention from validation is retained as invalidated
 development evidence, not as a research acceptance.
 
-The next fresh test is a [prospective Sonora Diamondback cloud-omission
-challenge](docs/sonora-photometry-protocol.md). Its CC-BY-4.0 source identities,
-small bounded ingestion path, physical-coordinate partitions, synthetic noise and
-gates are frozen before inference. No Sonora reliability result has been run or
-claimed.
+The [frozen Sonora Diamondback cloud challenge](examples/results/sonora-photometry-evaluation/README.md)
+**failed**. A temperature estimator restricted to cloud-free models accepted
+42 of 48 cloud-free validation states and covered 36 of those 42. On the 240
+cloudy counterparts it accepted 77 and covered 52 of the 77. Both cloudy
+rates fell below the [protocol](docs/sonora-photometry-protocol.md) floors.
+These synthetic 16-band measurements have one fixed noise realization. The
+original preparation record describes an earlier stage of that experiment.
 
 The first controlled experiment uses **synthetic observations and known synthetic labels**, with its
 grid, error scale and target shape anchored to hashed public WASP-39b PRISM assets.
