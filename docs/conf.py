@@ -15,3 +15,16 @@ autodoc_typehints = "description"
 napoleon_google_docstring = False
 napoleon_numpy_docstring = True
 myst_enable_extensions = ["colon_fence"]
+
+
+def _link_archived_result(app, docname, source):
+    """Resolve a record outside the Sphinx tree without editing frozen designs."""
+    if docname in {"cross-grid-protocol", "sonora-photometry-protocol"}:
+        path = "examples/results/sonora-photometry-evaluation/README.md"
+        commit = "c18347f1ef22a9bece6b1e1d14d04f0de0115aef"
+        url = f"https://github.com/Vectigen/tierra-plus/blob/{commit}/{path}"
+        source[0] = source[0].replace(f"](../{path})", f"]({url})")
+
+
+def setup(app):
+    app.connect("source-read", _link_archived_result)
