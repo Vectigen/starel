@@ -1,5 +1,17 @@
 # Research promotion gates
 
+## Controlled photometry and optical tests
+
+The [five-stage study](RESEARCH.md) identifies a useful simulated regime at
+known position angle and stable response. The stationary control, changed
+response and random-axis results bound the claim. Validation requires a
+measured calibration budget, blind comparison against a receiver optimized
+at equal elapsed time and independent component temperatures. A new
+architecture should beat the cheap directional widening rule on joint yield
+and account for its cost in point accuracy and interval width.
+
+## Original spectral experiments
+
 The active question is [causal reliability of spectral inverse models](docs/causal-reliability-protocol.md).
 Its first experiment is a controlled synthetic problem with a public spectral shape.
 Passing software tests or reproducing that experiment does not clear any of the

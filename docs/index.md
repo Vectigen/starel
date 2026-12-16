@@ -27,6 +27,11 @@ physical-grid-protocol
 spectral-adequacy-diagnosis
 reliability-audit
 sonora-photometry-protocol
+cross-grid-protocol
+blend-transfer-protocol
+probe-design
+receiver-stress-design
+rotation-design
 theory/index
 tutorials/index
 api/index
