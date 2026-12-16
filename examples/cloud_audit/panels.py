@@ -64,3 +64,33 @@ def load_library(dataset: Path) -> Library:
         )
     )
     return Library(data["magnitudes"][:, cols], coords, hashes)
+
+
+def blend_magnitudes(primary: Array, secondary: Array, j_fraction: float = 0.25) -> Array:
+    """Sum two objects in flux after fixing the secondary's fraction in J."""
+    if not 0 < j_fraction < 1:
+        raise ValueError("Secondary fraction must be strictly between zero and one")
+    if primary.ndim != 2 or primary.shape != secondary.shape or primary.shape[1] != len(BANDS):
+        raise ValueError("Expected equal 14-band matrices")
+    if not np.isfinite(primary).all() or not np.isfinite(secondary).all():
+        raise ValueError("Nonfinite magnitudes")
+    idx = BANDS.index("J")
+    delta = secondary - primary
+    # Form log(F2/F1), then add F1. The grey normalization cancels.
+    ratio = np.log(j_fraction / (1 - j_fraction)) - 0.4 * np.log(10) * (delta - delta[:, [idx]])
+    return primary - 2.5 / np.log(10) * np.logaddexp(0.0, ratio)
+
+
+def challenge_panels(lib: Library, bobcat: Array) -> dict[str, tuple[Array, NDArray[np.int64]]]:
+    """Attach row indices to share draws across every version of a coordinate."""
+    ids = np.arange(len(COORDS), dtype=np.int64)
+    clear = lib.panel(1000, 0)
+    if bobcat.shape != clear.shape or not np.isfinite(bobcat).all():
+        raise ValueError("Invalid Bobcat test panel")
+    panels = {"clear": (clear, ids), "bobcat": (bobcat, ids)}
+    for setting in CLOUDS[1:]:
+        panels[f"cloud_{setting}"] = (lib.panel(1000, setting), ids)
+    warm = ids[LABELS >= 1200]
+    cool = np.array([COORDS.index((COORDS[i][0] - 300, COORDS[i][1])) for i in warm])
+    panels["blend"] = (blend_magnitudes(clear[warm], clear[cool]), warm)
+    return panels

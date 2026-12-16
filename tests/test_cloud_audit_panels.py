@@ -24,3 +24,22 @@ def test_join_survives_scrambling_and_holds_out_gravity():
         assert set(bank[5, :, 0]) == {1400}
     with pytest.raises(ValueError, match="duplicated"):
         Library(lib.magnitudes, lib.coordinates[1:] + lib.coordinates[-1:], {})
+
+
+def test_blend_is_in_flux_and_invariant_to_secondary_normalization():
+    from examples.cloud_audit.panels import blend_magnitudes, challenge_panels
+
+    lib = mock_library()
+    rng = np.random.default_rng(71)
+    a, b = rng.normal(14, 2, (2, 48, 14))
+    mixed = blend_magnitudes(a, b)
+    x, y = 10 ** (-0.4 * a), 10 ** (-0.4 * b)
+    expected = x + y * (x[:, [1]] / y[:, [1]]) / 3
+    np.testing.assert_allclose(10 ** (-0.4 * mixed), expected, rtol=1e-12, atol=0.0)
+    np.testing.assert_allclose(blend_magnitudes(a, b + 7), mixed)
+    panels = challenge_panels(lib, b)
+    assert len(panels) == 8
+    assert panels["blend"][1].tolist() == list(range(9, 48))
+    for fraction in (0, 1, np.nan):
+        with pytest.raises(ValueError):
+            blend_magnitudes(a, b, fraction)
