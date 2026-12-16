@@ -34,3 +34,31 @@ def test_null_is_conservative_at_fixed_margins():
 def test_unsupported_photon_counts(bad):
     with pytest.raises(ValueError):
         conditional_tail(bad)
+
+
+def test_line_conditional_by_exhausting_small_count_tables():
+    from itertools import product
+    from math import factorial, prod
+
+    from tierra_plus.diagnostics.optical import shape_tail
+
+    y = (3, 0, 6, 0)
+    gains = (1, 2, 3, 4)
+
+    def moments(v):
+        return tuple(sum(x * i**k for i, x in enumerate(v)) for k in (0, 1, 2))
+
+    candidates = [
+        v for v in product(range(10), repeat=4) if sum(v) == 9 and moments(v) == moments(y)
+    ]
+    assert len(candidates) == 3
+    w = [
+        prod(Fraction(g**c, factorial(c)) for c, g in zip(v, gains, strict=True))
+        for v in candidates
+    ]
+    expected = min(1.0, 2 * float(w[candidates.index(y)] / sum(w)))
+    assert shape_tail(y, gains) == pytest.approx(expected)
+    assert shape_tail(y[::-1], gains[::-1]) == pytest.approx(expected)
+    assert shape_tail([0] * 4, gains) == 1
+    with pytest.raises(ValueError):
+        shape_tail(y, [1, 0, 1, 1])
