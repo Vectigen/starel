@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from math import erfc, isfinite, sqrt
+
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
@@ -34,3 +36,39 @@ def whiten_colours(magnitudes: ArrayLike, covariance: ArrayLike) -> NDArray[np.f
     if not np.isfinite(result).all():
         raise ValueError("Nonfinite whitened contrasts")
     return np.asarray(result, dtype=np.float64)
+
+
+def best_pair_coverage(distance: float, acceptance: float) -> float:
+    """Maximum conditional accuracy at a specified nonzero acceptance rate.
+
+    Assumes two equally likely means and common Gaussian covariance. The
+    distance is in whitened coordinates. This also bounds conditional
+    interval coverage when no admissible interval contains both labels.
+    """
+    if not isfinite(distance) or distance < 0:
+        raise ValueError("Distance must be finite and nonnegative")
+    if not 0 < acceptance <= 1:
+        raise ValueError("Acceptance must be in (0, 1]")
+    if distance == 0:
+        return 0.5
+    half = distance / 2
+    if acceptance == 1:
+        return 0.5 * erfc(-half / sqrt(2))
+    if half >= 10:  # Upper bound on the error is below float64 resolution.
+        return 1.0
+
+    def tail(x: float) -> float:
+        return 0.5 * erfc(x / sqrt(2))
+
+    # Projection centred at the midpoint has distribution N(±half, 1).
+    # Accept exactly the two outer tails. Their total falls monotonically.
+    lo, hi = 0.0, half + 40.0
+    for _ in range(80):
+        cut = (lo + hi) / 2
+        if tail(cut - half) + tail(cut + half) > acceptance:
+            lo = cut
+        else:
+            hi = cut
+    correct = tail(lo - half)
+    wrong = tail(lo + half)
+    return correct / (correct + wrong)

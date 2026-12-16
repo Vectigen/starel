@@ -29,3 +29,28 @@ def test_gls_distance_agrees_with_profiled_grey_shift():
 def test_bad_covariance_fails_closed(bad):
     with pytest.raises(ValueError):
         whiten_colours([[1.0, -2.0]], bad)
+
+
+def test_selective_limit_and_unconditional_bayes_error():
+    from statistics import NormalDist
+
+    from tierra_plus.diagnostics.selective import best_pair_coverage as bound
+
+    assert bound(0, 0.1) == 0.5
+    assert bound(2, 1) == pytest.approx(NormalDist().cdf(1))
+    assert bound(1, 1) < bound(1, 0.7) < bound(1, 0.3) < bound(2, 0.3)
+    assert bound(100, 0.2) == 1.0
+    for d, a in ((-1, 1), (0, 0), (1, 2), (float("nan"), 0.5), (1, float("nan"))):
+        with pytest.raises(ValueError):
+            bound(d, a)
+
+
+def test_selective_limit_against_a_blind_gaussian_simulation():
+    from tierra_plus.diagnostics.selective import best_pair_coverage
+
+    rng = np.random.default_rng(78)
+    labels = rng.choice([-1, 1], size=100000)
+    projected = 0.77 * labels + rng.normal(size=len(labels))
+    selected = np.abs(projected) >= np.quantile(abs(projected), 0.30)
+    observed = np.mean(np.sign(projected[selected]) == labels[selected])
+    assert observed == pytest.approx(best_pair_coverage(1.54, 0.70), abs=0.005)
