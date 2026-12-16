@@ -43,7 +43,9 @@ def _log_weights(t: tuple[int, int, int, int], k: IntArray) -> FloatArray:
     return -(f[k] + f[r - k] + f[c - k] + f[n - r - c + k])
 
 
-def conditional_tail(target: ArrayLike, reference: ArrayLike | None = None) -> float:
+def conditional_tail(
+    target: ArrayLike, reference: ArrayLike | None = None, *, log_odds_bound: float = 0.0
+) -> float:
     """Return the inclusive upper tail for excess axial light.
 
     Counts are ordered (+x,+y,-y,-x). With a reference, condition on both
@@ -51,7 +53,13 @@ def conditional_tail(target: ArrayLike, reference: ArrayLike | None = None) -> f
     a common odds ratio for independent Poisson tables. Without a reference
     the null assumes unit odds. Arbitrary offsets or additive background
     outside that null invalidate its false-alarm guarantee.
+
+    log_odds_bound is an upper limit on the true null log odds ratio
+    difference (target minus reference), or on target log odds when no
+    reference is used. A nonnegative guard gives a conservative upper tail.
     """
+    if not 0 <= log_odds_bound <= 700:
+        raise ValueError("Use a finite log odds allowance in [0, 700]")
     t = _table(target)
     low, high = _support(t)
     if reference is not None:
@@ -65,6 +73,8 @@ def conditional_tail(target: ArrayLike, reference: ArrayLike | None = None) -> f
     else:
         k = np.arange(low, high + 1, dtype=np.int64)
         logs = _log_weights(t, k)
+    if log_odds_bound:
+        logs = logs + (k - t[0]) * log_odds_bound
     weight = np.exp(logs - logs.max())
     return min(1.0, float(weight[t[0] - low :].sum() / weight.sum()))
 

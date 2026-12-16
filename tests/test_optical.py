@@ -62,3 +62,19 @@ def test_line_conditional_by_exhausting_small_count_tables():
     assert shape_tail([0] * 4, gains) == 1
     with pytest.raises(ValueError):
         shape_tail(y, [1, 0, 1, 1])
+
+
+def test_worst_case_tilt_by_independent_exact_enumeration():
+    from math import log
+
+    # Null odds ratio differential is at most two. For fixed margins
+    # the upper-left count weights are proportional to C(6,k)^4 2^k.
+    w = [comb(6, k) ** 4 * 2**k for k in range(7)]
+    for k in range(7):
+        x = [k, 6 - k, 6 - k, k]
+        y = [6 - k, k, k, 6 - k]
+        p = conditional_tail(x, y, log_odds_bound=log(2))
+        assert p == pytest.approx(sum(w[k:]) / sum(w))
+        assert p >= conditional_tail(x, y) - 1e-14
+    with pytest.raises(ValueError):
+        conditional_tail(x, y, log_odds_bound=-1)
