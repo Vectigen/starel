@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="502" viewBox="0 0 1060 502" role="img" aria-labelledby="title desc">
+<title id="title">Paired field rotation in synthetic photometry</title>
+<desc id="desc">The aligned case triggers on all blends. A changed response triggers on most single stars. Full counts are in the results table.</desc>
+<rect width="1060" height="502" fill="#f6f6f1"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#142e40">
+<text x="32" y="37" fill="#096b66" font-size="15" font-weight="700" text-anchor="start">TIERRA+     /     SIMULATED J-BAND OBSERVATIONS</text>
+<text x="32" y="81" fill="#142e40" font-size="33" font-weight="700" text-anchor="start">When does a second orientation reveal a companion?</text>
+<text x="32" y="114" fill="#142e40" font-size="19" font-weight="400" text-anchor="start">Each row tests the same 36 atmospheric states under 32 noise draws.</text>
+<text x="32" y="164" fill="#142e40" font-size="15" font-weight="700" text-anchor="start">MEASUREMENT</text>
+<text x="285" y="164" fill="#096b66" font-size="15" font-weight="700" text-anchor="start">BLENDS FLAGGED</text>
+<text x="590" y="164" fill="#a03a1a" font-size="15" font-weight="700" text-anchor="start">SINGLES FLAGGED</text>
+<text x="1025" y="164" fill="#142e40" font-size="15" font-weight="700" text-anchor="end">BLEND ERROR</text>
+<path d="M32 178H1026" stroke="#c6cfc9"/>
+<text x="32" y="210" fill="#142e40" font-size="20" font-weight="400" text-anchor="start">Stationary</text>
+<rect x="285" y="195" width="180.000" height="14" fill="#dce3df"/>
+<rect x="285" y="195" width="0.312" height="14" fill="#097975"/>
+<text x="547" y="210" fill="#097975" font-size="19" font-weight="700" text-anchor="end">0.2%</text>
+<rect x="590" y="195" width="180.000" height="14" fill="#dce3df"/>
+<rect x="590" y="195" width="0.469" height="14" fill="#bd4b24"/>
+<text x="852" y="210" fill="#bd4b24" font-size="19" font-weight="700" text-anchor="end">0.3%</text>
+<text x="1025" y="210" fill="#142e40" font-size="20" font-weight="400" text-anchor="end">64.0 K</text>
+<path d="M32 229H1026" stroke="#c6cfc9"/>
+<text x="32" y="261" fill="#142e40" font-size="20" font-weight="700" text-anchor="start">Rotated, aligned</text>
+<rect x="285" y="246" width="180.000" height="14" fill="#dce3df"/>
+<rect x="285" y="246" width="180.000" height="14" fill="#097975"/>
+<text x="547" y="261" fill="#097975" font-size="19" font-weight="700" text-anchor="end">100.0%</text>
+<rect x="590" y="246" width="180.000" height="14" fill="#dce3df"/>
+<rect x="590" y="246" width="0.469" height="14" fill="#bd4b24"/>
+<text x="852" y="261" fill="#bd4b24" font-size="19" font-weight="700" text-anchor="end">0.3%</text>
+<text x="1025" y="261" fill="#142e40" font-size="20" font-weight="400" text-anchor="end">46.7 K</text>
+<path d="M32 280H1026" stroke="#c6cfc9"/>
+<text x="32" y="312" fill="#142e40" font-size="20" font-weight="400" text-anchor="start">Half separation</text>
+<rect x="285" y="297" width="180.000" height="14" fill="#dce3df"/>
+<rect x="285" y="297" width="116.250" height="14" fill="#097975"/>
+<text x="547" y="312" fill="#097975" font-size="19" font-weight="700" text-anchor="end">64.6%</text>
+<rect x="590" y="297" width="180.000" height="14" fill="#dce3df"/>
+<rect x="590" y="297" width="0.000" height="14" fill="#bd4b24"/>
+<text x="852" y="312" fill="#bd4b24" font-size="19" font-weight="700" text-anchor="end">0.0%</text>
+<text x="1025" y="312" fill="#142e40" font-size="20" font-weight="400" text-anchor="end">52.3 K</text>
+<path d="M32 331H1026" stroke="#c6cfc9"/>
+<text x="32" y="363" fill="#142e40" font-size="20" font-weight="400" text-anchor="start">Unknown direction</text>
+<rect x="285" y="348" width="180.000" height="14" fill="#dce3df"/>
+<rect x="285" y="348" width="71.719" height="14" fill="#097975"/>
+<text x="547" y="363" fill="#097975" font-size="19" font-weight="700" text-anchor="end">39.8%</text>
+<rect x="590" y="348" width="180.000" height="14" fill="#dce3df"/>
+<rect x="590" y="348" width="0.156" height="14" fill="#bd4b24"/>
+<text x="852" y="363" fill="#bd4b24" font-size="19" font-weight="700" text-anchor="end">0.1%</text>
+<text x="1025" y="363" fill="#142e40" font-size="20" font-weight="400" text-anchor="end">55.7 K</text>
+<path d="M32 382H1026" stroke="#c6cfc9"/>
+<text x="32" y="414" fill="#142e40" font-size="20" font-weight="400" text-anchor="start">Response changed</text>
+<rect x="285" y="399" width="180.000" height="14" fill="#dce3df"/>
+<rect x="285" y="399" width="180.000" height="14" fill="#097975"/>
+<text x="547" y="414" fill="#097975" font-size="19" font-weight="700" text-anchor="end">100.0%</text>
+<rect x="590" y="399" width="180.000" height="14" fill="#dce3df"/>
+<rect x="590" y="399" width="173.750" height="14" fill="#bd4b24"/>
+<text x="852" y="414" fill="#bd4b24" font-size="19" font-weight="700" text-anchor="end">96.5%</text>
+<text x="1025" y="414" fill="#142e40" font-size="20" font-weight="400" text-anchor="end">46.7 K</text>
+<text x="32" y="456" fill="#142e40" font-size="17" font-weight="400" text-anchor="start">A flag selects the companion model. For a single star, that flag is a false alarm.</text>
+<text x="32" y="482" fill="#142e40" font-size="17" font-weight="400" text-anchor="start">Error is the mean absolute difference from the primary temperature over all blends.</text>
+</g></svg>
