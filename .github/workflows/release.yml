@@ -22,6 +22,8 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - name: Build package
         run: uv build
+      - name: Verify source distribution contents
+        run: python scripts/check_source_archive.py dist/*.tar.gz
       - name: Preserve the built distributions
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:

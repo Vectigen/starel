@@ -95,3 +95,11 @@ skip_covered = false
 
 [tool.hatch.build.targets.wheel.force-include]
 "data/public" = "tierra_plus/data/public"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "src", "data/public", "tests", "examples", "scripts", "docs",
+  "README.md", "RESEARCH.md", "CHANGELOG.md", "CITATION.cff", "LICENSE",
+  "Makefile", "pyproject.toml", "VERSION", "uv.lock",
+]
+exclude = ["docs/_build", "**/__pycache__", "**/*.pyc"]
