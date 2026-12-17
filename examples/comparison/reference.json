@@ -1,0 +1,439 @@
+{
+  "decisions_sha256": "211898dd250a6903d3ed36349a48b0bc36e57484b4b953988aa5996d469927d2",
+  "photons_sha256": "00aa519e558864051c9fc71069344ba2db4c4c5ba61eb7faa4e09261a2816c9f",
+  "comparisons": [
+    {
+      "schema": "tierra.paired.v1",
+      "sha256": "3fd20fdfea938ffd2cb2a10e0899d3ee7a97b8f61fbc82b86b65ce031742e12a",
+      "unit": "K",
+      "panels": [
+        "single_star",
+        "blend"
+      ],
+      "fraction": 0.5,
+      "states": 36,
+      "draws": 32,
+      "rows": 27648,
+      "baseline": {
+        "name": "single",
+        "endpoints": [
+          {
+            "mae": 31.542532770531434,
+            "yield": 0.7647569444444444,
+            "miss": 0.0876736111111111,
+            "acceptance": 0.8524305555555556,
+            "width": 45.052083333333336,
+            "conditional_coverage": 0.8971486761710794
+          },
+          {
+            "mae": 64.02929672076837,
+            "yield": 0.4140625,
+            "miss": 0.3888888888888889,
+            "acceptance": 0.8029513888888888,
+            "width": 43.142361111111114,
+            "conditional_coverage": 0.5156756756756757
+          }
+        ],
+        "mixed": {
+          "mae": 47.785914745649904,
+          "yield": 0.5894097222222222,
+          "miss": 0.23828125,
+          "acceptance": 0.8276909722222222,
+          "width": 44.09722222222223,
+          "conditional_coverage": 0.7121132669113791
+        }
+      },
+      "candidate": {
+        "name": "mixture",
+        "endpoints": [
+          {
+            "mae": 47.50429910190465,
+            "yield": 0.7170138888888888,
+            "miss": 0.07552083333333333,
+            "acceptance": 0.7925347222222222,
+            "width": 93.92361111111111,
+            "conditional_coverage": 0.904709748083242
+          },
+          {
+            "mae": 46.69256318686223,
+            "yield": 0.7013888888888888,
+            "miss": 0.06684027777777778,
+            "acceptance": 0.7682291666666666,
+            "width": 105.64236111111111,
+            "conditional_coverage": 0.9129943502824859
+          }
+        ],
+        "mixed": {
+          "mae": 47.09843114438344,
+          "yield": 0.7092013888888888,
+          "miss": 0.07118055555555555,
+          "acceptance": 0.7803819444444444,
+          "width": 99.78298611111111,
+          "conditional_coverage": 0.9087875417130145
+        }
+      },
+      "crossings": {
+        "mae": {
+          "kind": "crossing",
+          "fraction": 0.4793539167215366,
+          "deletion_range": [
+            0.43110285865457426,
+            0.5011509069394848
+          ],
+          "no_unique_root": 0
+        },
+        "yield": {
+          "kind": "crossing",
+          "fraction": 0.14248704663212436,
+          "deletion_range": [
+            0.11653116531165311,
+            0.16624685138539042
+          ],
+          "no_unique_root": 0
+        },
+        "miss": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "acceptance": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "width": {
+          "kind": "higher",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        }
+      }
+    },
+    {
+      "schema": "tierra.paired.v1",
+      "sha256": "3fd20fdfea938ffd2cb2a10e0899d3ee7a97b8f61fbc82b86b65ce031742e12a",
+      "unit": "K",
+      "panels": [
+        "single_star",
+        "blend"
+      ],
+      "fraction": 0.5,
+      "states": 36,
+      "draws": 32,
+      "rows": 27648,
+      "baseline": {
+        "name": "widen",
+        "endpoints": [
+          {
+            "mae": 31.542532770531434,
+            "yield": 0.7934027777777778,
+            "miss": 0.058159722222222224,
+            "acceptance": 0.8515625,
+            "width": 129.16666666666666,
+            "conditional_coverage": 0.9317023445463812
+          },
+          {
+            "mae": 64.02929672076837,
+            "yield": 0.7925347222222222,
+            "miss": 0.010416666666666666,
+            "acceptance": 0.8029513888888888,
+            "width": 134.375,
+            "conditional_coverage": 0.987027027027027
+          }
+        ],
+        "mixed": {
+          "mae": 47.785914745649904,
+          "yield": 0.79296875,
+          "miss": 0.03428819444444445,
+          "acceptance": 0.8272569444444444,
+          "width": 131.77083333333331,
+          "conditional_coverage": 0.9585519412381952
+        }
+      },
+      "candidate": {
+        "name": "mixture",
+        "endpoints": [
+          {
+            "mae": 47.50429910190465,
+            "yield": 0.7170138888888888,
+            "miss": 0.07552083333333333,
+            "acceptance": 0.7925347222222222,
+            "width": 93.92361111111111,
+            "conditional_coverage": 0.904709748083242
+          },
+          {
+            "mae": 46.69256318686223,
+            "yield": 0.7013888888888888,
+            "miss": 0.06684027777777778,
+            "acceptance": 0.7682291666666666,
+            "width": 105.64236111111111,
+            "conditional_coverage": 0.9129943502824859
+          }
+        ],
+        "mixed": {
+          "mae": 47.09843114438344,
+          "yield": 0.7092013888888888,
+          "miss": 0.07118055555555555,
+          "acceptance": 0.7803819444444444,
+          "width": 99.78298611111111,
+          "conditional_coverage": 0.9087875417130145
+        }
+      },
+      "crossings": {
+        "mae": {
+          "kind": "crossing",
+          "fraction": 0.4793539167215366,
+          "deletion_range": [
+            0.43110285865457426,
+            0.5011509069394848
+          ],
+          "no_unique_root": 0
+        },
+        "yield": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "miss": {
+          "kind": "higher",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "acceptance": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "width": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        }
+      }
+    },
+    {
+      "schema": "tierra.paired.v1",
+      "sha256": "3fd20fdfea938ffd2cb2a10e0899d3ee7a97b8f61fbc82b86b65ce031742e12a",
+      "unit": "K",
+      "panels": [
+        "single_star",
+        "blend"
+      ],
+      "fraction": 0.1,
+      "states": 36,
+      "draws": 32,
+      "rows": 27648,
+      "baseline": {
+        "name": "stationary",
+        "endpoints": [
+          {
+            "mae": 31.655816936435244,
+            "yield": 0.765625,
+            "miss": 0.0876736111111111,
+            "acceptance": 0.8532986111111112,
+            "width": 45.39930555555556,
+            "conditional_coverage": 0.8972533062054934
+          },
+          {
+            "mae": 64.02839142158429,
+            "yield": 0.4140625,
+            "miss": 0.3897569444444444,
+            "acceptance": 0.8038194444444444,
+            "width": 43.05555555555556,
+            "conditional_coverage": 0.5151187904967602
+          }
+        ],
+        "mixed": {
+          "mae": 34.89307438495015,
+          "yield": 0.73046875,
+          "miss": 0.11788194444444444,
+          "acceptance": 0.8483506944444446,
+          "width": 45.16493055555556,
+          "conditional_coverage": 0.8610457382584671
+        }
+      },
+      "candidate": {
+        "name": "pupil",
+        "endpoints": [
+          {
+            "mae": 31.478919562443576,
+            "yield": 0.765625,
+            "miss": 0.0859375,
+            "acceptance": 0.8515625,
+            "width": 45.39930555555556,
+            "conditional_coverage": 0.8990825688073395
+          },
+          {
+            "mae": 46.69256318686223,
+            "yield": 0.7013888888888888,
+            "miss": 0.06684027777777778,
+            "acceptance": 0.7682291666666666,
+            "width": 105.64236111111111,
+            "conditional_coverage": 0.9129943502824859
+          }
+        ],
+        "mixed": {
+          "mae": 33.00028392488544,
+          "yield": 0.7592013888888889,
+          "miss": 0.08402777777777778,
+          "acceptance": 0.8432291666666667,
+          "width": 51.423611111111114,
+          "conditional_coverage": 0.9003500102944204
+        }
+      },
+      "crossings": {
+        "mae": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "yield": {
+          "kind": "endpoint",
+          "fraction": 0.0,
+          "deletion_range": [
+            0.0,
+            0.003134796238244514
+          ],
+          "no_unique_root": 2
+        },
+        "miss": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "acceptance": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "width": {
+          "kind": "endpoint",
+          "fraction": 0.0,
+          "deletion_range": [
+            0.0,
+            0.002894356005788712
+          ],
+          "no_unique_root": 3
+        }
+      }
+    },
+    {
+      "schema": "tierra.paired.v1",
+      "sha256": "3fd20fdfea938ffd2cb2a10e0899d3ee7a97b8f61fbc82b86b65ce031742e12a",
+      "unit": "K",
+      "panels": [
+        "single_star",
+        "blend"
+      ],
+      "fraction": 0.1,
+      "states": 36,
+      "draws": 32,
+      "rows": 27648,
+      "baseline": {
+        "name": "single",
+        "endpoints": [
+          {
+            "mae": 31.542532770531434,
+            "yield": 0.7647569444444444,
+            "miss": 0.0876736111111111,
+            "acceptance": 0.8524305555555556,
+            "width": 45.052083333333336,
+            "conditional_coverage": 0.8971486761710794
+          },
+          {
+            "mae": 64.02929672076837,
+            "yield": 0.4140625,
+            "miss": 0.3888888888888889,
+            "acceptance": 0.8029513888888888,
+            "width": 43.142361111111114,
+            "conditional_coverage": 0.5156756756756757
+          }
+        ],
+        "mixed": {
+          "mae": 34.79120916555513,
+          "yield": 0.7296874999999999,
+          "miss": 0.11779513888888889,
+          "acceptance": 0.847482638888889,
+          "width": 44.861111111111114,
+          "conditional_coverage": 0.8610058383693535
+        }
+      },
+      "candidate": {
+        "name": "pupil",
+        "endpoints": [
+          {
+            "mae": 31.478919562443576,
+            "yield": 0.765625,
+            "miss": 0.0859375,
+            "acceptance": 0.8515625,
+            "width": 45.39930555555556,
+            "conditional_coverage": 0.8990825688073395
+          },
+          {
+            "mae": 46.69256318686223,
+            "yield": 0.7013888888888888,
+            "miss": 0.06684027777777778,
+            "acceptance": 0.7682291666666666,
+            "width": 105.64236111111111,
+            "conditional_coverage": 0.9129943502824859
+          }
+        ],
+        "mixed": {
+          "mae": 33.00028392488544,
+          "yield": 0.7592013888888889,
+          "miss": 0.08402777777777778,
+          "acceptance": 0.8432291666666667,
+          "width": 51.423611111111114,
+          "conditional_coverage": 0.9003500102944204
+        }
+      },
+      "crossings": {
+        "mae": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "yield": {
+          "kind": "higher",
+          "fraction": null,
+          "deletion_range": [
+            0.0,
+            0.0
+          ],
+          "no_unique_root": 34
+        },
+        "miss": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        },
+        "acceptance": {
+          "kind": "lower",
+          "fraction": null,
+          "deletion_range": [
+            0.0,
+            0.0
+          ],
+          "no_unique_root": 35
+        },
+        "width": {
+          "kind": "higher",
+          "fraction": null,
+          "deletion_range": null,
+          "no_unique_root": 36
+        }
+      }
+    }
+  ]
+}
