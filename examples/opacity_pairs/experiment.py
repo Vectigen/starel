@@ -25,7 +25,7 @@ def select_channels(training):
     return good, np.median(training[:, good], axis=0)
 
 
-def data(cache, strict=False):
+def data(cache, strict=False, noise_free=False):
     import h5py
 
     expected = json.loads((HERE / "shards.json").read_text())
@@ -45,6 +45,19 @@ def data(cache, strict=False):
                 training.append(f["spectra"][:].astype(float))
     good, medians = select_channels(np.concatenate(training))
     del training
+    if noise_free:
+        if strict:
+            raise ValueError("Choose only one mode")
+        clean = []
+        for panel in TRAIN:
+            for i in range(8):
+                with h5py.File(cache / filekey(panel, i), "r") as f:
+                    clean.append(f["spectra_clean"][:].astype(float)[:, good])
+        v = np.concatenate(clean)
+        medians = np.nanmedian(np.where(np.isfinite(v), v, np.nan), axis=0)
+        if not np.all(np.isfinite(medians)):
+            raise ValueError("No finite noise-free training value")
+        del v, clean
     for k in files():
         path = cache / k
         if digest(path) != expected[k]:
@@ -78,7 +91,7 @@ def data(cache, strict=False):
         ):
             raise ValueError(f"Shape, finiteness or uncertainty failure {k}")
         use = np.ones(10000, dtype=bool) if strict else good
-        bad = ~np.isfinite(x)
+        bad = ~np.isfinite(noiseless if noise_free else x)
         quality[k] = dict(
             missing=int(bad.sum()),
             affected=int(bad.any(axis=1).sum()),
@@ -87,6 +100,8 @@ def data(cache, strict=False):
         valid = np.isfinite(x) & np.isfinite(noiseless) & np.isfinite(sigma) & (sigma > 0)
         with np.errstate(invalid="ignore", divide="ignore"):
             residual = np.where(valid, (x - noiseless) / sigma, np.nan)[:, use]
+        if noise_free:
+            x = noiseless
         x = x[:, use] if strict else np.where(bad[:, use], medians, x[:, use])
         rms = np.sqrt(np.mean(x**2, axis=1, keepdims=True))
         if np.any(rms <= 0):
@@ -174,9 +189,17 @@ def radius(abs_residuals):
     return float(np.sort(abs_residuals)[pos - 1])
 
 
-def run(cache, strict=False):
-    rows, index, masks = data(cache, strict)
+def run(cache, strict=False, noise_free=False):
+    rows, index, masks = data(cache, strict, noise_free)
     train, cal, test, noise = assemble(rows)
+    if noise_free:
+        for desc, (a, b) in (("train", train), ("test", test)):
+            d = np.abs(a[2] - b[2])
+            d = d[np.isfinite(d)]
+            noise[desc].update(
+                abs_delta_quantiles=np.quantile(d, [0.5, 0.99, 1.0]).tolist(),
+                fraction_above_10=float(np.mean(d > 10)),
+            )
     model = fits(train[0][1], train[1][1], train[0][0][:, index].astype(float))
     text = io.StringIO()
     writer = csv.writer(text, lineterminator="\n")
@@ -244,14 +267,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("cache", type=Path)
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--noise-free", action="store_true")
     args = parser.parse_args()
-    raw, match = run(args.cache, args.strict)
+    raw, match = run(args.cache, args.strict, args.noise_free)
     result = dict(matching=match, **summarize(raw))
     for filename, content in [
         ("decisions.csv", raw),
         ("summary.json", (json.dumps(result, indent=2, allow_nan=False) + "\n").encode()),
     ]:
-        dest = HERE / filename
+        dest = HERE / (("noise_free_" if args.noise_free else "") + filename)
         if dest.exists():
             if dest.read_bytes() != content:
                 raise ValueError("Numerical or input change in " + filename)
