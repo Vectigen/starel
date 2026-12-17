@@ -1,0 +1,1151 @@
+{
+  "checks": {
+    "1": {
+      "binary_nodes": 1200,
+      "count": 24,
+      "invalid_nodes": 0,
+      "single_nodes": 120,
+      "worst_log_likelihood_check": 1.1368683772161603e-12
+    },
+    "2": {
+      "binary_nodes": 9600,
+      "count": 24,
+      "invalid_nodes": 0,
+      "single_nodes": 480,
+      "worst_log_likelihood_check": 1.1368683772161603e-12
+    },
+    "grey": {
+      "count": 8,
+      "max_log_error": 3.872457909892546e-13
+    }
+  },
+  "csv_sha256": {
+    "coarse_log_bf.csv.gz": "da9c72ffcee66ce3d123011ca3e19c6d7e4bd7f706b89d946eb320427dc71ae6",
+    "coarse_paired.csv.gz": "bca2404db2eb63191b2ab1cd0ff57de30344f2a55aa688e09d5d844138c072ed",
+    "fine_log_bf.csv.gz": "c64ad826f3cfa7c7fcfe2b42d6766233edbd8a0258f17cb5885af2f310c6d025",
+    "fine_paired.csv.gz": "b31f71bbbe8b705a5b0feac63293844193c3b4d0372b3cc91f43cf42efb658df",
+    "flips.csv.gz": "46327e4c4c7b6d5a03020629c7ee2d49918048f0e1393b87a5531bc9af263657",
+    "injections.csv.gz": "7101f8f6175c532797156ef6643f34c96ff9f052532910810d9a9d045ad0664d",
+    "scale_log_bf.csv.gz": "dc564791866cb98d9872c249ee0e0c78fc83a509d964259da0b70e8eef2aabb6",
+    "scale_paired.csv.gz": "3a4817f44945008588ffd5e4b8a34c44e1092a2307299edd1b32d05c69bc686c"
+  },
+  "design": "5040163c8f448b424ed501590d6995fdf5027b78acc65c4361de392b4e32313e",
+  "flips": {
+    "coarse_select10": {
+      "blend": 1,
+      "single_star": 0
+    },
+    "coarse_select50": {
+      "blend": 0,
+      "single_star": 0
+    },
+    "scale_select10": {
+      "blend": 849,
+      "single_star": 4
+    },
+    "scale_select50": {
+      "blend": 561,
+      "single_star": 69
+    }
+  },
+  "inputs": {
+    "alpha_lyr_stis_011.fits": "60aebf5c193223f69061cd176d6309730c3210051fffad0dd6ad44475199ceaa",
+    "evolution_and_photometery.tar.gz": "2198426d1ca0e410fda7b63c3b7f45f3890a8d9f2fcf0a3a1e36e14185283ca5",
+    "parsec_evolution.dat": "dee0a1ec07dc2fdca71cc453f9bd805cc7e60379ea0fe23be995a8ee35405524",
+    "sonora-bobcat.tgz": "e1fa30f22971eec72bc977343308a6bee2eff2cf2e7d979accfcc0e14b1184c5"
+  },
+  "parsec": {
+    "compatible": 201,
+    "minimum_at_gravity_k": 2302.501914610407,
+    "minimum_mass_msun": 0.09,
+    "rows": 141156,
+    "temperature_rows": 2149,
+    "valid": 140931
+  },
+  "results": {
+    "coarse": {
+      "methods": {
+        "average10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8767361111111112,
+            "mae": 25.279700789473097,
+            "miss": 0.1232638888888889,
+            "width": 86.29641094967097,
+            "yield": 0.8767361111111112
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                3.875954656746313e-07,
+                4.390552658903388e-07
+              ],
+              "fraction": 3.906669814206191e-07,
+              "kind": "crossing",
+              "no_unique_root": 1
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.7361111111111112,
+            "mae": 13.531245526320854,
+            "miss": 0.2638888888888889,
+            "width": 32.386718544974066,
+            "yield": 0.7361111111111112
+          }
+        },
+        "average50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8767361111111112,
+            "mae": 25.22184918082409,
+            "miss": 0.1232638888888889,
+            "width": 86.32794033601706,
+            "yield": 0.8767361111111112
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                3.4649413107061563e-06,
+                3.9243676130910495e-06
+              ],
+              "fraction": 3.4923672740685846e-06,
+              "kind": "crossing",
+              "no_unique_root": 1
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.7361111111111112,
+            "mae": 13.531399437711228,
+            "miss": 0.2638888888888889,
+            "width": 32.386718544974066,
+            "yield": 0.7361111111111112
+          }
+        },
+        "binary": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8758680555555556,
+            "mae": 25.22245718544937,
+            "miss": 0.12413194444444445,
+            "width": 86.17829961932384,
+            "yield": 0.8758680555555556
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.2630392396739659,
+                0.302411398724444
+              ],
+              "fraction": 0.27627057264222415,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.4186471663619744,
+                0.4316807738814994
+              ],
+              "fraction": 0.42415229030339086,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.22458763161237907,
+                0.23754951980786523
+              ],
+              "fraction": 0.2307294539771251,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.4186471663619744,
+                0.4316807738814994
+              ],
+              "fraction": 0.42415229030339086,
+              "kind": "crossing",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.1171875,
+            "mae": 32.470291424718035,
+            "miss": 0.8828125,
+            "width": 8.982818686331733,
+            "yield": 0.1171875
+          }
+        },
+        "select10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.875,
+            "mae": 25.254349447821635,
+            "miss": 0.125,
+            "width": 86.16587238404186,
+            "yield": 0.875
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.7361111111111112,
+            "mae": 13.531226166307752,
+            "miss": 0.2638888888888889,
+            "width": 32.386718544974066,
+            "yield": 0.7361111111111112
+          }
+        },
+        "select50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8758680555555556,
+            "mae": 25.22245718544937,
+            "miss": 0.12413194444444445,
+            "width": 86.17829961932384,
+            "yield": 0.8758680555555556
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.7361111111111112,
+            "mae": 13.531226166307752,
+            "miss": 0.2638888888888889,
+            "width": 32.386718544974066,
+            "yield": 0.7361111111111112
+          }
+        },
+        "single": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.035590277777777776,
+            "mae": 74.83598903240197,
+            "miss": 0.9644097222222222,
+            "width": 8.14781624156049,
+            "yield": 0.035590277777777776
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.7361111111111112,
+            "mae": 13.531226166307752,
+            "miss": 0.2638888888888889,
+            "width": 32.386718544974066,
+            "yield": 0.7361111111111112
+          }
+        }
+      },
+      "selected_binary": {
+        "select10": {
+          "blend": {
+            "all": 0.9982638888888888,
+            "by_ratio": {
+              "0.55": 0.9947916666666666,
+              "0.75": 1.0,
+              "0.95": 1.0
+            }
+          },
+          "single_star": {
+            "all": 0.0,
+            "by_ratio": {
+              "0.55": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0
+            }
+          }
+        },
+        "select50": {
+          "blend": {
+            "all": 1.0,
+            "by_ratio": {
+              "0.55": 1.0,
+              "0.75": 1.0,
+              "0.95": 1.0
+            }
+          },
+          "single_star": {
+            "all": 0.0,
+            "by_ratio": {
+              "0.55": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0
+            }
+          }
+        }
+      }
+    },
+    "fine": {
+      "methods": {
+        "average10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8958333333333334,
+            "mae": 25.064245049024265,
+            "miss": 0.10416666666666667,
+            "width": 92.43229526766284,
+            "yield": 0.8958333333333334
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                9.055101592729054e-10,
+                1.2674128098745197e-07
+              ],
+              "fraction": 1.132631070342381e-07,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9340277777777778,
+            "mae": 11.223585212072361,
+            "miss": 0.06597222222222222,
+            "width": 46.20616451029743,
+            "yield": 0.9340277777777778
+          }
+        },
+        "average50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8958333333333334,
+            "mae": 25.012688292461362,
+            "miss": 0.10416666666666667,
+            "width": 92.37359371882813,
+            "yield": 0.8958333333333334
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                8.140868790147928e-09,
+                1.1388140754611463e-06
+              ],
+              "fraction": 1.0178342985484847e-06,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9340277777777778,
+            "mae": 11.223630004034085,
+            "miss": 0.06597222222222222,
+            "width": 46.20616451029743,
+            "yield": 0.9340277777777778
+          }
+        },
+        "binary": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8958333333333334,
+            "mae": 24.99474951827617,
+            "miss": 0.10416666666666667,
+            "width": 92.33901552254105,
+            "yield": 0.8958333333333334
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.21330307606548174,
+                0.24600160067666724
+              ],
+              "fraction": 0.22409893706099435,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.4950339780449556,
+                0.5062695924764891
+              ],
+              "fraction": 0.5012840267077555,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.2624031495374572,
+                0.27430686443555036
+              ],
+              "fraction": 0.2673885373444622,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.4950339780449556,
+                0.5062695924764891
+              ],
+              "fraction": 0.5012840267077555,
+              "kind": "crossing",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.08680555555555555,
+            "mae": 25.52868272022385,
+            "miss": 0.9131944444444444,
+            "width": 17.58411523097815,
+            "yield": 0.08680555555555555
+          }
+        },
+        "select10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8949652777777778,
+            "mae": 25.023888174362888,
+            "miss": 0.10503472222222222,
+            "width": 92.31659090928112,
+            "yield": 0.8949652777777778
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9340277777777778,
+            "mae": 11.22357961016063,
+            "miss": 0.06597222222222222,
+            "width": 46.20616451029743,
+            "yield": 0.9340277777777778
+          }
+        },
+        "select50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8958333333333334,
+            "mae": 24.99474951827617,
+            "miss": 0.10416666666666667,
+            "width": 92.33901552254105,
+            "yield": 0.8958333333333334
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            },
+            "yield": {
+              "deletion_range": [
+                0.0,
+                0.0
+              ],
+              "fraction": 0.0,
+              "kind": "endpoint",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9340277777777778,
+            "mae": 11.22357961016063,
+            "miss": 0.06597222222222222,
+            "width": 46.20616451029743,
+            "yield": 0.9340277777777778
+          }
+        },
+        "single": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.05295138888888889,
+            "mae": 74.52351950761867,
+            "miss": 0.9470486111111112,
+            "width": 13.918146793572499,
+            "yield": 0.05295138888888889
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9340277777777778,
+            "mae": 11.22357961016063,
+            "miss": 0.06597222222222222,
+            "width": 46.20616451029743,
+            "yield": 0.9340277777777778
+          }
+        }
+      },
+      "selected_binary": {
+        "select10": {
+          "blend": {
+            "all": 0.9991319444444444,
+            "by_ratio": {
+              "0.55": 0.9973958333333334,
+              "0.75": 1.0,
+              "0.95": 1.0
+            }
+          },
+          "single_star": {
+            "all": 0.0,
+            "by_ratio": {
+              "0.55": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0
+            }
+          }
+        },
+        "select50": {
+          "blend": {
+            "all": 1.0,
+            "by_ratio": {
+              "0.55": 1.0,
+              "0.75": 1.0,
+              "0.95": 1.0
+            }
+          },
+          "single_star": {
+            "all": 0.0,
+            "by_ratio": {
+              "0.55": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0
+            }
+          }
+        }
+      }
+    },
+    "scale": {
+      "methods": {
+        "average10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.6597222222222222,
+            "mae": 48.50216645716581,
+            "miss": 0.3402777777777778,
+            "width": 101.63350054486051,
+            "yield": 0.6597222222222222
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.022796421351405246,
+                0.029914771235465463
+              ],
+              "fraction": 0.026456451650600878,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "lower",
+              "no_unique_root": 36
+            },
+            "width": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            },
+            "yield": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9296875,
+            "mae": 16.2316922066427,
+            "miss": 0.0703125,
+            "width": 75.88405090809616,
+            "yield": 0.9296875
+          }
+        },
+        "average50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.875,
+            "mae": 32.803481991736305,
+            "miss": 0.125,
+            "width": 116.58325940586239,
+            "yield": 0.875
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.13296010800560967,
+                0.15113476690929398
+              ],
+              "fraction": 0.14060584073990406,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "lower",
+              "no_unique_root": 36
+            },
+            "width": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            },
+            "yield": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9427083333333334,
+            "mae": 22.44565725397572,
+            "miss": 0.057291666666666664,
+            "width": 115.67954181227694,
+            "yield": 0.9427083333333334
+          }
+        },
+        "binary": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9053819444444444,
+            "mae": 26.572930521247095,
+            "miss": 0.09461805555555555,
+            "width": 100.46361299630351,
+            "yield": 0.9053819444444444
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.4625812468772751,
+                0.49012817254503316
+              ],
+              "fraction": 0.4764852486839328,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.34846029173419774,
+                0.371007371007371
+              ],
+              "fraction": 0.36269015212169736,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            },
+            "yield": {
+              "deletion_range": [
+                0.34846029173419774,
+                0.371007371007371
+              ],
+              "fraction": 0.36269015212169736,
+              "kind": "crossing",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.5078125,
+            "mae": 59.78413622933759,
+            "miss": 0.4921875,
+            "width": 119.30859924858702,
+            "yield": 0.5078125
+          }
+        },
+        "select10": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.4453125,
+            "mae": 52.89401480137852,
+            "miss": 0.5546875,
+            "width": 62.56772389623805,
+            "yield": 0.4453125
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.010395237376382082,
+                0.01841251490100106
+              ],
+              "fraction": 0.016114822433158604,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.011111111111111112,
+                0.0163265306122449
+              ],
+              "fraction": 0.014814814814814815,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            },
+            "yield": {
+              "deletion_range": [
+                0.011111111111111112,
+                0.0163265306122449
+              ],
+              "fraction": 0.014814814814814815,
+              "kind": "crossing",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8975694444444444,
+            "mae": 15.871276274852335,
+            "miss": 0.10243055555555555,
+            "width": 64.90335853694508,
+            "yield": 0.8975694444444444
+          }
+        },
+        "select50": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.6467013888888888,
+            "mae": 37.01087947037808,
+            "miss": 0.3532986111111111,
+            "width": 72.02325319184723,
+            "yield": 0.6467013888888888
+          },
+          "crossings": {
+            "acceptance": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "tie",
+              "no_unique_root": 36
+            },
+            "mae": {
+              "deletion_range": [
+                0.10319537277381023,
+                0.11894387312752988
+              ],
+              "fraction": 0.11042690669456541,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "miss": {
+              "deletion_range": [
+                0.09867172675521822,
+                0.10984848484848485
+              ],
+              "fraction": 0.10431654676258993,
+              "kind": "crossing",
+              "no_unique_root": 0
+            },
+            "width": {
+              "deletion_range": null,
+              "fraction": null,
+              "kind": "higher",
+              "no_unique_root": 36
+            },
+            "yield": {
+              "deletion_range": [
+                0.09867172675521822,
+                0.10984848484848485
+              ],
+              "fraction": 0.10431654676258993,
+              "kind": "crossing",
+              "no_unique_root": 0
+            }
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.8506944444444444,
+            "mae": 20.24887931030235,
+            "miss": 0.14930555555555555,
+            "width": 66.87664596169425,
+            "yield": 0.8506944444444444
+          }
+        },
+        "single": {
+          "blend": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.2144097222222222,
+            "mae": 75.22182440902593,
+            "miss": 0.7855902777777778,
+            "width": 60.54808279237471,
+            "yield": 0.2144097222222222
+          },
+          "single_star": {
+            "acceptance": 1.0,
+            "conditional_coverage": 0.9010416666666666,
+            "mae": 15.50557436638531,
+            "miss": 0.09895833333333333,
+            "width": 64.85090550832777,
+            "yield": 0.9010416666666666
+          }
+        }
+      },
+      "selected_binary": {
+        "select10": {
+          "blend": {
+            "all": 0.2621527777777778,
+            "by_ratio": {
+              "0.55": 0.6536458333333334,
+              "0.75": 0.12239583333333333,
+              "0.95": 0.010416666666666666
+            }
+          },
+          "single_star": {
+            "all": 0.003472222222222222,
+            "by_ratio": {
+              "0.55": 0.0026041666666666665,
+              "0.75": 0.0026041666666666665,
+              "0.95": 0.005208333333333333
+            }
+          }
+        },
+        "select50": {
+          "blend": {
+            "all": 0.5130208333333334,
+            "by_ratio": {
+              "0.55": 0.9375,
+              "0.75": 0.4765625,
+              "0.95": 0.125
+            }
+          },
+          "single_star": {
+            "all": 0.059895833333333336,
+            "by_ratio": {
+              "0.55": 0.046875,
+              "0.75": 0.0859375,
+              "0.95": 0.046875
+            }
+          }
+        }
+      }
+    }
+  },
+  "species_revision": "957dcd5f6864b39cd40ed6f9b780009bce386b18"
+}

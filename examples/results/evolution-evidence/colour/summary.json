@@ -1,0 +1,360 @@
+{
+  "csv_sha256": {
+    "log_bf.csv.gz": "d8ca370a9d67d6daba406a36f79b711aae81e0460f2a7bfc7eae8e762f0adce0",
+    "paired.csv.gz": "51a9f5d7d7b0cf987b5384ee5e2a3939ab3a18f2fbe35f62f2dd91cd91228c81"
+  },
+  "inputs": {
+    "bobcat_sha256": "2198426d1ca0e410fda7b63c3b7f45f3890a8d9f2fcf0a3a1e36e14185283ca5",
+    "canonical_grid_sha256": "ece152e796209f8a05803068c0f1849735d15d4e4f1224e74da265b209fdf51b",
+    "design": "c924b6103005ea6c45edfd1984a98aaa90bf88410709c0add7bdf1fcd410b4fc",
+    "manifest_sha256": "5b27266454916ed3be4ec175e7689431ce1b8754aee0be7ad74cb46eb07a1698",
+    "preparation_record_sha256": "a1d11a3f5f2592616f8932c1c42cf510e10f714e0604a6eba17fe2fe84484b37",
+    "protocol_sha256": "1b356c44310a43d169bfeb28be1fdbd3ba5dc5d42cd90d0054fee89dd7e3d020"
+  },
+  "methods": {
+    "average10": {
+      "blend": {
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.8101694915254238,
+        "crps_k": 46.53075854605963,
+        "mae": 56.354879741999056,
+        "mean_binary_weight": 0.3600423511557806,
+        "miss": 0.14583333333333334,
+        "width": 93.40277777777777,
+        "yield": 0.6223958333333334
+      },
+      "crossings": {
+        "acceptance": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "mae": {
+          "deletion_range": [
+            0.37335234001643824,
+            0.5089907757736613
+          ],
+          "fraction": 0.4678773153521933,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "miss": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "width": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "higher",
+          "no_unique_root": 36
+        },
+        "yield": {
+          "deletion_range": [
+            0.15217391304347827,
+            0.20666666666666667
+          ],
+          "fraction": 0.18088737201365188,
+          "kind": "crossing",
+          "no_unique_root": 0
+        }
+      },
+      "single_star": {
+        "acceptance": 0.7934027777777778,
+        "conditional_coverage": 0.9059080962800875,
+        "crps_k": 28.38208505400386,
+        "mae": 38.290385693389666,
+        "mean_binary_weight": 0.2864522536847704,
+        "miss": 0.07465277777777778,
+        "width": 75.34722222222223,
+        "yield": 0.71875
+      }
+    },
+    "average50": {
+      "blend": {
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "crps_k": 35.92029115347188,
+        "mae": 46.69256318686223,
+        "mean_binary_weight": 0.6412111963717974,
+        "miss": 0.06684027777777778,
+        "width": 105.64236111111111,
+        "yield": 0.7013888888888888
+      },
+      "crossings": {
+        "acceptance": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "mae": {
+          "deletion_range": [
+            0.43110285865457465,
+            0.5011509069394853
+          ],
+          "fraction": 0.479353916721537,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "miss": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "width": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "higher",
+          "no_unique_root": 36
+        },
+        "yield": {
+          "deletion_range": [
+            0.11653116531165311,
+            0.16624685138539042
+          ],
+          "fraction": 0.14248704663212436,
+          "kind": "crossing",
+          "no_unique_root": 0
+        }
+      },
+      "single_star": {
+        "acceptance": 0.7925347222222222,
+        "conditional_coverage": 0.904709748083242,
+        "crps_k": 33.95752205455087,
+        "mae": 47.50429910190467,
+        "mean_binary_weight": 0.5818717695037109,
+        "miss": 0.07552083333333333,
+        "width": 93.92361111111111,
+        "yield": 0.7170138888888888
+      }
+    },
+    "binary": {
+      "blend": {
+        "acceptance": 0.7777777777777778,
+        "conditional_coverage": 0.9575892857142857,
+        "crps_k": 27.768386856647947,
+        "mae": 38.25243969645532,
+        "mean_binary_weight": 1.0,
+        "miss": 0.03298611111111111,
+        "width": 98.87152777777777,
+        "yield": 0.7447916666666666
+      },
+      "crossings": {
+        "acceptance": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "mae": {
+          "deletion_range": [
+            0.49411723237376504,
+            0.5496606848137007
+          ],
+          "fraction": 0.5284531578157754,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "miss": {
+          "deletion_range": [
+            0.11062906724511931,
+            0.1613588110403397
+          ],
+          "fraction": 0.13865546218487396,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "width": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "higher",
+          "no_unique_root": 36
+        },
+        "yield": {
+          "deletion_range": [
+            0.19522776572668113,
+            0.2505091649694501
+          ],
+          "fraction": 0.23030303030303031,
+          "kind": "crossing",
+          "no_unique_root": 0
+        }
+      },
+      "single_star": {
+        "acceptance": 0.8107638888888888,
+        "conditional_coverage": 0.8211991434689508,
+        "crps_k": 46.10543450860306,
+        "mae": 60.43014323562745,
+        "mean_binary_weight": 1.0,
+        "miss": 0.1449652777777778,
+        "width": 86.80555555555556,
+        "yield": 0.6657986111111112
+      }
+    },
+    "select10": {
+      "blend": {
+        "acceptance": 0.7743055555555556,
+        "conditional_coverage": 0.6334080717488789,
+        "crps_k": 53.66514754961949,
+        "mae": 61.592687645130354,
+        "mean_binary_weight": 0.3038194444444444,
+        "miss": 0.2838541666666667,
+        "width": 58.072916666666664,
+        "yield": 0.4904513888888889
+      },
+      "crossings": {
+        "acceptance": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "mae": {
+          "deletion_range": [
+            0.5436663437757197,
+            0.7978382773842372
+          ],
+          "fraction": 0.7127828725822742,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "miss": {
+          "deletion_range": [
+            0.10218978102189781,
+            0.19463087248322147
+          ],
+          "fraction": 0.14184397163120568,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "width": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "higher",
+          "no_unique_root": 36
+        },
+        "yield": {
+          "deletion_range": [
+            0.4810810810810811,
+            0.5527950310559007
+          ],
+          "fraction": 0.5083798882681564,
+          "kind": "crossing",
+          "no_unique_root": 0
+        }
+      },
+      "single_star": {
+        "acceptance": 0.7907986111111112,
+        "conditional_coverage": 0.8671789242590558,
+        "crps_k": 30.00970724785617,
+        "mae": 37.58943266089681,
+        "mean_binary_weight": 0.21788194444444445,
+        "miss": 0.10503472222222222,
+        "width": 51.041666666666664,
+        "yield": 0.6857638888888888
+      }
+    },
+    "select50": {
+      "blend": {
+        "acceptance": 0.7699652777777778,
+        "conditional_coverage": 0.7880496054114995,
+        "crps_k": 40.05953451522762,
+        "mae": 48.93628678564157,
+        "mean_binary_weight": 0.6605902777777778,
+        "miss": 0.16319444444444445,
+        "width": 77.43055555555556,
+        "yield": 0.6067708333333334
+      },
+      "crossings": {
+        "acceptance": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "lower",
+          "no_unique_root": 36
+        },
+        "mae": {
+          "deletion_range": [
+            0.4960960686826829,
+            0.5772996226373317
+          ],
+          "fraction": 0.5462902771866296,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "miss": {
+          "deletion_range": [
+            0.1095890410958904,
+            0.1639871382636656
+          ],
+          "fraction": 0.13333333333333333,
+          "kind": "crossing",
+          "no_unique_root": 0
+        },
+        "width": {
+          "deletion_range": null,
+          "fraction": null,
+          "kind": "higher",
+          "no_unique_root": 36
+        },
+        "yield": {
+          "deletion_range": [
+            0.2996742671009772,
+            0.35276967930029157
+          ],
+          "fraction": 0.3313253012048193,
+          "kind": "crossing",
+          "no_unique_root": 0
+        }
+      },
+      "single_star": {
+        "acceptance": 0.7916666666666666,
+        "conditional_coverage": 0.8453947368421053,
+        "crps_k": 38.277650395957366,
+        "mae": 49.71530749070763,
+        "mean_binary_weight": 0.5729166666666666,
+        "miss": 0.12239583333333333,
+        "width": 69.09722222222223,
+        "yield": 0.6692708333333334
+      }
+    },
+    "single": {
+      "blend": {
+        "acceptance": 0.8029513888888888,
+        "conditional_coverage": 0.5156756756756757,
+        "crps_k": 57.29678536416873,
+        "mae": 64.02929672076837,
+        "mean_binary_weight": 0.0,
+        "miss": 0.3888888888888889,
+        "width": 43.142361111111114,
+        "yield": 0.4140625
+      },
+      "single_star": {
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "crps_k": 25.5949365662684,
+        "mae": 31.542532770531427,
+        "mean_binary_weight": 0.0,
+        "miss": 0.0876736111111111,
+        "width": 45.052083333333336,
+        "yield": 0.7647569444444444
+      }
+    }
+  },
+  "original_replay": {
+    "max_difference": 1.3642420526593924e-12,
+    "rows": 4608
+  },
+  "select50_checks": {
+    "blend_beats_both_yields": false,
+    "blend_crps_decreased": true,
+    "blend_error_decreased": true,
+    "blend_floors": false,
+    "single_floors": false,
+    "single_mae_budget": false,
+    "single_yield_budget": false
+  }
+}

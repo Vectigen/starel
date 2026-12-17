@@ -64,6 +64,16 @@ The UTF-8 CSV limit is 16 MiB. Use the exact header, include a minimum of two
 states and two methods, and check that nominal interval levels and units
 agree. No identifiers can establish the actual pairing on their own.
 
+## Compare selection with averaging
+
+The [evidence analysis](../results/evolution-evidence/README.md) separates
+choosing one model from averaging their posterior distributions. To load
+the six decisions on identical observations, decompress the
+[paired predictions](../results/evolution-evidence/colour/paired.csv.gz)
+and choose **Open predictions**. Compare `single` with `select50` or
+`average50`. The suffix gives the assumed binary prior in percent.
+The slider changes the sample being evaluated and leaves this prior fixed.
+
 ## What the two studies show
 
 - **Temperature.** In 36 synthetic states × 32 noise draws, the mixture

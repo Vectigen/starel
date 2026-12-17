@@ -17,8 +17,14 @@ needed. Choose a study or open your own CSV. Files stay in the browser.
 | Question | Result on synthetic data |
 |---|---|
 | [Can a steadier prediction be worse?](examples/opacity_pairs/README.md) | Yes. The matched C/O model moved 22.7% less and lost to pooled training in all four perturbed test groups. |
-| [When should we fit a companion?](examples/comparison/README.md) | Always fitting a mixture beats one atmosphere on mean temperature error above 47.94% blends in this grid. The threshold for accepted and covered intervals is 14.25%. |
+| [When should we fit a companion?](examples/comparison/README.md) | Averaging single and binary models beats fitting one atmosphere above 47.94% blends on temperature error. Choosing the higher evidence requires 54.63%. |
 | [Is rotating the instrument worthwhile?](RESEARCH.md) | At an assumed 10% blend share, the simulated advantage disappears if 13.33% of rotated visits experience the tested width change. |
+
+**[A check on a known binary](examples/results/evolution-evidence/README.md).**
+Using only integrated 2MASS light and distance, the tested clear models
+favoured a single object for Gl 417BC. Both fits missed its colour by
+a wide margin. The result shows why a model comparison needs a check
+of the absolute fit.
 
 ### Compare predictions from a checkout
 

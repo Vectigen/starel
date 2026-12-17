@@ -37,6 +37,12 @@ reliability-audit
 sonora-photometry-protocol
 cross-grid-protocol
 blend-transfer-protocol
+evolution-evidence-protocol
+coeval-sed-protocol
+evidence-atmosphere-transfer
+evidence-scale-sensitivity
+evidence-flux-audit
+evidence-gl417bc
 probe-design
 receiver-stress-design
 rotation-design
