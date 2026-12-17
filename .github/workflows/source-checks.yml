@@ -30,15 +30,21 @@ jobs:
           from pathlib import PurePosixPath
           import subprocess
           names = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
-          local_names = {"agent.md", "agents.md", "claude.md", "gemini.md", "memory.md", "program.md"}
-          local_dirs = {".agents", ".claude", ".codex", ".cursor", "superpowers"}
-          examples = {".env.example", ".env.sample", ".env.template"}
+          public_documents = {"readme.md", "research.md", "changelog.md", "backlog.md"}
+          public_dotfiles = {
+              ".gitattributes", ".gitignore", ".gitkeep", ".pre-commit-config.yaml", ".python-version",
+              ".env.example", ".env.sample", ".env.template",
+          }
           rejected = []
           for name in filter(None, names):
               path = PurePosixPath(name)
               base = path.name.lower()
-              if (base in local_names or any(part.lower() in local_dirs for part in path.parts)
-                      or (base.startswith(".env") and base not in examples)):
+              directories = path.parts[:-1]
+              if directories[:1] == (".github",):
+                  directories = directories[1:]
+              if ((len(path.parts) == 1 and base.endswith(".md") and base not in public_documents)
+                      or any(part.startswith(".") for part in directories)
+                      or (base.startswith(".") and base not in public_dotfiles)):
                   rejected.append(name)
           if rejected:
               raise SystemExit("Local-only files are tracked: " + ", ".join(rejected))

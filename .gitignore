@@ -1,8 +1,8 @@
-.venv/
+# Workspace directories stay local at every depth.
+.*/
+!/.github/
+
 __pycache__/
-.mypy_cache/
-.pytest_cache/
-.ruff_cache/
 .coverage
 coverage.xml
 build/
@@ -19,19 +19,15 @@ docs/_build/
 !.env.example
 !.env.sample
 !.env.template
-.agents/
-.claude/
-.codex/
-.cursor/
-AGENT.md
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-MEMORY.md
-program.md
-docs/superpowers/
 *.key
 *.p12
 *.pfx
 
 /plans/
+
+# Top-level notes stay local; public documents are listed here.
+/*.md
+!/README.md
+!/RESEARCH.md
+!/CHANGELOG.md
+!/BACKLOG.md
