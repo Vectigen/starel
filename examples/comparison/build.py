@@ -104,7 +104,11 @@ def reference(raw: bytes) -> str:
         ]
         + [
             compare(raw, baseline=k, candidate="pupil", second="blend", fraction=0.1, unit="K")
-            for k in ["stationary", "single"]
+            for k in ["stationary"]
+        ]
+        + [
+            compare(raw, baseline="single", candidate=k, second="blend", fraction=0.1, unit="K")
+            for k in CASES
         ],
     }
     return json.dumps(obj, indent=2, allow_nan=False) + "\n"
@@ -112,7 +116,7 @@ def reference(raw: bytes) -> str:
 
 def render(raw: bytes) -> str:
     text = (HERE / "layout.html").read_text()
-    for key, src in [("ENGINE", "compare.js"), ("CONTROLS", "controls.js")]:
+    for key, src in [("ENGINE", "compare.cjs"), ("CONTROLS", "controls.js")]:
         text = text.replace("{{" + key + "}}", (HERE / src).read_text().rstrip())
     text = text.replace("{{TEMPLATE}}", json.dumps((HERE / "template.csv").read_text()))
     return text.replace("{{DEMO}}", json.dumps(raw.decode()).replace("<", "\\u003c"))

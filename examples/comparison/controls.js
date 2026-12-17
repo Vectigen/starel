@@ -13,7 +13,7 @@ const names = new Map(Object.entries({
 const label = s => isDemo ? names.get(s) || s : s;
 let isDemo=false, data, digest, evaluate, current, ticket=0, stressCase;
 const decimal = x => Number(x.toFixed(1)).toString();
-const sample = {{TEMPLATE}};
+
 
 function save(body,type,name) {
   const a=document.createElement("a");
