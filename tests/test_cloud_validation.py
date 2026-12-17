@@ -42,3 +42,13 @@ def test_wrong_radius_unit_stops_run():
     row[0, -1] *= 9.73
     with pytest.raises(ValueError, match="radius"):
         audit(row)
+
+
+def test_surface_normalization_preserves_colours_of_nodes():
+    from examples.cloud_validation.photometry import load
+
+    a, b = load(), load(True)
+    assert a.shape == (6, 16, 5, 3)
+    np.testing.assert_allclose(a / a[..., :1], b / b[..., :1])
+    assert np.any(abs(a[1:] / b[1:] - 1) > 0.1)
+    assert np.max(abs(a[0] / b[0] - 1)) < 0.1

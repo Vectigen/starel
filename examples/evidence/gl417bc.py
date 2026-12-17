@@ -63,11 +63,10 @@ def published(raw):
     return interpolator(np.column_stack([t, a[:, 1], flux]))
 
 
-def integration(raw, real):
-    """Calculate 10 pc flux in units of Vega for a one solar radius emitter."""
+def vega_response(raw, real):
+    """Return the common photon-counting integrator and its CALSPEC reference."""
     from astropy.io import fits
     from astropy.io.votable import parse_single_table
-    from species.core import constants
 
     with fits.open(raw / "alpha_lyr_stis_011.fits") as hdus:
         vega = hdus[1].data
@@ -94,7 +93,14 @@ def integration(raw, real):
             values.append(np.trapezoid(w * np.interp(wl, wave, flux), x=wl) / np.trapezoid(w, x=wl))
         return np.array(values)
 
-    zero = integrate(vw, vf)
+    return integrate, integrate(vw, vf)
+
+
+def integration(raw, real):
+    """Calculate 10 pc flux in units of Vega for a one solar radius emitter."""
+    from species.core import constants
+
+    integrate, zero = vega_response(raw, real)
     scale = (constants.R_SUN / (10 * constants.PARSEC)) ** 2
     pattern = re.compile(r"sonora-bobcat_teff_(\d+)_logg_([\d.]+)_feh_0\.0_spec.npy")
     rows = []
