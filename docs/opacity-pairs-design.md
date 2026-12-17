@@ -80,3 +80,24 @@ Keep the change in model inputs separate from the paired-state match.
 Preserve all five methods, shards, calibration, output metrics and the
 primary decision. A pass for this filtered study cannot overwrite the
 strict failure. If the state or grid integrity check fails, stop this run.
+
+## Noise-free diagnostic after the paired loss
+
+The matched model reduced the mean prediction change but lost to pooled
+training on both panels. All four perturbed shard errors increased. The
+largest difference in (spectra − spectra_clean) / error_bars exceeds
+10¹⁸ in retained test channels. These ratios are diagnostics of the
+supplied arrays, not calibrated draws from a noise model. Do not infer
+incorrect simulation or attribute the change to opacity alone.
+
+Before reading distribution quantiles or fitting any other model, freeze
+a sensitivity run using the supplied spectra_clean arrays throughout.
+Use the exact same 408 training-selected blocks, state pairs, estimation
+procedure, order statistic, evaluation and acceptance criteria. For any
+nonfinite retained noise-free samples, use the per-channel training median
+of finite noise-free samples and report counts. Fail if a training channel
+has no finite samples. Report the median, 99th percentile and maximum
+of the absolute difference of the two finite scaled residuals, with the
+fraction above 10. Also report whether the matched model beats pooled on
+each shard in this sensitivity. Keep the primary analysis unchanged.
+The simulated noise-free arrays are a diagnostic unavailable to observers.
