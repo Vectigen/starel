@@ -127,3 +127,16 @@ def test_paired_controls_use_one_hidden_primary_and_identical_noise():
                 x = x + state.secondary[meta["pair"], b]
             noise.append(y + 2.5 * np.log10(x))
         np.testing.assert_allclose(noise[1:], np.tile(noise[0], (2, 1)), atol=1e-13)
+
+
+def test_replay_catches_changes_to_decisions_and_numerics(tmp_path):
+    from examples.cloud_validation.replay import audit
+
+    a, b = tmp_path / "measured.csv", tmp_path / "reference.csv"
+    a.write_text("decision,score\nbinary,12.5\n")
+    for changed in ["single,12.5", "binary,12.5001", "binary,12.5,extra"]:
+        b.write_text("decision,score\n" + changed + "\n")
+        with pytest.raises(ValueError):
+            audit(a, b)
+    b.write_text("decision,score\nbinary,12.50000000001\n")
+    audit(a, b)
