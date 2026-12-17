@@ -52,3 +52,30 @@ def test_surface_normalization_preserves_colours_of_nodes():
     np.testing.assert_allclose(a / a[..., :1], b / b[..., :1])
     assert np.any(abs(a[1:] / b[1:] - 1) > 0.1)
     assert np.max(abs(a[0] / b[0] - 1)) < 0.1
+
+
+def test_every_library_has_same_primary_marginal_and_no_prior_leak():
+    from examples.cloud_validation.support import libraries, support
+
+    state = support()
+    n = len(state.primary)
+    for name, grid in libraries(state):
+        width = {"single": 6, "shared": 6, "independent": 36}[name]
+        parent = np.arange(n) if name == "single" else state.parent
+        weights = grid.prior.reshape(-1, width).sum(axis=1)
+        np.testing.assert_allclose(np.bincount(parent, weights=weights), 1 / n)
+        assert np.isfinite(grid.mag).all()
+        assert np.isclose(grid.prior.sum(), 1)
+    assert len(state.parent) < state.audit["pairs_proposed"]
+
+
+def test_bilinear_grid_edges_and_interior_in_flux():
+    from examples.cloud_validation.photometry import load
+    from examples.cloud_validation.support import bands
+
+    surface = load()
+    result = bands(surface, np.array([[2400, 5.5, 1], [950, 3.75, 2]]))
+    np.testing.assert_allclose(result[0], surface[:, -1, -1])
+    np.testing.assert_allclose(result[1], surface[:, :2, :2].sum(axis=(1, 2)))
+    with pytest.raises(ValueError):
+        bands(surface, np.array([[899, 5, 1]]))

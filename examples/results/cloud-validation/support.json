@@ -1,0 +1,22 @@
+{
+  "coarse": {
+    "primary_proposed": 192,
+    "primary_valid": 158,
+    "primary_retained": 154,
+    "pairs_retained": 1255,
+    "pairs_proposed": 1920,
+    "partial_q_nodes": 71,
+    "minimum_q_count": 1,
+    "maximum_q_count": 10
+  },
+  "fine": {
+    "primary_proposed": 768,
+    "primary_valid": 629,
+    "primary_retained": 628,
+    "pairs_retained": 10022,
+    "pairs_proposed": 15360,
+    "partial_q_nodes": 306,
+    "minimum_q_count": 1,
+    "maximum_q_count": 20
+  }
+}
