@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from tierra_plus import __version__
+from tierra_plus.assess import assess
 from tierra_plus.exceptions import IntegrationNotConfiguredError
 from tierra_plus.forward.prt_wrapper import PetitRadTransForwardModel
 from tierra_plus.forward.tierra_wrapper import TierraForwardModel
@@ -26,6 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tierra-plus")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command")
+
+    measure = subparsers.add_parser("assess", help="Compare libraries and predict omitted bands.")
+    measure.add_argument("input", type=Path)
+    measure.add_argument("--max-chi2", type=float, required=True)
 
     paired = subparsers.add_parser("compare", help="Compare paired predictions in two panels.")
     paired.add_argument("csv", type=Path)
@@ -99,6 +104,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command is None:
         parser.print_help()
+        return 0
+    if args.command == "assess":
+        try:
+            print(json.dumps(assess(args.input, args.max_chi2), indent=2, allow_nan=False))
+        except (ValueError, OSError) as error:
+            print(f"Cannot assess models — {error}", file=sys.stderr)
+            return 2
         return 0
     if args.command == "compare":
         try:
