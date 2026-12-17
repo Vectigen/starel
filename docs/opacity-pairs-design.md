@@ -54,3 +54,29 @@ crossings and state deletion sensitivity. No generalization claim from four
 shards. Treat the split-level result as exploratory regardless of direction.
 A constant prediction is invariant by construction. Stability alone cannot
 establish recovery of a physical parameter.
+
+## Second protocol after the input rejection
+
+The original all-wavelength run stopped at v6_cloud shard 0000 before a fit.
+Of 33,280,000 noisy samples, 56,912 are nonfinite. Counts by training
+clean, training perturbed, calibration, test clean and test perturbed are
+17,291 / 16,192 / 3,663 / 9,441 / 10,325. Affected rows are 70/1024,
+70/1024, 20/256, 45/512 and 45/512. No row is entirely missing.
+The 16 primary parameters match on 1,024 training and 512 test pairs.
+408 of 500 consecutive blocks are complete across both training panels.
+These data quality facts are known. No prediction has yet been made.
+This says nothing about how the source study handled those values.
+
+Freeze a second analysis using precisely those 408 blocks, selected solely
+on the noisy training matrices. Never drop a test row or block based on
+test performance. Average each selected block before scaling only after
+normalizing the row by its RMS over the retained samples. For a missing
+value within the retained range in calibration or test, replace only that
+channel by the median across both training panels for that channel, and
+record all such replacements. No other normalization changes. Measure
+standardized noise differences where both spectra, both noise-free inputs
+and both strictly positive uncertainties are finite in retained channels.
+Keep the change in model inputs separate from the paired-state match.
+Preserve all five methods, shards, calibration, output metrics and the
+primary decision. A pass for this filtered study cannot overwrite the
+strict failure. If the state or grid integrity check fails, stop this run.
