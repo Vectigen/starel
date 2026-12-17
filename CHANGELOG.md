@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.0 · 17 December 2026 · For review
+
+- Added the offline paired comparison, CSV import, posterior sample adapter and matching command-line reports.
+- Measured break-even blend shares and sensitivity to changes in the optical receiver.
+- Added five C/O baselines, the failed all-wavelength run, 512 external test pairs and a noise-free sensitivity.
+
 ## 0.1.1.0 · 17 December 2026
 
 The Python package version is 0.1.1. The last field tracks research revisions.

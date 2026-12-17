@@ -1,0 +1,2 @@
+examples/comparison/compare.html linguist-generated -diff
+examples/opacity_pairs/*decisions.csv linguist-generated -diff
