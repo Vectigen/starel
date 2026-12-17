@@ -1,13 +1,38 @@
 # Tierra+
 
-**Can we tell when an unseen companion has fooled a temperature estimate?**
+**Which model still works when the spectrum changes?**
 
-Tierra+ tests whether a model can recover a physical quantity when the
-experiment changes. We start with a known answer, change one cause of the
-observed signal, and measure how often the estimate moves or becomes
-confidently wrong.
+Compare two methods on paired predictions with known answers. Measure
+error, interval coverage, rejected cases and how far each prediction moves
+when you change one part of the experiment.
 
-[Research report](RESEARCH.md) · [All nine conditions](examples/results/rotation/README.md) · [Offline explorer](examples/results/rotation/explorer.html) · [Methods](docs/index.md) · [Citation](CITATION.cff)
+**[Download the offline comparison](examples/comparison/compare.html)** ·
+[CSV template](examples/comparison/template.csv) ·
+[Import your own results](examples/comparison/README.md) ·
+[Citation](CITATION.cff)
+
+On GitHub, save the raw HTML and open it locally. No account or server is
+needed. Choose a study or open your own CSV. Files stay in the browser.
+
+| Question | Result on synthetic data |
+|---|---|
+| [Can a steadier prediction be worse?](examples/opacity_pairs/README.md) | Yes. The matched C/O model moved 22.7% less and lost to pooled training in all four perturbed test groups. |
+| [When should we fit a companion?](examples/comparison/README.md) | Always fitting a mixture beats one atmosphere on mean temperature error above 47.94% blends in this grid. The threshold for accepted and covered intervals is 14.25%. |
+| [Is rotating the instrument worthwhile?](RESEARCH.md) | At an assumed 10% blend share, the simulated advantage disappears if 13.33% of rotated visits experience the tested width change. |
+
+### Compare predictions from a checkout
+
+```sh
+uv sync --locked
+uv run tierra-plus compare examples/comparison/template.csv \
+  --baseline A --candidate B --second noisy --fraction 0.25
+```
+
+The example gives mean absolute errors of 0.50 and 0.75. For posterior
+samples, the [Python adapter](examples/comparison/README.md#reproduce-in-a-script)
+computes a median and central interval for each case.
+
+[Research report](RESEARCH.md) · [All nine observing conditions](examples/results/rotation/README.md) · [Rotation explorer](examples/results/rotation/explorer.html) · [Methods](docs/index.md)
 
 ## Two views of one source
 

@@ -4,6 +4,8 @@
 
 [Full results](examples/results/rotation/README.md) · [Explorer](examples/results/rotation/explorer.html) · [Conditional tests](src/tierra_plus/diagnostics/optical.py) · [Reproduction](#reproduce-the-experiments) · [Related research](#what-is-different-here)
 
+See also the [population decision analysis](examples/comparison/README.md) and [test on another group’s simulated spectra](examples/opacity_pairs/README.md).
+
 ## Finding
 
 Suppose an apparently single brown dwarf is actually two unresolved sources.

@@ -4,6 +4,8 @@ Tierra+ studies the causal reliability of spectral inverse models: when a predic
 becomes confidently wrong after a nuisance or physical-model change, and which
 corrections survive explicit controls and held-out physical states.
 
+To compare two sets of predictions, open the [offline tool](../examples/comparison/README.md). The [C/O test](../examples/opacity_pairs/README.md) illustrates why stability and accuracy need separate checks.
+
 Start with the [frozen experiment protocol](causal-reliability-protocol.md). The first
 experiment generates synthetic observations and labels on a public spectral grid,
 using a known target shape and explicit nuisance geometry. Exact Bayesian controls
@@ -22,6 +24,9 @@ as continuous atmospheric precision.
 :maxdepth: 2
 :caption: Contents
 
+paired-comparison-design
+external-comparison-design
+opacity-pairs-design
 causal-reliability-protocol
 physical-grid-protocol
 spectral-adequacy-diagnosis
