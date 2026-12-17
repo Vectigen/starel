@@ -43,6 +43,7 @@ evidence-atmosphere-transfer
 evidence-scale-sensitivity
 evidence-flux-audit
 evidence-gl417bc
+cloud-validation-protocol
 probe-design
 receiver-stress-design
 rotation-design
