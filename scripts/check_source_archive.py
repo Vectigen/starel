@@ -6,6 +6,10 @@ import tarfile
 from pathlib import Path, PurePosixPath
 
 REQUIRED = {
+    "examples/cloud_validation/mini.json",
+    "examples/results/cloud-validation/surface.csv",
+    "examples/results/cloud-validation/fits.csv",
+    "src/tierra_plus/evidence.py",
     "examples/comparison/compare.html",
     "examples/opacity_pairs/decisions.csv",
     "examples/comparison/template.csv",

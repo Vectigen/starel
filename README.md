@@ -20,6 +20,23 @@ needed. Choose a study or open your own CSV. Files stay in the browser.
 | [When should we fit a companion?](examples/comparison/README.md) | Averaging single and binary models beats fitting one atmosphere above 47.94% blends on temperature error. Choosing the higher evidence requires 54.63%. |
 | [Is rotating the instrument worthwhile?](RESEARCH.md) | At an assumed 10% blend share, the simulated advantage disappears if 13.33% of rotated visits experience the tested width change. |
 
+## Does the right classification give the right mass?
+
+[Run the 12-system check](examples/results/cloud-validation/README.md).
+For one tested model, nine systems passed as binaries. Just four central
+90% mass intervals included the measured total. In matched simulations,
+giving each component its own cloud setting recovered nine more of 48
+mixed pairs and incorrectly labelled three more of 48 single objects.
+
+[Compare your own libraries](examples/cloud_validation/README.md)
+with a full error covariance and a prediction for each omitted band.
+
+```sh
+python -m pip install -e .
+tierra-plus assess examples/cloud_validation/mini.json --max-chi2 11.345
+python -m examples.cloud_validation.replay
+```
+
 **[A check on a known binary](examples/results/evolution-evidence/README.md).**
 Using only integrated 2MASS light and distance, the tested clear models
 favoured a single object for Gl 417BC. Both fits missed its colour by

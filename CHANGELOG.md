@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.1.0 · 17 December 2026 · For review
+
+- Added `tierra-plus assess` for discrete spectral libraries with shared measurement errors.
+- Published [mass and contrast checks](examples/results/cloud-validation/README.md) for 12 L-primary systems and the matched three-scene experiment.
+- Added a NumPy-only replay and the input reconstruction scripts.
+
 ## 0.2.0.0 · 17 December 2026 · For review
 
 - Added the offline paired comparison, CSV import, posterior sample adapter and matching command-line reports.
