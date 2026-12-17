@@ -1,4 +1,11 @@
-# Synthetic coverage check
+# Research records
+
+Start with the [rotation study](rotation/README.md) and the [complete report](../../RESEARCH.md).
+The experimental sequence covers [temperature identifiability](cross-grid/README.md),
+[companion priors](blend-transfer/README.md), [reference calibration](optical-probe/README.md)
+and [finite-pupil stress](receiver-stress/README.md). The data are synthetic.
+
+## Synthetic coverage check
 
 The separate [finite-grid reliability audit record](reliability-audit/README.md)
 contains the operational four-case demonstration and its negative full-panel result.

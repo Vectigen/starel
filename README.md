@@ -1,22 +1,76 @@
 # Tierra+
 
-**Causal reliability of spectral inverse models.**
+**Can we tell when an unseen companion has fooled a temperature estimate?**
 
-Tierra+ tests when spectral estimates become confident and wrong after the data
-or physical model changes. Its experiments use paired nuisance interventions,
-held-out atmospheric states, and exact reference calculations to distinguish
-useful corrections from reassuring diagnostics. Both successful controls and
-failed hypotheses are retained.
+Tierra+ tests whether a model can recover a physical quantity when the
+experiment changes. We start with a known answer, change one cause of the
+observed signal, and measure how often the estimate moves or becomes
+confidently wrong.
 
-## Run a reliability audit
+[Research report](RESEARCH.md) · [All nine conditions](examples/results/rotation/README.md) · [Offline explorer](examples/results/rotation/explorer.html) · [Methods](docs/index.md) · [Citation](CITATION.cff)
+
+## Two views of one source
+
+When two brown dwarfs appear as one, light from the cooler companion can
+bias the inferred temperature of the primary. We simulated four optical
+measurements, rotated the field by 90°, and repeated them. The pattern of
+photon counts decided whether to fit one atmosphere or allow a companion.
+
+![Simulated companion flags, false alarms and temperature error under five observing conditions](examples/results/rotation/overview.svg)
+
+With a **known pair direction and stable optics**, rotation reduced mean
+absolute error on synthetic blends from **64.0 to 46.7 K** compared with
+repeating the same view at equal incident photon budget. Coverage among
+accepted temperature intervals rose from 51.5% to 91.3%. Acceptance fell
+from 80.4% to 76.8%. A simpler widening rule covered more temperatures but
+left the point error unchanged.
+
+**Where it fails.** Changing the receiver's response between views caused
+1,112 false flags in 1,152 single-source trials. Unknown directions also
+reduced sensitivity. This study uses synthetic Sonora photometry and
+simulated counts. It makes no claim of a newly discovered companion or
+demonstrated instrument performance.
+
+### Reproduce the result
+
+From a source checkout with Python 3.11 and [uv](https://docs.astral.sh/uv/)
+
+```bash
+uv sync --locked --dev
+uv run --locked python -m examples.cloud_audit.replay
+uv run --locked python -m examples.cloud_audit.replay --full
+```
+
+The first command after setup checks the saved tables and independently
+recomputes 41,472 decisions from recorded counts. The full replay downloads
+about 1.2 MB of pinned model data and rebuilds five experiments in a temporary
+directory. [Offline inputs and assumptions](RESEARCH.md#reproduce-the-experiments)
+
+Open [explorer.html](examples/results/rotation/explorer.html) locally to
+switch conditions and change the allowed calibration drift. The file works
+offline. [Raw counts](examples/results/rotation/photons.csv) and
+[temperature decisions](examples/results/blend-transfer/decisions.csv) are
+included for independent analysis.
+
+### How the result developed
+
+| Experiment | What it exposed |
+|---|---|
+| [Missing cloud physics](examples/results/cross-grid/README.md) | The right atmospheric family helped on cloudy cases and left many blends confidently wrong. |
+| [Fit a companion every time](examples/results/blend-transfer/README.md) | Improved blends at the expense of single stars. |
+| [Measure a reference star](examples/results/optical-probe/README.md) | A mismatched reference could mimic a companion. |
+| [Remove the reference](examples/results/receiver-stress/README.md) | A reference-free test lost sensitivity and failed under diffraction. |
+| [Rotate the same field](examples/results/rotation/README.md) | A matched experiment isolated a useful regime and exposed its calibration limits. |
+
+## Earlier spectral reliability experiments
+
+### Audit a supplied spectral grid
 
 The supported `audit` command goes from a supplied finite spectral grid to one
 inference with an empirical accept/abstain decision and explicit failure reasons.
 This copy-paste demonstration uses the bundled, already exposed physical assets:
 
 ```bash
-git clone https://github.com/Vectigen/tierra-plus.git
-cd tierra-plus
 uv sync --dev
 AUDIT_DEMO=$(mktemp -d)
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
@@ -40,11 +94,13 @@ exercise the accept path; it is invalid as general RCTE qualification. An earlie
 demo that omitted boundary abstention from validation is retained as invalidated
 development evidence, not as a research acceptance.
 
-The next fresh test is a [prospective Sonora Diamondback cloud-omission
-challenge](docs/sonora-photometry-protocol.md). Its CC-BY-4.0 source identities,
-small bounded ingestion path, physical-coordinate partitions, synthetic noise and
-gates are frozen before inference. No Sonora reliability result has been run or
-claimed.
+The [frozen Sonora Diamondback cloud challenge](examples/results/sonora-photometry-evaluation/README.md)
+**failed**. A temperature estimator restricted to cloud-free models accepted
+42 of 48 cloud-free validation states and covered 36 of those 42. On the 240
+cloudy counterparts it accepted 77 and covered 52 of the 77. Both cloudy
+rates fell below the [protocol](docs/sonora-photometry-protocol.md) floors.
+These synthetic 16-band measurements have one fixed noise realization. The
+original preparation record describes an earlier stage of that experiment.
 
 The first controlled experiment uses **synthetic observations and known synthetic labels**, with its
 grid, error scale and target shape anchored to hashed public WASP-39b PRISM assets.

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from importlib.metadata import version
+
 import pytest
 
 from tierra_plus.cli import (
@@ -15,7 +17,7 @@ def test_cli_version_exits_cleanly(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--version"])
 
     captured = capsys.readouterr()
-    assert "0.1.0" in captured.out
+    assert captured.out.split()[-1] == version("tierra-plus")
 
 
 def test_cli_retrieve_reports_unconfigured_backend(

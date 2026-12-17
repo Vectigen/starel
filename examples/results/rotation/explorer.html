@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tierra+ · Two views of one source</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f1;color:#132f41;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 24px}
+header,.controls,.readout,.stat{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{font-size:13px}
+header{font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#096b66}
+h1{font:normal clamp(36px,5.5vw,64px)/1.03 Georgia,serif;letter-spacing:-.03em;margin:34px 0 16px}
+p{max-width:75ch;margin:10px 0 20px}
+.controls{border-block:1px solid #bcc7c3;padding:16px 0;margin:26px 0;flex-wrap:wrap}
+select{font:inherit;color:inherit;border:1px solid #879996;background:white;padding:9px;max-width:100%}
+label{font-weight:600}input{width:19px;height:19px;accent-color:#096b66;vertical-align:middle}
+section{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+figure{margin:0}svg{display:block;width:100%}
+figcaption,footer,.small{font-size:14px;color:#385261}
+small{display:block;font-weight:500;margin:5px 0}
+h2{font-size:21px;margin:0 0 10px}
+.stat{align-items:baseline;border-bottom:1px solid #cdd7d3;padding:9px 0;gap:8px}
+strong,td{font-variant-numeric:tabular-nums}
+strong{font-size:23px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #cdd7d3}
+th:first-child,td:first-child{text-align:left}
+#note{background:#e0ece8;border-left:4px solid #167670;padding:16px;margin:15px 0}
+footer{margin-top:28px;border-top:1px solid #bcc7c3;padding-top:14px}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:20px}main{max-width:580px;padding:24px 16px}.controls{display:grid;gap:12px}header{font-size:11px;letter-spacing:.04em}header span:last-child{text-align:right}select{width:100%;min-width:0}table{font-size:14px}.stat strong{font-size:20px}}
+@media(max-width:390px){.stat{flex-wrap:wrap;gap:3px}.stat span{max-width:65%}select{font-size:14px}.controls{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Tierra+</span><span>Simulation &nbsp; · &nbsp; 17 Dec 2026</span></header>
+<h1>Two views of one source</h1>
+<p>Can a change of viewing angle reveal a companion that biases a temperature estimate? Explore nine recorded experiments. The sky rotates relative to four fixed detector positions.</p>
+<div class="controls">
+<label for="scenario">Condition</label>
+<select id="scenario">
+<option value="pupil">Aligned pair · stable response</option>
+<option value="stationary">No rotation · control</option>
+<option value="unknown_axis">Unknown pair direction</option>
+<option value="closer">Half separation</option>
+<option value="width_change">Response changes between views</option>
+<option value="gaussian">Gaussian response</option>
+<option value="jitter_small">Small pointing change</option>
+<option value="jitter_large">Larger pointing change</option>
+<option value="gain_bound">Gain at the assumed limit</option>
+</select>
+<label><input type="checkbox" id="guard" checked> Allow for calibration drift</label>
+</div>
+<section>
+<figure>
+<svg viewBox="0 0 430 218" role="img" aria-label="Schematic of the same pair relative to four probe positions before and after changing orientation">
+<defs>
+<g id="cross" stroke="#769291" stroke-width="1" fill="none">
+<path d="M0 -77V77M-77 0H77" stroke-dasharray="3 4"/>
+<circle r="71" stroke="#b7c8bf"/>
+<g stroke="#0d726e" stroke-width="2" fill="#ecf2ed">
+<circle cx="-71" r="6"/><circle cx="71" r="6"/><circle cy="-71" r="6"/><circle cy="71" r="6"/>
+</g></g>
+<g id="pair"><circle id="primary" cx="-9" r="7.5" fill="#152f41"/><circle id="secondary" cx="27" r="5" fill="#ba5326"/></g>
+</defs>
+<g transform="translate(104 100)"><use href="#cross"/><use id="a" href="#pair"/></g>
+<g transform="translate(326 100)"><use href="#cross"/><use id="b" href="#pair"/></g>
+<g text-anchor="middle" font-size="13" font-weight="600" fill="#17394b">
+<text x="104" y="205">First exposure set</text><text id="caption" x="326" y="205">After 90° rotation</text>
+</g></svg>
+<figcaption>Open circles mark four J-band measurements. The two dots represent the 75% and 25% light sources. Positions are schematic. The inferred temperatures include noise.</figcaption>
+<p id="note"></p>
+</figure>
+<div aria-live="polite">
+<h2>Which model gets used?</h2>
+<p class="small">A flag selects a companion model. Otherwise, the estimator assumes one object. Each scene has 1,152 trials.</p>
+<div class="stat"><span>Blends flagged</span><strong id="hits" style="color:#076862"></strong></div>
+<div class="stat"><span>Singles flagged in error</span><strong id="false" style="color:#a03a1a"></strong></div>
+<div class="stat"><span>Mean absolute shift from blending</span><strong id="shift"></strong></div>
+<table><thead><tr><th>Temperature estimate</th><th>Single</th><th>Blend</th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="small">Mean absolute error includes every estimate. Coverage counts true temperatures inside accepted intervals. A wide interval can cover more temperatures without improving the estimate.</p>
+</div>
+</section>
+<footer>36 synthetic Sonora Bobcat states × 32 noise draws per scene. The fixed exposure budget is 20,000 nominal incident counts across two views. The drift allowance is 0.12 in log odds. Results come from the archived rotation study. No telescope observations enter this experiment.</footer>
+</main>
+<script id="dataset" type="application/json">{
+  "stationary": {
+    "nominal": {
+      "absolute_shift_k": 78.01318602790225,
+      "single_star": {
+        "n": 1152,
+        "triggers": 9,
+        "mean_absolute_error_k": 31.730024571151407,
+        "acceptance": 0.8541666666666666,
+        "conditional_coverage": 0.8973577235772358,
+        "joint_yield": 0.7664930555555556
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 9,
+        "mean_absolute_error_k": 64.11811841395006,
+        "acceptance": 0.8046875,
+        "conditional_coverage": 0.5145631067961165,
+        "joint_yield": 0.4140625
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 78.2200033034884,
+      "single_star": {
+        "n": 1152,
+        "triggers": 3,
+        "mean_absolute_error_k": 31.655816936435244,
+        "acceptance": 0.8532986111111112,
+        "conditional_coverage": 0.8972533062054934,
+        "joint_yield": 0.765625
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 2,
+        "mean_absolute_error_k": 64.02839142158429,
+        "acceptance": 0.8038194444444444,
+        "conditional_coverage": 0.5151187904967602,
+        "joint_yield": 0.4140625
+      }
+    }
+  },
+  "gaussian": {
+    "nominal": {
+      "absolute_shift_k": 51.376756912032,
+      "single_star": {
+        "n": 1152,
+        "triggers": 7,
+        "mean_absolute_error_k": 31.720892497096614,
+        "acceptance": 0.8532986111111112,
+        "conditional_coverage": 0.896236012207528,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 51.273497759667364,
+      "single_star": {
+        "n": 1152,
+        "triggers": 1,
+        "mean_absolute_error_k": 31.595799021492635,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "pupil": {
+    "nominal": {
+      "absolute_shift_k": 51.42433456727903,
+      "single_star": {
+        "n": 1152,
+        "triggers": 11,
+        "mean_absolute_error_k": 31.62154477135398,
+        "acceptance": 0.8506944444444444,
+        "conditional_coverage": 0.8989795918367347,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 51.28132785489165,
+      "single_star": {
+        "n": 1152,
+        "triggers": 3,
+        "mean_absolute_error_k": 31.478919562443576,
+        "acceptance": 0.8515625,
+        "conditional_coverage": 0.8990825688073395,
+        "joint_yield": 0.765625
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "jitter_small": {
+    "nominal": {
+      "absolute_shift_k": 51.34057796593688,
+      "single_star": {
+        "n": 1152,
+        "triggers": 8,
+        "mean_absolute_error_k": 31.538364069146365,
+        "acceptance": 0.8515625,
+        "conditional_coverage": 0.8980632008154944,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 51.260186186768095,
+      "single_star": {
+        "n": 1152,
+        "triggers": 1,
+        "mean_absolute_error_k": 31.508911029188692,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "jitter_large": {
+    "nominal": {
+      "absolute_shift_k": 51.5645969868357,
+      "single_star": {
+        "n": 1152,
+        "triggers": 21,
+        "mean_absolute_error_k": 31.9470791613263,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8961303462321792,
+        "joint_yield": 0.7638888888888888
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1151,
+        "mean_absolute_error_k": 46.69332789085144,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 51.336815861660824,
+      "single_star": {
+        "n": 1152,
+        "triggers": 7,
+        "mean_absolute_error_k": 31.547763803084266,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8981670061099797,
+        "joint_yield": 0.765625
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1151,
+        "mean_absolute_error_k": 46.69332789085144,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "gain_bound": {
+    "nominal": {
+      "absolute_shift_k": 51.72300514894402,
+      "single_star": {
+        "n": 1152,
+        "triggers": 31,
+        "mean_absolute_error_k": 32.27272092360134,
+        "acceptance": 0.8532986111111112,
+        "conditional_coverage": 0.8972533062054934,
+        "joint_yield": 0.765625
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 51.44596425676527,
+      "single_star": {
+        "n": 1152,
+        "triggers": 8,
+        "mean_absolute_error_k": 31.771797174790606,
+        "acceptance": 0.8532986111111112,
+        "conditional_coverage": 0.896236012207528,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "width_change": {
+    "nominal": {
+      "absolute_shift_k": 65.90739579245437,
+      "single_star": {
+        "n": 1152,
+        "triggers": 1143,
+        "mean_absolute_error_k": 47.27060530340235,
+        "acceptance": 0.7916666666666666,
+        "conditional_coverage": 0.9057017543859649,
+        "joint_yield": 0.7170138888888888
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 65.43043494436556,
+      "single_star": {
+        "n": 1152,
+        "triggers": 1112,
+        "mean_absolute_error_k": 47.257792413257924,
+        "acceptance": 0.7916666666666666,
+        "conditional_coverage": 0.9024122807017544,
+        "joint_yield": 0.7144097222222222
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 1152,
+        "mean_absolute_error_k": 46.69256318686223,
+        "acceptance": 0.7682291666666666,
+        "conditional_coverage": 0.9129943502824859,
+        "joint_yield": 0.7013888888888888
+      }
+    }
+  },
+  "unknown_axis": {
+    "nominal": {
+      "absolute_shift_k": 65.741129351482,
+      "single_star": {
+        "n": 1152,
+        "triggers": 14,
+        "mean_absolute_error_k": 31.741473149914725,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 482,
+        "mean_absolute_error_k": 55.366424873113964,
+        "acceptance": 0.7881944444444444,
+        "conditional_coverage": 0.698237885462555,
+        "joint_yield": 0.5503472222222222
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 66.29976335074652,
+      "single_star": {
+        "n": 1152,
+        "triggers": 1,
+        "mean_absolute_error_k": 31.55284248258443,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 459,
+        "mean_absolute_error_k": 55.7037633248392,
+        "acceptance": 0.7881944444444444,
+        "conditional_coverage": 0.6872246696035242,
+        "joint_yield": 0.5416666666666666
+      }
+    }
+  },
+  "closer": {
+    "nominal": {
+      "absolute_shift_k": 55.8244223854775,
+      "single_star": {
+        "n": 1152,
+        "triggers": 7,
+        "mean_absolute_error_k": 31.547626260833713,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 964,
+        "mean_absolute_error_k": 49.435084351838356,
+        "acceptance": 0.7769097222222222,
+        "conditional_coverage": 0.8435754189944135,
+        "joint_yield": 0.6553819444444444
+      }
+    },
+    "guarded": {
+      "absolute_shift_k": 60.889081109560934,
+      "single_star": {
+        "n": 1152,
+        "triggers": 0,
+        "mean_absolute_error_k": 31.542532770531434,
+        "acceptance": 0.8524305555555556,
+        "conditional_coverage": 0.8971486761710794,
+        "joint_yield": 0.7647569444444444
+      },
+      "blend": {
+        "n": 1152,
+        "triggers": 744,
+        "mean_absolute_error_k": 52.282969978585776,
+        "acceptance": 0.7864583333333334,
+        "conditional_coverage": 0.7660044150110376,
+        "joint_yield": 0.6024305555555556
+      }
+    }
+  }
+}</script>
+<script>
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("dataset").textContent);
+const notes = {
+  stationary:"Both views have the same angle. This control spends the same photon budget without changing the scene.",
+  pupil:"With a known direction and stable optics, the four-position pattern rotates with the pair. The detector pattern stays fixed.",
+  unknown_axis:"The direction varies uniformly. One example is drawn. A one-sided test misses many orientations and loses contrast near 45°.",
+  closer:"The same light fraction arrives from a companion at half the distance. The spatial signature weakens.",
+  width_change:"The response becomes circular between exposures. Many singles now mimic a companion. The assumed drift allowance is too small.",
+  gaussian:"The log of a Gaussian coupling response is quadratic. Constant pointing errors cancel even if the centres differ between views.",
+  jitter_small:"Recentering adds a random offset with standard deviation 0.02 response widths per axis.",
+  jitter_large:"Recentering adds 0.15 response widths per axis. Some singles exceed the assumed calibration limit despite the favourable averages.",
+  gain_bound:"Two probe gains shift. Their effect on the single-source log odds is exactly the allowed 0.12. Toggle the allowance to compare false alarms."
+};
+const percent = x => (100*x).toFixed(1)+"%";
+const kelvin = x => x.toFixed(1)+" K";
+const flags = x => x.triggers.toLocaleString("en-US")+" · "+percent(x.triggers/x.n);
+function refresh(){
+  const id = get("scenario").value;
+  const row = data[id][get("guard").checked ? "guarded" : "nominal"];
+  const single = row.single_star, blend = row.blend;
+  get("hits").textContent = flags(blend);
+  get("false").textContent = flags(single);
+  get("shift").textContent = kelvin(row.absolute_shift_k);
+  get("note").textContent = notes[id];
+  const angle = id==="unknown_axis" ? 34 : 0;
+  get("a").setAttribute("transform","rotate("+angle+")");
+  get("b").setAttribute("transform","rotate("+(id==="stationary" ? angle : angle+90)+")");
+  get("caption").textContent = id==="stationary" ? "Same orientation" : "After 90° rotation";
+  get("primary").setAttribute("cx",id==="closer" ? -4.5 : -9);
+  get("secondary").setAttribute("cx",id==="closer" ? 13.5 : 27);
+  const table = get("metrics");
+  table.replaceChildren();
+  for(const [label,key,f] of [["Mean absolute error","mean_absolute_error_k",kelvin],["Accepted","acceptance",percent],["Coverage if accepted","conditional_coverage",percent],["Accepted and covered","joint_yield",percent]]){
+    const tr = table.insertRow();
+    for(const v of [label,f(single[key]),f(blend[key])])tr.insertCell().textContent=v;
+  }
+}
+get("scenario").addEventListener("change",refresh);
+get("guard").addEventListener("change",refresh);
+refresh();
+</script>
+</body>
+</html>

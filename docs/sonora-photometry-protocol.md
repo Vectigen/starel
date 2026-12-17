@@ -1,5 +1,10 @@
 # Prospective Sonora cloud-omission challenge
 
+**Historical design.** The [completed study](../examples/results/sonora-photometry-evaluation/README.md)
+passed the cloud-free qualification and failed the cloudy challenge. This
+page preserves the pre-outcome design. The [14-band comparison](cross-grid-protocol.md)
+is a separate experiment.
+
 This protocol prepares a fresh, labelled missing-physics challenge without running
 it. The question is narrow and falsifiable: **can a finite-grid temperature audit
 calibrated only on cloud-free band photometry retain its declared selective
@@ -87,7 +92,7 @@ outcomes are visible.
 
 ## Claim boundary
 
-No reliability result exists yet. This commit establishes ingestion and a
+At the design stage the available evidence covered ingestion and a
 prospective partition only. Band-integrated synthetic magnitudes are not resolved
 spectra or real observations. The additive offset is a grey magnitude nuisance,
 not a radius or distance retrieval. Discrete 100 K labels do not imply continuous
