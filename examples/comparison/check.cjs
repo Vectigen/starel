@@ -23,6 +23,10 @@ for (const ref of expected) {
   const score = analyse(data,ref.baseline.name,ref.candidate.name,ref.panels[1]);
   check(score(ref.fraction,ref.unit,sha),ref,"demo");
 }
+const co = JSON.parse(read("compare.html").match(/^const OPACITY = (.+);$/m)[1]);
+const coRef = JSON.parse(read("../opacity_pairs/summary.json")).matched_vs_pooled;
+check(analyse(parse(co),"pooled","matched","perturbed")(.5,"C/O",
+    crypto.createHash("sha256").update(co).digest("hex")),coRef,"opacity");
 const rawSmall=read("template.csv"),small=parse(rawSmall);
 const rev=analyse(small,"B","A","clean")(.75);
 assert.equal(rev.candidate.mixed.mae,.5);
@@ -39,4 +43,4 @@ for(const bad of ["", rawSmall.trim().split("\n").slice(0,-1).join("\n"),rawSmal
     rawSmall.replace(",low,",",wrong,"),rawSmall.replace("low",'"low')]) assert.throws(()=>parse(bad));
 assert.throws(()=>analyse(small,"A","A","clean"));
 assert.throws(()=>analyse(small,"A","B","clean")(NaN));
-console.log("Passed "+expected.length+" cross-language reports and input checks.");
+console.log("Passed "+(expected.length+1)+" cross-language reports and input checks.");

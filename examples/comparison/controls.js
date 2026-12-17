@@ -1,17 +1,19 @@
 const el = id => document.getElementById(id);
 const set = (id,s) => { el(id).textContent = s; };
 const pct = (p,n=2) => (p*100).toFixed(n)+"%";
-const fmt = x => Math.abs(x)>=1e5 || (x!==0 && Math.abs(x)<.01) ? x.toExponential(2) : x.toFixed(2);
+const fmt = x => Math.abs(x)>=1e5 || (x!==0 && Math.abs(x)<.0001) ? x.toExponential(2)
+  : x.toFixed(isCO || (x!==0 && Math.abs(x)<.1) ? 5:2);
 const short = n => n.toLocaleString("en-US");
 const names = new Map(Object.entries({
-  single:"One atmosphere", mixture:"Mixture", widen:"Wider intervals",
+  clean_only:"Clean only",constant:"Constant",pooled:"Pooled",matched:"Matched",shifted:"Wrong pairs",
+  perturbed:"Perturbed",clean:"Clean",single:"One atmosphere", mixture:"Mixture", widen:"Wider intervals",
   stationary:"No rotation", gaussian:"Gaussian", pupil:"Stable pupil",
   jitter_small:"Small pointing change", jitter_large:"Large pointing change",
   gain_bound:"Gain at limit", width_change:"Width change", unknown_axis:"Unknown axis",
   closer:"Half separation", single_star:"Single stars", blend:"Blends"
 }));
-const label = s => isDemo ? names.get(s) || s : s;
-let isDemo=false, data, digest, evaluate, current, ticket=0, stressCase;
+const label = s => isDemo || isCO ? names.get(s) || s : s;
+let isDemo=false,isCO=false, data, digest, evaluate, current, ticket=0, stressCase;
 const decimal = x => Number(x.toFixed(1)).toString();
 
 
@@ -99,9 +101,13 @@ function tell(key,prefix,r) {
   set(prefix+"Story",sentence);
   const span=info.deletion_range;
   const missing=info.no_unique_root;
-  set(prefix+"Sensitivity",span ? "Omit one state at a time · "+pct(span[0],1)+"–"+pct(span[1],1)+
-      (missing?" ("+missing+" of "+r.states+" without a unique tie).":".")
-    : "No unique tie in any of the "+r.states+" state deletions.");
+  const range=span && (span[0]===span[1] ? pct(span[0],1) : pct(span[0],1)+"–"+pct(span[1],1));
+  let deletion="No single state removal produces a unique crossing.";
+  if(span) {
+    deletion=missing ? "Removing one state gives a tie at "+range+" in "+(r.states-missing)+" of "+r.states+" checks."
+      : "Omit one state at a time · "+range+".";
+  }
+  set(prefix+"Sensitivity",deletion);
 }
 
 function draw() {
@@ -111,7 +117,7 @@ function draw() {
   const a=r.baseline,b=r.candidate,base=label(a.name),test=label(b.name);
   const panel=label(r.panels[1]);
   set("baseName",base);set("testName",test);
-  set("shareLabel","Share of "+panel);
+  set("shareLabel",isCO ? "Share of "+panel.toLowerCase()+" spectra" : "Share of "+(isDemo?panel.toLowerCase():panel));
   const share=decimal(p*100)+"%";
   set("readout",share);set("at","At "+share+" · "+panel);
   plot(r,unit);
@@ -126,7 +132,14 @@ function draw() {
     const value=x=>x===null?"—":numeric?fmt(x)+u:pct(x,1);
     const x=a.mixed[key],y=b.mixed[key],d=x===null||y===null?null:y-x;
     cells(tbody,[title,value(x),value(y),d===null?"—":(d>0?"+":"")+
-      (numeric?fmt(d)+u:fmt(d*100)+" pp")]);
+      (numeric?fmt(d)+u:(d*100).toFixed(2)+" pp")]);
+  }
+  const shift=b.mean_paired_change-a.mean_paired_change;
+  cells(tbody,["Paired change",fmt(a.mean_paired_change)+u,fmt(b.mean_paired_change)+u,
+      (shift>0?"+":"")+fmt(shift)+u]);
+  if(isCO) {
+    el("demoNote").firstElementChild.textContent="Carbon-to-oxygen ratio · External simulations";
+    set("stress","The matched model moved 22.7% less between panels than the pooled model. Its error increased on all four perturbed test groups, including in the noise-free check. Compare with the constant model to see why stability alone can mislead.");
   }
   const endpoint=table("endpoints",["Panel","Method","Error","Joint yield","Accepted","Width"]);
   r.panels.forEach((name,i)=>{
@@ -136,6 +149,7 @@ function draw() {
     }
   });
   if (isDemo) {
+    el("demoNote").firstElementChild.textContent="Observation design · Simulated receiver";
     const [stable,fixed,changed]=stressCase.map(m=>(1-p)*m[0].mae+p*m[1].mae);
     const root=(fixed-stable)/(changed-stable);
     const note=root>=0 && root<=1?"The advantage disappears if "+pct(root,1)+" of rotated observations experience the simulated width change.":"Even the simulated width change leaves lower error than the fixed baseline at this mix.";
@@ -153,6 +167,7 @@ function selectModels(event) {
 }
 function clear() {
   el("analysis").hidden=true;
+  for(const id of ["reset","opacity"]) el(id).setAttribute("aria-pressed","false");
   el("issue").hidden=true;
   current=null;
   set("tag","Paired model comparison");
@@ -166,40 +181,44 @@ function problem(message) {
   el("issue").hidden=false;
   el("guide").open=true;
 }
-async function openFile(files) {
+async function openFile(files,co=false) {
   const id=++ticket;
   clear();
   try {
     if (files && files.length!==1) throw Error("Choose one CSV containing both methods.");
     const file=files?.[0];
     if (file && file.size>Paired.limit) throw Error("The file exceeds 16 MiB.");
-    const bytes=file?await file.arrayBuffer():new TextEncoder().encode(DEMO);
+    const bytes=file?await file.arrayBuffer():new TextEncoder().encode(co ? OPACITY : DEMO);
     const sha=globalThis.crypto?.subtle ? Array.from(new Uint8Array(
       await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join(""):null;
     if (id!==ticket) return;
     const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
     data=Paired.parse(text);
     digest=sha;
-    isDemo=!file;
+    isDemo=!file && !co;
+    isCO=!file && co;
+    el("reset").setAttribute("aria-pressed",String(isDemo));
+    el("opacity").setAttribute("aria-pressed",String(isCO));
     if(isDemo) {
       const first=Paired.analyse(data,"stationary","pupil","blend")(0);
       const last=Paired.analyse(data,"stationary","width_change","blend")(0);
       stressCase=[first.candidate.endpoints,first.baseline.endpoints,last.candidate.endpoints];
     }
-    set("fileName",file?file.name:"Sonora simulation");
-    set("count",data.states.size+" states × "+data.draws+" draws · 2 panels · "+data.arms.length+" methods · "+short(data.rows)+" rows");
-    set("tag",isDemo?"Paired model comparison   /   Synthetic spectra":"Paired model comparison   /   Local CSV");
-    set("headline",isDemo?"When does fitting a companion help?":"Where do the models trade places?");
+    set("fileName",file?file.name:isCO?"Opacity simulation":"Sonora simulation");
+    set("count",data.states.size+" states × "+data.draws+(data.draws===1?" draw":" draws")+" · 2 panels · "+data.arms.length+" methods · "+short(data.rows)+" rows");
+    set("tag",isDemo || isCO?"Paired model comparison   /   Synthetic spectra":"Paired model comparison   /   Local CSV");
+    set("headline",isCO?"Does greater stability improve accuracy?":isDemo?"When does fitting a companion help?":"Where do the models trade places?");
     for(const key of ["base","test","second"]) {
       const options=key==="second"?data.panels:data.arms;
       el(key).replaceChildren(...options.map(v=>new Option(label(v),v)));
     }
     el("test").selectedIndex=1;
     el("second").selectedIndex=1;
-    el("unit").value=isDemo?"K":"";
-    el("unit").disabled=isDemo;
+    if(isCO){ el("base").value="pooled"; el("test").value="matched"; }
+    el("unit").value=isDemo?"K":isCO?"C/O":"";
+    el("unit").disabled=isDemo || isCO;
     el("share").value="25";
-    el("demoNote").hidden=!isDemo;
+    el("demoNote").hidden=!isDemo && !isCO;
     el("guide").open=false;
     selectModels();
     el("analysis").hidden=false;
@@ -217,6 +236,8 @@ el("sample").onclick=()=>save(sample,"text/csv","tierra-template.csv");
 el("demoCSV").onclick=()=>save(DEMO,"text/csv","tierra-simulation.csv");
 el("save").onclick=()=>{if(current)save(JSON.stringify(current,null,2)+"\n","application/json","tierra-comparison.json");};
 el("reset").onclick=()=>openFile();
+el("opacity").onclick=()=>openFile(undefined,true);
+el("coCSV").onclick=()=>save(OPACITY,"text/csv","tierra-opacity.csv");
 window.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("dropping");});
 window.addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("dropping");});
 window.addEventListener("drop",e=>{

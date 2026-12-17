@@ -56,7 +56,7 @@ def _read(raw: bytes) -> tuple[dict[Key, Values], list[str], list[str], list[str
             raise ValueError(f"Changed truth for state on row {line}")
         accepted = int(row[-1])
         covered = accepted * int(lo <= y <= hi)
-        data[key] = (abs(p - y), covered, accepted - covered, accepted, hi - lo)
+        data[key] = (abs(p - y), covered, accepted - covered, accepted, hi - lo, p)
         arms[arm] = panels[panel] = None
         keys[state].add(draw)
     if len(panels) != 2 or len(arms) < 2 or len(keys) < 2:
@@ -134,7 +134,7 @@ def compare(
             other = data[candidate, panel, state, draw]
             paired[panel, state].append(tuple(b - a for a, b in zip(v, other, strict=True)))
         if arm in (baseline, candidate):
-            groups[arm, panel].append(v)
+            groups[arm, panel].append(v[:-1])
 
     def method(arm: str) -> dict[str, Any]:
         means = [
@@ -142,7 +142,17 @@ def compare(
             for k in panels
         ]
         mixed = [(1 - fraction) * a + fraction * b for a, b in zip(*means, strict=True)]
-        return {"name": arm, "endpoints": [_metrics(v) for v in means], "mixed": _metrics(mixed)}
+        change = math.fsum(
+            abs(v[-1] - data[arm, second, s, d][-1])
+            for (a, k, s, d), v in data.items()
+            if a == arm and k == panels[0]
+        ) / (n * len(states))
+        return {
+            "name": arm,
+            "mean_paired_change": change,
+            "endpoints": [_metrics(v) for v in means],
+            "mixed": _metrics(mixed),
+        }
 
     return {
         "schema": "tierra.paired.v1",

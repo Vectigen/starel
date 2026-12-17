@@ -256,6 +256,7 @@
     "rows": 5120,
     "baseline": {
       "name": "pooled",
+      "mean_paired_change": 0.030417735302154948,
       "endpoints": [
         {
           "mae": 0.27810195985753217,
@@ -285,6 +286,7 @@
     },
     "candidate": {
       "name": "matched",
+      "mean_paired_change": 0.02351278794205744,
       "endpoints": [
         {
           "mae": 0.2827396669106699,

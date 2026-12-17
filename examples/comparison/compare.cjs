@@ -60,7 +60,7 @@ const Paired = (() => {
       if (!methods.has(arm)) methods.set(arm, new Map());
       if (methods.get(arm).has(panel)) fail("Repeated prediction for this method, panel, state and draw.");
       const a = +row[8], hit = a * (lo <= truth && truth <= hi);
-      methods.get(arm).set(panel, [Math.abs(estimate - truth), hit, a-hit, a, hi-lo]);
+      methods.get(arm).set(panel, [Math.abs(estimate - truth), hit, a-hit, a, hi-lo,estimate]);
       rows++;
     }
     if (panels.size !== 2 || arms.size < 2 || states.size < 2)
@@ -108,6 +108,16 @@ const Paired = (() => {
       throw Error("Choose two different methods and an existing panel.");
     const panels = [data.panels.find(p=>p!==second),second];
     const methods = [base,test].map(name=>({name,endpoints:[]}));
+    for (const method of methods) {
+      let change=0;
+      for(const state of data.states.values()) {
+        for(const draw of state.draws.values()) {
+          const m=draw.get(method.name);
+          change+=Math.abs(m.get(panels[0])[5]-m.get(panels[1])[5]);
+        }
+      }
+      method.mean_paired_change=change/(data.states.size*data.draws);
+    }
     const delta = panels.map(panel => {
       const totals = [zero(),zero()], changes = [];
       for (const {draws} of data.states.values()) {

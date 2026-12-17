@@ -119,6 +119,8 @@ def render(raw: bytes) -> str:
     for key, src in [("ENGINE", "compare.cjs"), ("CONTROLS", "controls.js")]:
         text = text.replace("{{" + key + "}}", (HERE / src).read_text().rstrip())
     text = text.replace("{{TEMPLATE}}", json.dumps((HERE / "template.csv").read_text()))
+    second = (HERE.parent / "opacity_pairs" / "decisions.csv").read_text()
+    text = text.replace("{{OPACITY}}", json.dumps(second).replace("<", "\\u003c"))
     return text.replace("{{DEMO}}", json.dumps(raw.decode()).replace("<", "\\u003c"))
 
 
