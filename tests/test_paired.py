@@ -115,3 +115,27 @@ def test_archive_replay_and_orientation_stress():
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node needed for the browser parity test")
 def test_javascript_matches_python():
     subprocess.run(["node", str(HERE / "check.cjs")], check=True)
+
+
+def test_export_equal_weight_draws():
+    from tierra_plus.paired import from_samples
+
+    rows = [
+        (arm, panel, str(s), "0", s, [s - 1.0, s + 0.5, s + 1.0], True)
+        for arm in ["A", "B"]
+        for panel in ["clean", "noisy"]
+        for s in (1, 2)
+    ]
+    r = report(from_samples(rows))
+    assert r["baseline"]["mixed"]["mae"] == 0.5
+    assert r["candidate"]["mean_paired_change"] == 0.0
+    assert r["baseline"]["mixed"]["width"] == pytest.approx(1.8)
+    for invalid in (
+        rows[:-1],
+        [(*rows[0][:5], [1.0, float("nan")], True), *rows[1:]],
+        [(*rows[0][:-1], "0"), *rows[1:]],
+    ):
+        with pytest.raises(ValueError):
+            from_samples(invalid)
+    with pytest.raises(ValueError):
+        from_samples(rows, level=1.0)

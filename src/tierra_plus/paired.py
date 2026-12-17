@@ -172,3 +172,42 @@ def compare(
             for i, name in enumerate(METRICS)
         },
     }
+
+
+def from_samples(
+    rows: Iterable[tuple[str, str, str, str, float, Iterable[float], bool]],
+    *,
+    level: float = 0.90,
+) -> bytes:
+    """Convert labelled, equally weighted scalar posterior draws to a validated CSV.
+
+    Each tuple contains method, panel, state, noise draw ID, truth, posterior
+    samples and an explicit acceptance flag. The estimate is the median and
+    the interval is central with the requested nominal level. Resample weighted
+    posteriors externally before using this interface.
+    """
+    import numpy as np
+
+    if not 0 < level < 1:
+        raise ValueError("Choose a level strictly between 0 and 1")
+    tail = (1 - level) / 2
+    buffer = io.StringIO(newline="")
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(COLUMNS)
+    for idx, (arm, panel, state, draw, y, posterior, accepted) in enumerate(rows, 1):
+        if not all(isinstance(k, str) for k in (arm, panel, state, draw)):
+            raise ValueError(f"Row {idx} needs string identifiers")
+        if not isinstance(accepted, (bool, np.bool_)):
+            raise ValueError(f"Row {idx} needs a boolean acceptance flag")
+        samples = np.asarray(list(posterior), dtype=float)
+        if samples.ndim != 1 or len(samples) < 2 or not np.isfinite(samples).all():
+            raise ValueError(f"Row {idx} needs at least two finite scalar samples")
+        lo, point, hi = np.quantile(samples, [tail, 0.5, 1 - tail], method="linear")
+        writer.writerow(
+            [arm, panel, state, draw, float(y), float(point), float(lo), float(hi), int(accepted)]
+        )
+        if buffer.tell() > LIMIT:
+            raise ValueError("Maximum file size is 16 MiB")
+    raw = buffer.getvalue().encode()
+    _read(raw)
+    return raw
