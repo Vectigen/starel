@@ -13,6 +13,7 @@ from tierra_plus.exceptions import IntegrationNotConfiguredError
 from tierra_plus.forward.prt_wrapper import PetitRadTransForwardModel
 from tierra_plus.forward.tierra_wrapper import TierraForwardModel
 from tierra_plus.models import AtmosphericState, BackendConfig
+from tierra_plus.paired import LIMIT, compare
 from tierra_plus.reliability import AuditCriteria, run_reliability_audit, write_audit_report
 
 TIERRA_SOURCE_URL = "https://github.com/disruptiveplanets/tierra"
@@ -25,6 +26,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tierra-plus")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command")
+
+    paired = subparsers.add_parser("compare", help="Compare paired predictions in two panels.")
+    paired.add_argument("csv", type=Path)
+    paired.add_argument("--baseline", required=True)
+    paired.add_argument("--candidate", required=True)
+    paired.add_argument("--second", required=True, help="Panel whose share varies from 0 to 1.")
+    paired.add_argument("--fraction", type=float, default=0.5)
+    paired.add_argument("--unit", default="")
 
     retrieve = subparsers.add_parser("retrieve", help="Run a retrieval backend for one spectrum.")
     retrieve.add_argument("--backend", choices=("tierra", "petitradtrans"), required=True)
@@ -90,6 +99,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command is None:
         parser.print_help()
+        return 0
+    if args.command == "compare":
+        try:
+            with args.csv.open("rb") as src:
+                report = compare(
+                    src.read(LIMIT + 1),
+                    baseline=args.baseline,
+                    candidate=args.candidate,
+                    second=args.second,
+                    fraction=args.fraction,
+                    unit=args.unit,
+                )
+        except (ValueError, OSError) as exc:
+            print(f"Cannot compare predictions — {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(report, indent=2, allow_nan=False))
         return 0
     if args.command == "audit":
         try:
