@@ -70,3 +70,51 @@ def fit(
     except (np.linalg.LinAlgError, FloatingPointError) as err:
         raise ValueError("Check covariance definiteness and numerical range") from err
     return Fit(float(log_z), float(chi2[valid].min()), posterior)
+
+
+@dataclass(frozen=True)
+class Prediction:
+    """One measurement conditioned on all the others."""
+
+    mean: float
+    error: float
+    log_density: float
+
+
+def _holdout(
+    observed: ArrayLike,
+    covariance: ArrayLike,
+    predictions: ArrayLike,
+    prior: ArrayLike,
+    joint: Fit | None = None,
+) -> list[Prediction]:
+    """Refit each subset and propagate correlated noise into the omitted value.
+
+    The optional joint fit must use these exact inputs. The conditional
+    log density is log p(all) minus log p(retained). Errors are data minus
+    the conditional mean. The splits share measurements and are dependent.
+    """
+    y, c, x, p = _inputs(observed, covariance, predictions, prior)
+    if y.size < 2:
+        raise ValueError("Holdout requires at least two measurements")
+    if joint is None:
+        joint = fit(y, c, x, p)
+    result = []
+    for j in range(y.size):
+        keep = np.arange(y.size) != j
+        reduced = c[np.ix_(keep, keep)]
+        training = fit(y[keep], reduced, x[:, keep], p)
+        correction = np.linalg.solve(reduced, c[keep, j])
+        predicted = x[:, j] + (y[keep] - x[:, keep]) @ correction
+        mean = float(training.posterior @ predicted)
+        result.append(
+            Prediction(mean, float(y[j] - mean), joint.log_evidence - training.log_evidence)
+        )
+    return result
+
+
+def holdout(
+    observed: ArrayLike, covariance: ArrayLike, predictions: ArrayLike, prior: ArrayLike
+) -> list[Prediction]:
+    """Predict each omitted measurement, conditioning on correlated noise."""
+    return _holdout(observed, covariance, predictions, prior)

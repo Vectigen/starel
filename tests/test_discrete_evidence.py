@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tierra_plus.evidence import fit
+from tierra_plus.evidence import fit, holdout
 
 
 def test_analytic_mixture_and_excluded_perfect_fit():
@@ -36,3 +36,20 @@ def test_grid_refinement_conserves_evidence_even_in_tails():
 def test_rejects_invalid_priors_and_noise(args):
     with pytest.raises(ValueError):
         fit(*args)
+
+
+def test_conditional_density_matches_analytic_correlated_normal():
+    pred = holdout([2, 4], [[4, 3], [3, 9]], [[0, 0]], [1])[1]
+    assert pred.mean == pytest.approx(1.5)
+    assert pred.error == pytest.approx(2.5)
+    assert pred.log_density == pytest.approx(-0.5 * (np.log(2 * np.pi * 6.75) + 2.5**2 / 6.75))
+
+
+def test_hidden_measurement_cannot_select_its_own_template():
+    def predict(x):
+        return holdout([1, x], np.eye(2), [[0, 10], [2, 20]], [3, 1])[1]
+
+    assert predict(10).mean == predict(20).mean == pytest.approx(12.5)
+    assert predict(10).log_density > predict(20).log_density
+    with pytest.raises(ValueError):
+        holdout([1], [[1]], [[1]], [1])
