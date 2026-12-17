@@ -1,0 +1,9 @@
+arm,panel,state,draw,truth,estimate,lower,upper,accepted
+A,clean,low,1,1,1,0,2,1
+A,clean,high,1,3,3,2,4,1
+A,noisy,low,1,1,3,2,4,1
+A,noisy,high,1,3,5,4,6,1
+B,clean,low,1,1,2,1,3,1
+B,clean,high,1,3,4,3,5,0
+B,noisy,low,1,1,1,1,1,1
+B,noisy,high,1,3,3,3,3,1

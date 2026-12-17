@@ -114,6 +114,7 @@ def render(raw: bytes) -> str:
     text = (HERE / "layout.html").read_text()
     for key, src in [("ENGINE", "compare.js"), ("CONTROLS", "controls.js")]:
         text = text.replace("{{" + key + "}}", (HERE / src).read_text().rstrip())
+    text = text.replace("{{TEMPLATE}}", json.dumps((HERE / "template.csv").read_text()))
     return text.replace("{{DEMO}}", json.dumps(raw.decode()).replace("<", "\\u003c"))
 
 
