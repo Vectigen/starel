@@ -79,3 +79,31 @@ def test_bilinear_grid_edges_and_interior_in_flux():
     np.testing.assert_allclose(result[1], surface[:, :2, :2].sum(axis=(1, 2)))
     with pytest.raises(ValueError):
         bands(surface, np.array([[899, 5, 1]]))
+
+
+def test_no_relative_win_can_override_a_failed_fit():
+    from examples.cloud_validation.validate import compare
+
+    single = {"lnZ": 0, "adequate": True}
+    pair = {"lnZ": 50, "adequate": False}
+    assert compare(single, pair) == dict(
+        delta=50, leader="binary", neither=False, choice="inconclusive"
+    )
+    assert compare(single, single)["choice"] == "inconclusive"
+
+
+def test_integrated_recovers_full_design_and_keeps_failures():
+    with (OUTPUT / "fits.csv").open() as stream:
+        fits = list(csv.DictReader(stream))
+    with (OUTPUT / "comparisons.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(fits) == 12 * 2 * 2 * 2 * 3
+    assert len(rows) == 12 * 2 * 2 * 2 * 2
+    assert len(
+        {tuple(r[x] for x in ("name", "factor", "scaled", "floor", "model")) for r in rows}
+    ) == len(rows)
+    assert any(r["choice"] == "inconclusive" for r in rows)
+    for r in fits:
+        assert float(r["m05"]) <= float(r["m50"]) <= float(r["m95"])
+        score = sum(float(r["logp_" + k]) for k in ["J", "H", "Ks"])
+        assert np.isclose(float(r["predictive"]), score)
