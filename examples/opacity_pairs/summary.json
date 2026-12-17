@@ -1,0 +1,504 @@
+{
+  "matching": {
+    "train": {
+      "n_noise": 8355840,
+      "rows": 1024,
+      "identical_noise": false,
+      "rms_noise_difference": 537330323786.30676,
+      "max_noise_difference": 1549634002464463.8
+    },
+    "test": {
+      "n_noise": 4177721,
+      "rows": 512,
+      "identical_noise": false,
+      "rms_noise_difference": 1171672573025841.2,
+      "max_noise_difference": 2.373743404139584e+18
+    },
+    "unique_states": 1792,
+    "quality": {
+      "spectra/v6_cloud/shard_0000.h5": {
+        "missing": 2139,
+        "affected": 9,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0001.h5": {
+        "missing": 2035,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0002.h5": {
+        "missing": 2374,
+        "affected": 7,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0003.h5": {
+        "missing": 1756,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0004.h5": {
+        "missing": 2585,
+        "affected": 13,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0005.h5": {
+        "missing": 1485,
+        "affected": 7,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0006.h5": {
+        "missing": 2205,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0007.h5": {
+        "missing": 2712,
+        "affected": 10,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0008.h5": {
+        "missing": 2126,
+        "affected": 11,
+        "replaced": 0
+      },
+      "spectra/v6_cloud/shard_0009.h5": {
+        "missing": 1537,
+        "affected": 9,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0000.h5": {
+        "missing": 1850,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0001.h5": {
+        "missing": 1941,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0002.h5": {
+        "missing": 2435,
+        "affected": 5,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0003.h5": {
+        "missing": 1498,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0004.h5": {
+        "missing": 2627,
+        "affected": 13,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0005.h5": {
+        "missing": 1640,
+        "affected": 9,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0006.h5": {
+        "missing": 1702,
+        "affected": 8,
+        "replaced": 0
+      },
+      "spectra/v7_opmarg/shard_0007.h5": {
+        "missing": 2499,
+        "affected": 11,
+        "replaced": 0
+      },
+      "heldout/clean/shard_7773.h5": {
+        "missing": 2323,
+        "affected": 12,
+        "replaced": 0
+      },
+      "heldout/clean/shard_7774.h5": {
+        "missing": 1370,
+        "affected": 9,
+        "replaced": 0
+      },
+      "heldout/clean/shard_7775.h5": {
+        "missing": 2715,
+        "affected": 10,
+        "replaced": 0
+      },
+      "heldout/clean/shard_7776.h5": {
+        "missing": 3033,
+        "affected": 14,
+        "replaced": 143
+      },
+      "heldout/perturbed/shard_7773.h5": {
+        "missing": 3124,
+        "affected": 14,
+        "replaced": 56
+      },
+      "heldout/perturbed/shard_7774.h5": {
+        "missing": 1088,
+        "affected": 9,
+        "replaced": 0
+      },
+      "heldout/perturbed/shard_7775.h5": {
+        "missing": 2744,
+        "affected": 9,
+        "replaced": 0
+      },
+      "heldout/perturbed/shard_7776.h5": {
+        "missing": 3369,
+        "affected": 13,
+        "replaced": 127
+      }
+    },
+    "omitted_blocks": [
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      75,
+      76,
+      77,
+      78,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      147,
+      148,
+      149,
+      150,
+      152,
+      153,
+      154
+    ]
+  },
+  "matched_vs_pooled": {
+    "schema": "tierra.paired.v1",
+    "sha256": "7fd1af4f249aa0768ffd582291c5ba23b29de7fd1427d4da553f5eb5a4e24357",
+    "unit": "C/O",
+    "panels": [
+      "clean",
+      "perturbed"
+    ],
+    "fraction": 0.5,
+    "states": 512,
+    "draws": 1,
+    "rows": 5120,
+    "baseline": {
+      "name": "pooled",
+      "endpoints": [
+        {
+          "mae": 0.27810195985753217,
+          "yield": 0.89453125,
+          "miss": 0.10546875,
+          "acceptance": 1.0,
+          "width": 1.1256324533760598,
+          "conditional_coverage": 0.89453125
+        },
+        {
+          "mae": 0.2819766423108301,
+          "yield": 0.888671875,
+          "miss": 0.111328125,
+          "acceptance": 1.0,
+          "width": 1.1256324533760598,
+          "conditional_coverage": 0.888671875
+        }
+      ],
+      "mixed": {
+        "mae": 0.2800393010841811,
+        "yield": 0.8916015625,
+        "miss": 0.1083984375,
+        "acceptance": 1.0,
+        "width": 1.1256324533760598,
+        "conditional_coverage": 0.8916015625
+      }
+    },
+    "candidate": {
+      "name": "matched",
+      "endpoints": [
+        {
+          "mae": 0.2827396669106699,
+          "yield": 0.896484375,
+          "miss": 0.103515625,
+          "acceptance": 1.0,
+          "width": 1.1315829431330133,
+          "conditional_coverage": 0.896484375
+        },
+        {
+          "mae": 0.28371615786289,
+          "yield": 0.89453125,
+          "miss": 0.10546875,
+          "acceptance": 1.0,
+          "width": 1.1315829431330133,
+          "conditional_coverage": 0.89453125
+        }
+      ],
+      "mixed": {
+        "mae": 0.2832279123867799,
+        "yield": 0.8955078125,
+        "miss": 0.1044921875,
+        "acceptance": 1.0,
+        "width": 1.1315829431330133,
+        "conditional_coverage": 0.8955078125
+      }
+    },
+    "crossings": {
+      "mae": {
+        "kind": "higher",
+        "fraction": null,
+        "deletion_range": null,
+        "no_unique_root": 512
+      },
+      "yield": {
+        "kind": "higher",
+        "fraction": null,
+        "deletion_range": [
+          0.0,
+          0.0
+        ],
+        "no_unique_root": 509
+      },
+      "miss": {
+        "kind": "lower",
+        "fraction": null,
+        "deletion_range": [
+          0.0,
+          0.0
+        ],
+        "no_unique_root": 509
+      },
+      "acceptance": {
+        "kind": "tie",
+        "fraction": null,
+        "deletion_range": null,
+        "no_unique_root": 512
+      },
+      "width": {
+        "kind": "higher",
+        "fraction": null,
+        "deletion_range": null,
+        "no_unique_root": 512
+      }
+    }
+  },
+  "methods": {
+    "constant": {
+      "clean": {
+        "mae": 0.34862853323107856,
+        "width": 1.2513787698262604,
+        "covered": 460,
+        "n": 512,
+        "shard_mae": [
+          0.335171940616533,
+          0.375792876721448,
+          0.32964786430090953,
+          0.3539014512854237
+        ]
+      },
+      "perturbed": {
+        "mae": 0.34862853323107856,
+        "width": 1.2513787698262604,
+        "covered": 460,
+        "n": 512,
+        "shard_mae": [
+          0.335171940616533,
+          0.375792876721448,
+          0.32964786430090953,
+          0.3539014512854237
+        ]
+      },
+      "mean_shift": 0.0
+    },
+    "clean_only": {
+      "clean": {
+        "mae": 0.2753671712653074,
+        "width": 1.123032876769832,
+        "covered": 459,
+        "n": 512,
+        "shard_mae": [
+          0.2685579852127574,
+          0.2846638101864895,
+          0.2696785286678218,
+          0.27856836099416094
+        ]
+      },
+      "perturbed": {
+        "mae": 0.2810643069708548,
+        "width": 1.123032876769832,
+        "covered": 454,
+        "n": 512,
+        "shard_mae": [
+          0.27350029629012895,
+          0.29538512794561717,
+          0.2698390218313765,
+          0.2855327818162966
+        ]
+      },
+      "mean_shift": 0.035243935069273744
+    },
+    "pooled": {
+      "clean": {
+        "mae": 0.27810195985753217,
+        "width": 1.1256324533760598,
+        "covered": 458,
+        "n": 512,
+        "shard_mae": [
+          0.272050804065175,
+          0.2867475762886429,
+          0.27024328336168685,
+          0.28336617571462386
+        ]
+      },
+      "perturbed": {
+        "mae": 0.2819766423108301,
+        "width": 1.1256324533760598,
+        "covered": 455,
+        "n": 512,
+        "shard_mae": [
+          0.2763509472461374,
+          0.29011006739476014,
+          0.2737316832444386,
+          0.2877138713579842
+        ]
+      },
+      "mean_shift": 0.030417735302154945
+    },
+    "matched": {
+      "clean": {
+        "mae": 0.2827396669106699,
+        "width": 1.1315829431330133,
+        "covered": 459,
+        "n": 512,
+        "shard_mae": [
+          0.2770907501371848,
+          0.289817579536416,
+          0.27416707672592977,
+          0.2898832612431489
+        ]
+      },
+      "perturbed": {
+        "mae": 0.28371615786289006,
+        "width": 1.1315829431330133,
+        "covered": 458,
+        "n": 512,
+        "shard_mae": [
+          0.2786584986167371,
+          0.2904392381871772,
+          0.2766810342824455,
+          0.2890858603652004
+        ]
+      },
+      "mean_shift": 0.02351278794205744
+    },
+    "shifted": {
+      "clean": {
+        "mae": 0.3101078097650729,
+        "width": 1.165037630416661,
+        "covered": 466,
+        "n": 512,
+        "shard_mae": [
+          0.3010984996055881,
+          0.32965807793391266,
+          0.29202108377213376,
+          0.31765357774865716
+        ]
+      },
+      "perturbed": {
+        "mae": 0.31103065312049316,
+        "width": 1.165037630416661,
+        "covered": 463,
+        "n": 512,
+        "shard_mae": [
+          0.3042669862546262,
+          0.3298624400920239,
+          0.29268379959745017,
+          0.3173093865378722
+        ]
+      },
+      "mean_shift": 0.014845214345251607
+    }
+  },
+  "criteria": {
+    "shifted_error": false,
+    "smaller_change": true,
+    "clean_budget": false,
+    "beats_wrong_pairs": true
+  },
+  "passes": false,
+  "perturbed_differences": [
+    0.002307551370599681,
+    0.00032917079241706615,
+    0.00294935103800692,
+    0.00137198900721619
+  ]
+}

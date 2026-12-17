@@ -17,7 +17,15 @@ SHARDS = (7773, 7774, 7775, 7776)
 PANELS = ("clean", "perturbed")
 
 
-def data(cache):
+def select_channels(training):
+    complete = np.isfinite(training).all(axis=0).reshape(-1, 20).all(axis=1)
+    good = np.repeat(complete, 20)
+    if not good.any():
+        raise ValueError("No complete training blocks")
+    return good, np.median(training[:, good], axis=0)
+
+
+def data(cache, strict=False):
     import h5py
 
     expected = json.loads((HERE / "shards.json").read_text())
@@ -26,6 +34,17 @@ def data(cache):
     grid = None
     names = None
     out = {}
+    quality = {}
+    training = []
+    for panel in TRAIN:
+        for i in range(8):
+            k = filekey(panel, i)
+            if digest(cache / k) != expected[k]:
+                raise ValueError("Unexpected training input")
+            with h5py.File(cache / k, "r") as f:
+                training.append(f["spectra"][:].astype(float))
+    good, medians = select_channels(np.concatenate(training))
+    del training
     for k in files():
         path = cache / k
         if digest(path) != expected[k]:
@@ -48,15 +67,36 @@ def data(cache):
             or noiseless.shape != x.shape
             or sigma.shape != x.shape
             or p.shape != (128, 16)
-            or np.any(sigma <= 0)
-            or not all(np.isfinite(v).all() for v in (p, x, sigma, noiseless, a))
+            or not all(np.isfinite(v).all() for v in (p, a))
+            or (
+                strict
+                and (
+                    np.any(sigma <= 0)
+                    or not all(np.isfinite(v).all() for v in (x, sigma, noiseless))
+                )
+            )
         ):
             raise ValueError(f"Shape, finiteness or uncertainty failure {k}")
+        use = np.ones(10000, dtype=bool) if strict else good
+        bad = ~np.isfinite(x)
+        quality[k] = dict(
+            missing=int(bad.sum()),
+            affected=int(bad.any(axis=1).sum()),
+            replaced=int(bad[:, use].sum()),
+        )
+        valid = np.isfinite(x) & np.isfinite(noiseless) & np.isfinite(sigma) & (sigma > 0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            residual = np.where(valid, (x - noiseless) / sigma, np.nan)[:, use]
+        x = x[:, use] if strict else np.where(bad[:, use], medians, x[:, use])
         rms = np.sqrt(np.mean(x**2, axis=1, keepdims=True))
         if np.any(rms <= 0):
             raise ValueError(f"Invalid normalization {k}")
-        out[k] = (p, (x / rms).reshape(len(x), 500, 20).mean(axis=2), (x - noiseless) / sigma)
-    return out, names.index("carbon_to_oxygen")
+        out[k] = (p, (x / rms).reshape(len(x), -1, 20).mean(axis=2), residual)
+    return (
+        out,
+        names.index("carbon_to_oxygen"),
+        dict(quality=quality, omitted_blocks=np.flatnonzero(~good[::20]).tolist()),
+    )
 
 
 def assemble(rows):
@@ -73,11 +113,15 @@ def assemble(rows):
             same = np.all(a[0] == b[0], axis=1).sum()
             raise ValueError(f"{name} matched states {same}/{len(a[0])}")
         delta = a[2] - b[2]
+        valid = np.isfinite(delta)
+        if not valid.any():
+            raise ValueError("Cannot compare paired noise")
         detail[name] = dict(
+            n_noise=int(valid.sum()),
             rows=len(delta),
             identical_noise=bool(np.array_equal(a[2], b[2])),
-            rms_noise_difference=float(np.sqrt(np.mean(delta**2))),
-            max_noise_difference=float(abs(delta).max()),
+            rms_noise_difference=float(np.sqrt(np.mean(delta[valid] ** 2))),
+            max_noise_difference=float(abs(delta[valid]).max()),
         )
     # Ignore SNR and calibration scatter, as well as the two velocity nuisances,
     # when detecting a shared physical state between splits.
@@ -130,8 +174,8 @@ def radius(abs_residuals):
     return float(np.sort(abs_residuals)[pos - 1])
 
 
-def run(cache):
-    rows, index = data(cache)
+def run(cache, strict=False):
+    rows, index, masks = data(cache, strict)
     train, cal, test, noise = assemble(rows)
     model = fits(train[0][1], train[1][1], train[0][0][:, index].astype(float))
     text = io.StringIO()
@@ -145,7 +189,7 @@ def run(cache):
                 writer.writerow(
                     [arm, panel, key, 0, float(t), float(v), float(v - q), float(v + q), 1]
                 )
-    return text.getvalue().encode(), noise
+    return text.getvalue().encode(), dict(noise, **masks)
 
 
 def summarize(raw):
@@ -199,8 +243,9 @@ def summarize(raw):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("cache", type=Path)
+    parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
-    raw, match = run(args.cache)
+    raw, match = run(args.cache, args.strict)
     result = dict(matching=match, **summarize(raw))
     for filename, content in [
         ("decisions.csv", raw),
@@ -212,4 +257,4 @@ if __name__ == "__main__":
                 raise ValueError("Numerical or input change in " + filename)
         else:
             dest.write_bytes(content)
-    print(match, result["criteria"], result["perturbed_differences"])
+    print(match["test"], result["criteria"], result["perturbed_differences"])
