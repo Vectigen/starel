@@ -1,6 +1,7 @@
 import csv
 
 import numpy as np
+import pytest
 
 from examples.cloud_validation import OUTPUT
 from examples.cloud_validation.panel import measurement
@@ -20,3 +21,24 @@ def test_mass_and_contrast_never_enter_fit_table():
     assert c[0, 1] > 0
     assert np.isclose(c[0, 0] - c[0, 1], 0.032**2)
     np.testing.assert_allclose(measurement(rows[0], 0.1)[1] - c, np.eye(3) * 0.01)
+
+
+def test_two_stage_interpolation_disallows_extrapolation():
+    from examples.cloud_validation.tracks import interpolate
+
+    toy = np.array([[1, 1, 0], [1, 3, 2], [4, 1, 4], [4, 5, 8]])
+    assert interpolate(toy, 2.0, 2.0)[0] == pytest.approx(3.0)
+    assert np.isnan(interpolate(toy, 2.0, 4.0)[0])
+    assert interpolate(toy, 4.0, 4.0)[0] == pytest.approx(7.0)
+    with pytest.raises(ValueError):
+        interpolate(toy, 0.99, 1.0)
+
+
+def test_wrong_radius_unit_stops_run():
+    from examples.cloud_validation.tracks import audit
+
+    row = np.array([[0.002, 0.001, -5.127, 749.58, 3.017, 1.581]])
+    assert audit(row)["max_fractional_error_gravity"] < 0.002
+    row[0, -1] *= 9.73
+    with pytest.raises(ValueError, match="radius"):
+        audit(row)

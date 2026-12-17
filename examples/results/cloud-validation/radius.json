@@ -1,0 +1,8 @@
+{
+  "rows": 2967,
+  "radius_unit": "R_jup",
+  "member": "evolution/hybrid_f2_m0.0_age",
+  "sha256": "1efb4e5297060fa7b0329dec363e0bfff4f6132d2d11b655281cabea091d78ee",
+  "max_fractional_error_gravity": 0.001236252090678236,
+  "max_fractional_error_luminosity": 0.0038560824054884035
+}
