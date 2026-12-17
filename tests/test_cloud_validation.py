@@ -107,3 +107,23 @@ def test_integrated_recovers_full_design_and_keeps_failures():
         assert float(r["m05"]) <= float(r["m50"]) <= float(r["m95"])
         score = sum(float(r["logp_" + k]) for k in ["J", "H", "Ks"])
         assert np.isclose(float(r["predictive"]), score)
+
+
+def test_paired_controls_use_one_hidden_primary_and_identical_noise():
+    from examples.cloud_validation.controls import inject
+    from examples.cloud_validation.support import support
+
+    state = support(2)
+    trials = list(inject())
+    assert len(trials) == 144
+    assert len({meta["node"] for meta, _, _ in trials}) == 48
+    for i in range(0, len(trials), 3):
+        noise = []
+        for meta, y, _ in trials[i : i + 3]:
+            x = state.primary[meta["node"], meta["primary_setting_index"]]
+            b = meta["secondary_setting_index"]
+            if b is not None:
+                assert (meta["primary_setting_index"] == b) == (meta["scene"] == "shared")
+                x = x + state.secondary[meta["pair"], b]
+            noise.append(y + 2.5 * np.log10(x))
+        np.testing.assert_allclose(noise[1:], np.tile(noise[0], (2, 1)), atol=1e-13)
