@@ -1,40 +1,224 @@
-# Tierra+
+# `tierra_plus`
 
-**Which model still works when the spectrum changes?**
+[![CI](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml)
+[![Source checks](https://github.com/Vectigen/tierra-plus/actions/workflows/source-checks.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/source-checks.yml)
 
-Compare two methods on paired predictions with known answers. Measure
-error, interval coverage, rejected cases and how far each prediction moves
-when you change one part of the experiment.
+Causal inference and simulation for astronomical spectra
 
-**[Download the offline comparison](examples/comparison/compare.html)** ·
-[CSV template](examples/comparison/template.csv) ·
-[Import your own results](examples/comparison/README.md) ·
-[Citation](CITATION.cff)
+Tierra+ (`tierra_plus`) is a Python package for testing how reliably a model
+recovers physical properties from a spectrum. For example, how much does
+light from an unresolved companion bias a temperature estimate? Would a
+second observation help more than fitting a more complex model?
 
-On GitHub, save the raw HTML and open it locally. No account or server is
-needed. Choose a study or open your own CSV. Files stay in the browser.
+With `tierra_plus`, you can compare predictions for the same simulated source
+under two conditions, check uncertainty intervals against known values, and
+identify cases where the data cannot distinguish two physical explanations.
+The package also includes analytic reference estimators, a finite-grid audit
+and an optional nested sampler.
 
-| Question | Result on synthetic data |
-|---|---|
-| [Can a steadier prediction be worse?](examples/opacity_pairs/README.md) | Yes. The matched C/O model moved 22.7% less and lost to pooled training in all four perturbed test groups. |
-| [When should we fit a companion?](examples/comparison/README.md) | Always fitting a mixture beats one atmosphere on mean temperature error above 47.94% blends in this grid. The threshold for accepted and covered intervals is 14.25%. |
-| [Is rotating the instrument worthwhile?](RESEARCH.md) | At an assumed 10% blend share, the simulated advantage disappears if 13.33% of rotated visits experience the tested width change. |
+[Documentation](docs/index.md) · [Tutorials](docs/tutorials/index.md) · [API reference](docs/api/index.md) · [Research report](RESEARCH.md)
 
-### Compare predictions from a checkout
+- [Installation](#installation)
+  - [Basic installation](#basic-installation)
+  - [Development installation](#development-installation)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+  - [Data format](#data-format)
+  - [Posterior samples](#posterior-samples)
+  - [Auditing a spectral grid](#auditing-a-spectral-grid)
+- [Methods](#methods)
+  - [Paired comparisons](#paired-comparisons)
+  - [Identifiability and analytic controls](#identifiability-and-analytic-controls)
+  - [Spectral retrieval](#spectral-retrieval)
+- [Examples and results](#examples-and-results)
+  - [Field rotation](#field-rotation)
+  - [Atmospheric models](#atmospheric-models)
+  - [Prior shift](#prior-shift)
+- [Contributing](#contributing)
+- [Citation and license](#citation-and-license)
 
-```sh
-uv sync --locked
-uv run tierra-plus compare examples/comparison/template.csv \
+## Installation
+
+### Basic installation
+
+Use Python 3.11 or later in a virtual environment. Install from a checkout
+to get the example data and scripts used below.
+
+```bash
+git clone https://github.com/Vectigen/tierra-plus.git
+cd tierra-plus
+python -m pip install .
+tierra-plus --help
+```
+
+The core package requires NumPy. For nested sampling with `dynesty`, run
+`python -m pip install ".[inference]"`. The command is `tierra-plus` and
+the Python import is `tierra_plus`.
+
+### Development installation
+
+From the repository root, use `uv` to install the locked dependencies.
+
+```bash
+uv sync --locked --dev
+uv run pytest -q
+```
+
+With this installation, prefix commands with `uv run`, for example
+`uv run tierra-plus --help`.
+
+## Quick start
+
+Compare two methods on the [eight-row example](examples/comparison/template.csv).
+Each method predicts the same two states under clean and noisy conditions.
+Suppose one in four observations will be noisy.
+
+```bash
+tierra-plus compare examples/comparison/template.csv \
   --baseline A --candidate B --second noisy --fraction 0.25
 ```
 
-The example gives mean absolute errors of 0.50 and 0.75. For posterior
-samples, the [Python adapter](examples/comparison/README.md#reproduce-in-a-script)
-computes a median and central interval for each case.
+The command prints JSON. Compare `mixed.mae` with `mean_paired_change`
+for each method.
 
-[Research report](RESEARCH.md) · [All nine observing conditions](examples/results/rotation/README.md) · [Rotation explorer](examples/results/rotation/explorer.html) · [Methods](docs/index.md)
+| Method | Mean absolute error | Mean change between conditions |
+| --- | ---: | ---: |
+| A | 0.50 | 2.00 |
+| B | 0.75 | 1.00 |
 
-## Two views of one source
+B moves half as much when noise is added, yet A is more accurate at this
+mix. Try `--fraction 0.5` to reverse the ranking. The two methods tie when
+one third of observations are noisy.
+
+To explore the same comparison without Python, download
+[compare.html](https://github.com/Vectigen/tierra-plus/raw/main/examples/comparison/compare.html),
+open it locally and select **Open predictions** to load the CSV. The
+comparison runs offline.
+
+## Usage
+
+### Data format
+
+Start with the [CSV template](examples/comparison/template.csv). Keep its
+header and include rejected predictions.
+
+| Column | Meaning |
+| --- | --- |
+| `arm` | Method name, such as `A` or `B` |
+| `panel` | One of two observing or modelling conditions |
+| `state` | Physical configuration, shared across methods and conditions |
+| `draw` | Matched observation within a state |
+| `truth` | Known scalar value, constant within a state |
+| `estimate` | Point prediction in the same units as the truth |
+| `lower`, `upper` | Ordered interval endpoints at a common nominal level |
+| `accepted` | `1` if the method reports a result, `0` if it abstains |
+
+Use at least two states and two methods. Give every state the same number
+of draws and match each `(state, draw)` across methods and panels.
+The identifiers establish which rows to compare. The experimental design
+determines whether the difference isolates a cause.
+
+### Posterior samples
+
+Use `tierra_plus.paired.from_samples` to convert equally weighted posterior
+draws into medians and central intervals. Here each simulated observation
+has three posterior samples.
+
+```python
+from pathlib import Path
+from tierra_plus.paired import from_samples
+
+rows = []
+for arm, bias in [("A", 0.5), ("B", 0.25)]:
+    for panel in ("clean", "noisy"):
+        for state, truth in [("low", 1.0), ("high", 3.0)]:
+            x = truth + bias if panel == "noisy" else truth
+            samples = [x - 1, x, x + 1]
+            rows.append((arm, panel, state, "r0", truth, samples, True))
+Path("paired.csv").write_bytes(from_samples(rows, level=0.90))
+```
+
+Run the quick start with `paired.csv` in place of the template. For weighted
+samples, resample according to the weights or compute weighted quantiles
+before writing the CSV. See the [import guide](examples/comparison/README.md).
+
+### Auditing a spectral grid
+
+`tierra-plus audit` evaluates one observation against a supplied grid and
+reports whether to accept the estimate or abstain. The [input guide](docs/reliability-audit.md#input-bundles)
+describes the separate support, calibration, validation and observation files.
+To run the bundled [audit demonstration](examples/results/reliability-audit/README.md)
+from a development checkout, use
+
+```bash
+AUDIT_DEMO=$(mktemp -d)
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+uv run python -m examples.reliability_audit_demo --output "$AUDIT_DEMO/run"
+```
+
+The full validation panel accepts 22 of 32 states, below the required 70%.
+All 22 accepted intervals cover their labels, yet the audit abstains. The
+smaller interior panel was selected after inspecting outcomes and only
+demonstrates the software's acceptance path.
+
+## Methods
+
+### Paired comparisons
+
+`tierra-plus compare` scores each condition separately and at the requested
+mixture. Mean absolute error measures distance from truth. Paired change
+measures how far the estimate moves between conditions. A constant prediction
+can score perfectly on stability while missing the truth.
+
+Read conditional coverage alongside acceptance and yield. Conditional
+coverage counts how often an accepted interval contains the truth. Yield
+is the fraction of all trials that produce an accepted interval containing
+the truth. A method can raise conditional coverage by rejecting difficult
+cases. See the [comparison design](docs/paired-comparison-design.md).
+
+### Identifiability and analytic controls
+
+When a target and a nuisance produce identical spectral signatures, the
+spectrum alone cannot separate their amplitudes. A prior can still produce
+a finite posterior. Change `overlap` from `0.0` to `1.0` to explore this limit.
+
+```python
+from tierra_plus.diagnostics import gaussian_posterior, spectral_design
+
+design = spectral_design(
+    template=[0.020, 0.021, 0.019],
+    sigma=[0.0001, 0.0001, 0.0001],
+    overlap=0.0,
+)
+mean, covariance = gaussian_posterior(design, observations=[0.2, -0.3, 0.1], rho=0.9)
+```
+
+`observations` are centered, noise-whitened values. The prior has unit marginal
+variances and correlation `rho`; the conditional observation-noise covariance is the identity.
+`nuisance_projected_gls` provides the identifiable, prior-free reference, and
+`constrained_linear_estimator` provides the best linear readout at a declared
+nuisance-response cap. That frontier is not a universal bound on nonlinear models.
+
+### Spectral retrieval
+
+`Spectrum` stores validated spectral measurements. `SpectralLikelihood`
+uses bounded uniform priors, and `NestedSampler` returns weighted posterior
+samples. The [retrieval tutorial](docs/tutorials/index.md) compares the
+sampler with an analytic linear solution.
+
+```bash
+uv run --extra inference python examples/synthetic_retrieval.py \
+  --seed 42 --output /tmp/tierra-demo.json
+```
+
+The [20-run check](examples/results/README.md) fixes the truth and repeats
+the noise. It tests the implementation under those conditions. The
+[`tierra` and `petitRADTRANS` adapters](docs/backend-integration.md) are
+unimplemented and fail explicitly.
+
+## Examples and results
+
+### Field rotation
 
 When two brown dwarfs appear as one, light from the cooler companion can
 bias the inferred temperature of the primary. We simulated four optical
@@ -56,10 +240,6 @@ reduced sensitivity. This study uses synthetic Sonora photometry and
 simulated counts. It makes no claim of a newly discovered companion or
 demonstrated instrument performance.
 
-### Reproduce the result
-
-From a source checkout with Python 3.11 and [uv](https://docs.astral.sh/uv/)
-
 ```bash
 uv sync --locked --dev
 uv run --locked python -m examples.cloud_audit.replay
@@ -77,186 +257,59 @@ offline. [Raw counts](examples/results/rotation/photons.csv) and
 [temperature decisions](examples/results/blend-transfer/decisions.csv) are
 included for independent analysis.
 
-### How the result developed
+[All nine conditions](examples/results/rotation/README.md) · [Reference-star tests](examples/results/optical-probe/README.md) · [Receiver stress tests](examples/results/receiver-stress/README.md)
 
-| Experiment | What it exposed |
-|---|---|
-| [Missing cloud physics](examples/results/cross-grid/README.md) | The right atmospheric family helped on cloudy cases and left many blends confidently wrong. |
-| [Fit a companion every time](examples/results/blend-transfer/README.md) | Improved blends at the expense of single stars. |
-| [Measure a reference star](examples/results/optical-probe/README.md) | A mismatched reference could mimic a companion. |
-| [Remove the reference](examples/results/receiver-stress/README.md) | A reference-free test lost sensitivity and failed under diffraction. |
-| [Rotate the same field](examples/results/rotation/README.md) | A matched experiment isolated a useful regime and exposed its calibration limits. |
+### Atmospheric models
 
-## Earlier spectral reliability experiments
+| Study | Finding |
+| --- | --- |
+| [Opacity and noise](examples/opacity_pairs/README.md) | Paired training reduced the change in estimated C/O by 22.7% relative to pooled training. Error rose in all four held-out groups. Opacity and noise changed together. |
+| [Unresolved companions](examples/comparison/README.md) | In this grid, fitting a mixture overtook a single atmosphere above 47.94% blends for temperature error and 14.25% for yield. |
+| [Clouds](examples/results/sonora-photometry-evaluation/README.md) | The cloud-free estimator accepted 77 of 240 cloudy cases and covered 52 of those 77. Both rates missed the [protocol thresholds](docs/sonora-photometry-protocol.md). |
+| [Clouds and blends](examples/results/cross-grid/README.md) | Adding the correct cloud physics still left many blends confidently wrong. [Always fitting a companion](examples/results/blend-transfer/README.md) hurt single stars. |
+| [Chemical families](examples/results/physical-grid/README.md) | A network passed the [equilibrium test](docs/physical-grid-protocol.md) in four of five seeds. The grid reference was more accurate. On 116 external photochemical atmospheres, the network accepted every spectrum and its nominal 90% intervals covered 66.5%. |
 
-### Audit a supplied spectral grid
+The [adequacy study](examples/results/spectral-adequacy/README.md) found
+that withholding wavelength blocks added little beyond ordinary residuals.
+High coverage on shifted spectra required rejecting most cases. The grid
+intervals describe discrete labels, and further validation requires fresh
+held-out atmospheres.
 
-The supported `audit` command goes from a supplied finite spectral grid to one
-inference with an empirical accept/abstain decision and explicit failure reasons.
-This copy-paste demonstration uses the bundled, already exposed physical assets:
+**Observed spectrum.** The [WASP-39b PRISM example](examples/results/wasp39-prism/README.md)
+compares the authors' fixed PICASO template plus a depth offset against a
+flat spectrum. On 127 retained bins, χ² was 247.891 for 126 degrees of freedom
+versus 1751.400 for the flat model. Both left excess scatter under independent
+errors. The same observations informed template selection, so this in-sample
+comparison cannot establish a molecular detection.
 
-```bash
-uv sync --dev
-AUDIT_DEMO=$(mktemp -d)
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-uv run python -m examples.reliability_audit_demo --output "$AUDIT_DEMO/run"
-```
+### Prior shift
 
-It creates four recorded cases: full-state qualification, an outcome-informed
-interior-label software example, a fixed photochemical observation, and a geometry
-rejection. Read the [standalone result](examples/results/reliability-audit/README.md)
-and the [bundle input format](docs/reliability-audit.md#input-bundles) before using
-your own support, calibration, validation and observation data. A
-`conditional_accept` remains conditional on the supplied finite model family and
-empirical validation; it is not a general reliability certificate.
+The [controlled experiment](examples/results/causal-reliability/README.md)
+uses synthetic labels and a template based on WASP-39b data. The target is
+a template amplitude. Reversing the correlation between the target and a
+nuisance reduced mean coverage of nominal 90% intervals from 89.6% to 45.3%.
+The exact Bayesian estimator using the training prior also failed.
 
-The bundled physical demo's lead full panel uses all 32 exposed RCTE calibration
-states and all 32 exposed RCTE validation states. Under the corrected operational
-rule it abstains: 22/32 states are accepted (68.75%, below the 70% floor), while all
-22 accepted intervals cover their discrete labels. A separately labelled,
-outcome-informed interior-label panel accepts 11/12 states and exists only to
-exercise the accept path; it is invalid as general RCTE qualification. An earlier
-demo that omitted boundary abstention from validation is retained as invalidated
-development evidence, not as a research acceptance.
-
-The [frozen Sonora Diamondback cloud challenge](examples/results/sonora-photometry-evaluation/README.md)
-**failed**. A temperature estimator restricted to cloud-free models accepted
-42 of 48 cloud-free validation states and covered 36 of those 42. On the 240
-cloudy counterparts it accepted 77 and covered 52 of the 77. Both cloudy
-rates fell below the [protocol](docs/sonora-photometry-protocol.md) floors.
-These synthetic 16-band measurements have one fixed noise realization. The
-original preparation record describes an earlier stage of that experiment.
-
-The first controlled experiment uses **synthetic observations and known synthetic labels**, with its
-grid, error scale and target shape anchored to hashed public WASP-39b PRISM assets.
-The target is a template amplitude, not a molecular abundance. This controlled
-problem makes paired interventions and exact reference solutions available; it
-does not establish a failure in a deployed atmospheric retrieval.
-
-For the first controlled study, read the [frozen protocol](docs/causal-reliability-protocol.md),
-[experiment configuration](examples/configs/causal-reliability-v1.json), and
-[experiment records](examples/results/causal-reliability/README.md).
-The protocol fixes the hypotheses, controls, splits and decision rules before the
-main experiment. A hypothesis may fail; running the benchmark is not evidence that
-its correction works.
-
-**First result:** all five primary runs reproduced the specified prior-shift
-failure: mean nominal 90% coverage fell from 89.6% to 45.3%. The proposed hidden
-correction passed zero of five runs and was dominated by the known-geometry GLS
-control. Exact training-prior Bayes also failed under the changed prior, while the
-network's intervention effects exceeded the predeclared oracle-explanation
-tolerance. Read the [results and retained negative findings](examples/results/causal-reliability/README.md).
-
-**Physical-grid result:** a separately trained nuisance-augmented network passed
-the predefined gate in 4/5 seeds on held-out PICASO equilibrium atmospheres,
-improving on matched ridge. A training-support physical-grid reference was still
-more accurate. On 116 external photochemical atmospheres, the neural estimator's
-nominal 90% coverage fell to 66.5% despite accepting every spectrum; the grid
-reference also became overconfident. Its often zero-width intervals describe
-discrete metallicity labels, not continuous atmospheric precision.
-
-Read the [physical protocol](docs/physical-grid-protocol.md) and
-[complete results, width/abstention tradeoffs and reproduction commands](examples/results/physical-grid/README.md).
-The subsequent [adequacy diagnosis](examples/results/spectral-adequacy/README.md)
-found that withholding wavelength blocks adds little over ordinary residuals.
-High accepted coverage required rejecting most shifted spectra. Including the
-correct chemical family helped an oracle reference, but this does not identify
-missing physics automatically. These exposed states remain diagnosis data;
-a new reliability claim requires fresh held-out physics.
-
-## Reproduce the causal experiment
+Removing a nuisance direction from the network's hidden representation
+failed the [predeclared criteria](docs/causal-reliability-protocol.md) in
+all five runs. The known-geometry linear control performed better. The
+[configuration](examples/configs/causal-reliability-v1.json) fixes the
+experiment settings.
 
 ```bash
-git clone https://github.com/Vectigen/tierra-plus.git
-cd tierra-plus
-uv sync --dev
-uv run pytest -q
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 uv run --with h5py==3.16.0 python -m examples.causal_reliability \
   --config examples/configs/causal-reliability-v1.json \
   --output /tmp/tierra-causal
 ```
 
-The predictor and analytic controls use NumPy. HDF5 loading requires `h5py`; plotting
-is separate and optional. No GPU, hosted model or paid service is required.
+## Contributing
 
-## What would change the conclusion?
-
-**Prior shift:** a small neural predictor must first fit the training distribution
-well. Only then can poor prediction and interval coverage under a reversed nuisance
-correlation qualify as the specified failure. The exact training-prior Bayes
-estimator is a mandatory control: ordinary Bayesian prior dependence must not be
-presented as a distinctive neural defect. The deployment-prior oracle shows the
-performance possible when the changed prior is known.
-
-**Hidden intervention:** a nuisance direction selected on an independent discovery
-split is removed without retraining. On untouched test pairs, it must reduce
-nuisance response, preserve signal response and approach an analytically constrained
-linear predictor's error. Random hidden directions, a nuisance-projected estimator
-and a network trained with independent nuisances test whether the internal
-intervention adds anything useful. Failure stops promotion of the correction.
-
-**Identifiability:** target and nuisance signatures range from orthogonal to exactly
-collinear. In the collinear case, spectral evidence cannot identify both amplitudes;
-the prior can still produce a finite posterior. The unregularized estimator must
-refuse this case rather than manufacture an estimate. These deliberately mixed
-directions are statistical stress tests, not validated contamination physics.
-
-All three comparisons are defined in the [protocol](docs/causal-reliability-protocol.md).
-Approximate neural intervals use validation residuals, never test residuals. The
-hidden intervention is coordinate-dependent and does not identify a unique circuit
-or guarantee concept erasure. No novelty claim is made for neural retrieval,
-sensitivity analysis or calibration; the protocol links the relevant prior work.
-
-## Analytic controls
-
-```python
-from tierra_plus.diagnostics import gaussian_posterior, spectral_design
-
-design = spectral_design(
-    template=[0.020, 0.021, 0.019],
-    sigma=[0.0001, 0.0001, 0.0001],
-    overlap=0.0,
-)
-mean, covariance = gaussian_posterior(design, observations=[0.2, -0.3, 0.1], rho=0.9)
-```
-
-`observations` are centered, noise-whitened values. The prior has unit marginal
-variances and correlation `rho`; the conditional observation-noise covariance is the identity.
-`nuisance_projected_gls` provides the identifiable, prior-free reference, and
-`constrained_linear_estimator` provides the best linear readout at a declared
-nuisance-response cap. That frontier is not a universal bound on nonlinear models.
-
-## Supporting spectral inference
-
-The existing components remain available: validated `Spectrum` objects, bounded
-uniform-prior `SpectralLikelihood`, seeded `NestedSampler` with weighted posterior
-samples, top-hat tabulated-spectrum binning, supplied-intensity stellar mixing,
-and public-asset provenance. The Gaussian causal oracle is separate from the
-uniform-prior nested-sampling bridge.
-
-```bash
-uv run --extra inference python examples/synthetic_retrieval.py \
-  --seed 42 --output /tmp/tierra-demo.json
-```
-
-The [synthetic retrieval tutorial](docs/tutorials/index.md) checks inference against
-an analytic linear solution. Its [20-run repeated-noise check](examples/results/README.md)
-is a software check with fixed truth, not prior-predictive calibration.
-
-The [published WASP-39b PRISM check](examples/results/wasp39-prism/README.md)
-uses the original CC-BY-4.0 observations and authors' fixed PICASO model. On 127
-retained bins, the template plus a depth offset gives χ² = 247.891 for 126 degrees
-of freedom; the flat null gives 1751.400. Both leave excess residual scatter under
-the assumed independent errors. The template was selected using these data, so
-this is a conditional, in-sample check, not a fresh retrieval or molecular detection.
-
-The `tierra` and `petitRADTRANS` adapters remain deferred interface contracts and
-fail explicitly. `tierra-plus retrieve ...` does not run the causal experiment.
-NEO characterization is unimplemented and outside the active research direction.
-Promotion to physical retrieval claims has explicit [research gates](BACKLOG.md).
-
-## Verify and read
+[Open an issue](https://github.com/Vectigen/tierra-plus/issues) with the
+command, Python version, input format and smallest example that reproduces
+the problem. For a new scientific comparison, include the baseline, data
+split, acceptance rule and failed checks. See the [research criteria](BACKLOG.md)
+and [theory notes](docs/theory/index.md).
 
 ```bash
 uv run ruff check .
@@ -267,18 +320,9 @@ LC_ALL=C LANG=C uv run sphinx-build -M html docs docs/_build -W
 uv run python scripts/bootstrap_public_data.py --verify-only
 ```
 
-See the [documentation](docs/index.md), [theory and references](docs/theory/index.md),
-[API](docs/api/index.md), and deferred [backend integration contract](docs/backend-integration.md).
-For scientific outputs, retain input and source hashes, configuration, model weights,
-split identities, raw predictions and failed checks. A passing software test does
-not establish reliability on real observations.
+## Citation and license
 
-Public-data downloads become visible at their destination only after checksum
-verification; failed transfers are discarded and existing files are never replaced.
-Use the locked development environment for patched tooling dependencies. Tagged
-releases build without publishing credentials, then pass the built distributions
-to a separate publishing job.
-
-Code is Apache-2.0 licensed; see [LICENSE](LICENSE). Published spectral assets
-retain their separate attribution and CC-BY-4.0 terms, including the
-[prepared physical grids](examples/data/physical-grid/README.md).
+Cite [Tierra+](CITATION.cff) with the commit and input manifests used in
+your analysis. The code uses the [Apache License 2.0](LICENSE). Published
+spectra and [prepared grids](examples/data/physical-grid/README.md) retain
+their own attribution and CC BY 4.0 terms.
