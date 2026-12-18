@@ -6,10 +6,10 @@ A cooler companion can bias the temperature inferred from a spectrum.
 Would a second view help? With `tierra_plus`, you can hold the source fixed,
 change the observation and compare each estimate with the known answer.
 
-[Quick start](#quick-start) · [Tutorials](docs/tutorials/index.md) · [Examples](docs/examples.md) · [API reference](docs/api/index.md) · [Research report](RESEARCH.md)
+[Quick start](#quick-start) · [Tutorials](https://tierra-plus.readthedocs.io/en/latest/tutorials/index.html) · [Examples](https://tierra-plus.readthedocs.io/en/latest/examples.html) · [API reference](https://tierra-plus.readthedocs.io/en/latest/api/index.html) · [Research report](RESEARCH.md)
 
 [![CI](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-Sphinx-404040)](docs/index.md)
+[![Documentation](https://readthedocs.org/projects/tierra-plus/badge/?version=latest)](https://tierra-plus.readthedocs.io/en/latest/)
 
 ## Installation
 
@@ -177,7 +177,7 @@ nuisance-response cap. That frontier is not a universal bound on nonlinear model
 
 `Spectrum` stores validated spectral measurements. `SpectralLikelihood`
 uses bounded uniform priors, and `NestedSampler` returns weighted posterior
-samples. The [retrieval tutorial](docs/tutorials/retrieval.md) compares the
+samples. The [retrieval tutorial](https://tierra-plus.readthedocs.io/en/latest/tutorials/retrieval.html) compares the
 sampler with an analytic linear solution.
 
 ```bash
