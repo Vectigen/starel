@@ -1,41 +1,15 @@
-# `tierra_plus`
+# Tierra+
+
+**Which model still works when the spectrum changes?**
+
+A cooler companion can bias the temperature inferred from a spectrum.
+Would a second view help? With `tierra_plus`, you can hold the source fixed,
+change the observation and compare each estimate with the known answer.
+
+[Quick start](#quick-start) · [Tutorials](docs/tutorials/index.md) · [Examples](docs/examples.md) · [API reference](docs/api/index.md) · [Research report](RESEARCH.md)
 
 [![CI](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml)
-[![Source checks](https://github.com/Vectigen/tierra-plus/actions/workflows/source-checks.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/source-checks.yml)
-
-Causal inference and simulation for astronomical spectra
-
-Tierra+ (`tierra_plus`) is a Python package for testing how reliably a model
-recovers physical properties from a spectrum. For example, how much does
-light from an unresolved companion bias a temperature estimate? Would a
-second observation help more than fitting a more complex model?
-
-With `tierra_plus`, you can compare predictions for the same simulated source
-under two conditions, check uncertainty intervals against known values, and
-identify cases where the data cannot distinguish two physical explanations.
-The package also includes analytic reference estimators, a finite-grid audit
-and an optional nested sampler.
-
-[Documentation](docs/index.md) · [Tutorials](docs/tutorials/index.md) · [API reference](docs/api/index.md) · [Research report](RESEARCH.md)
-
-- [Installation](#installation)
-  - [Basic installation](#basic-installation)
-  - [Development installation](#development-installation)
-- [Quick start](#quick-start)
-- [Usage](#usage)
-  - [Data format](#data-format)
-  - [Posterior samples](#posterior-samples)
-  - [Auditing a spectral grid](#auditing-a-spectral-grid)
-- [Methods](#methods)
-  - [Paired comparisons](#paired-comparisons)
-  - [Identifiability and analytic controls](#identifiability-and-analytic-controls)
-  - [Spectral retrieval](#spectral-retrieval)
-- [Examples and results](#examples-and-results)
-  - [Field rotation](#field-rotation)
-  - [Atmospheric models](#atmospheric-models)
-  - [Prior shift](#prior-shift)
-- [Contributing](#contributing)
-- [Citation and license](#citation-and-license)
+[![Documentation](https://img.shields.io/badge/docs-Sphinx-404040)](docs/index.md)
 
 ## Installation
 
@@ -203,7 +177,7 @@ nuisance-response cap. That frontier is not a universal bound on nonlinear model
 
 `Spectrum` stores validated spectral measurements. `SpectralLikelihood`
 uses bounded uniform priors, and `NestedSampler` returns weighted posterior
-samples. The [retrieval tutorial](docs/tutorials/index.md) compares the
+samples. The [retrieval tutorial](docs/tutorials/retrieval.md) compares the
 sampler with an analytic linear solution.
 
 ```bash

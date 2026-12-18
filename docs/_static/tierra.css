@@ -1,0 +1,17 @@
+body {
+  --font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+article h1, article h2, .sidebar-brand-text {
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+article h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
+article p, article li { line-height: 1.65; }
+article img[src*="overview"] { background: white; }
+article dl.py { overflow-wrap: anywhere; }
+article a.reference:not(.internal.image-reference) {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}

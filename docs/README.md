@@ -1,15 +1,18 @@
-# Documentation
+# Building the documentation
 
-Build the public package documentation from the repository root:
+From the repository root, run
 
 ```bash
-LC_ALL=C LANG=C uv run sphinx-build -M html docs docs/_build -W
+uv sync --locked --dev
+uv run sphinx-build -E -W -b html docs docs/_build/html
+uv run pytest -q tests/test_documentation_examples.py
 ```
 
-For the paired optical experiments, see the [research report](../RESEARCH.md)
-and the [rotation design](rotation-design.md).
+Open `docs/_build/html/index.html` locally. Python blocks in each tutorial
+share a namespace and run in order during testing. Keep examples deterministic
+and independent of network access.
 
-Start with [the causal reliability protocol](causal-reliability-protocol.md) and
-its [first experiment](../examples/results/causal-reliability/README.md). The tutorial
-describes supporting synthetic retrieval, the API page lists the shipped interfaces,
-and the theory page records assumptions and research references.
+Read the Docs uses [the repository configuration](../.readthedocs.yaml) to
+install the `docs` extra and build the same Sphinx project. The API pages use
+autodoc so signatures follow the installed package. For MyST pages, place
+automodule directives inside an `eval-rst` fence.

@@ -72,7 +72,7 @@ class SpectralAdequacy:
         ``predictive_blocks`` is (-2 log p(y_B|y_A) minus the independent-noise
         Gaussian normalizing constant), divided by the withheld bin count.
         It includes the rank-one offset posterior covariance. Equivalently,
-        it is [2(log Z_A - log Z_full) + log(P_full/P_A)] / |B|, where each
+        it is [2(log Z_A - log Z_full) + log(P_full/P_A)] / ``|B|``, where each
         Z sums prior-weighted exp(-chi²/2) and P is offset precision sum(1/sigma²).
         ``predictive_max`` is the fixed maximum over blocks, to calibrate once.
 

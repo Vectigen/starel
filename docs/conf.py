@@ -9,11 +9,27 @@ extensions = [
 ]
 templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "README.md"]
-html_theme = "alabaster"
+html_theme = "furo"
+html_title = "Tierra+"
+copyright = "Vectigen"
+html_theme_options = {
+    "light_css_variables": {
+        "color-brand-primary": "#252525",
+        "color-brand-content": "#343434",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#eeeeee",
+        "color-brand-content": "#dedede",
+    },
+}
+html_css_files = ["tierra.css"]
+autodoc_member_order = "bysource"
+autodoc_typehints_format = "short"
 html_static_path = ["_static"]
 autodoc_typehints = "description"
 napoleon_google_docstring = False
 napoleon_numpy_docstring = True
+myst_heading_anchors = 3
 myst_enable_extensions = ["colon_fence"]
 
 

@@ -1,31 +1,51 @@
-# Tierra+ documentation
+# Tierra+
 
-Tierra+ studies the causal reliability of spectral inverse models: when a predictor
-becomes confidently wrong after a nuisance or physical-model change, and which
-corrections survive explicit controls and held-out physical states.
+**Which model still works when the spectrum changes?**
 
-{download}`Download the offline tool <../examples/comparison/compare.html>`
-and the {download}`CSV template <../examples/comparison/template.csv>`.
-The [C/O test](opacity-pairs-design.md) illustrates why stability and
-accuracy need separate checks.
+A cooler companion can make a brown dwarf appear colder. A change in the
+instrument can make a single star look like a pair. With `tierra_plus` you can
+simulate both effects and measure how often an inference method confuses them.
 
-Start with the [frozen experiment protocol](causal-reliability-protocol.md). The first
-experiment generates synthetic observations and labels on a public spectral grid,
-using a known target shape and explicit nuisance geometry. Exact Bayesian controls
-separate ordinary prior dependence from approximation error; deliberately collinear
-signatures expose cases where the data cannot identify the target. The experiment
-does not establish a molecular detection or a failure of a physical retrieval.
+[Install Tierra+](installation.md) · [Run your first comparison](tutorials/compare.md) · [Python API](api/index.md) · [GitHub](https://github.com/Vectigen/tierra-plus)
 
-The [physical-grid protocol](physical-grid-protocol.md) separately trains a
-metallicity estimator on published PICASO atmospheres. It compares nuisance
-augmentation with matched ridge and exact finite-grid references, then challenges
-all methods with photochemical spectra. Its bounded augmentation benefit does not
-survive that change in physics; discrete-label uncertainty cannot be interpreted
-as continuous atmospheric precision.
+## One source, two views
+
+![Simulated companion detections, false alarms and temperature errors](../examples/results/rotation/overview.svg)
+
+With a known pair direction and stable optics, rotating the field reduced
+mean absolute temperature error from 64.0 to 46.7 K on synthetic blends.
+When the receiver response changed, the same rule flagged 96.5% of single
+stars. [Replay the experiment](tutorials/rotation.md) to trace those rates
+back to the recorded photon counts.
+
+## Explore the data
+
+{download}`Download the offline comparison tool <../examples/comparison/compare.html>`
+and the {download}`example CSV <../examples/comparison/template.csv>`.
+Open the HTML locally and select **Open predictions**. Change the share of
+noisy observations to see where the preferred method changes.
 
 ```{toctree}
-:maxdepth: 2
-:caption: Contents
+:hidden:
+:caption: Getting started
+
+installation
+tutorials/index
+examples
+```
+
+```{toctree}
+:hidden:
+:caption: Reference
+
+api/index
+theory/index
+backend-integration
+```
+
+```{toctree}
+:hidden:
+:caption: Experiments
 
 paired-comparison-design
 external-comparison-design
@@ -40,24 +60,4 @@ blend-transfer-protocol
 probe-design
 receiver-stress-design
 rotation-design
-theory/index
-tutorials/index
-api/index
-backend-integration
 ```
-
-From a source checkout:
-
-```bash
-uv sync --dev
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-uv run --with h5py==3.16.0 python -m examples.causal_reliability \
-  --config examples/configs/causal-reliability-v1.json \
-  --output /tmp/tierra-causal
-```
-
-The existing [retrieval tutorial](tutorials/index.md) and [statistical theory](theory/index.md)
-document the supporting spectral likelihood, weighted nested-sampling output,
-stellar intensity mixing and provenance tools. Install the `inference` extra for
-that sampling example. Atmospheric backend contracts are deferred; NEO inference
-is unimplemented and outside the active direction.

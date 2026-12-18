@@ -25,7 +25,7 @@ jobs:
       - run: uv run mypy src
       - run: uv run pytest -q
       - name: Build documentation
-        run: uv run sphinx-build -M html docs docs/_build
+        run: uv run sphinx-build -M html docs docs/_build -W
         env:
           LC_ALL: C
           LANG: C
