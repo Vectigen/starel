@@ -37,6 +37,8 @@ jobs:
           }
           rejected = []
           for name in filter(None, names):
+              if name == ".readthedocs.yaml":
+                  continue
               path = PurePosixPath(name)
               base = path.name.lower()
               directories = path.parts[:-1]
