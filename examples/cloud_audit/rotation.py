@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tierra_plus.diagnostics.optical import conditional_tail
+from starel.diagnostics.optical import conditional_tail
 
 from .__main__ import ROOT, export, sha
 from .probe import ARCHIVE, LEVEL, N, compare_errors, comparison, load_trials

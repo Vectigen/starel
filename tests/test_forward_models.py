@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from tierra_plus.exceptions import IntegrationNotConfiguredError
-from tierra_plus.forward.prt_wrapper import PetitRadTransForwardModel
-from tierra_plus.forward.tierra_wrapper import TierraForwardModel
-from tierra_plus.models import AtmosphericState, BackendConfig
+from starel.exceptions import IntegrationNotConfiguredError
+from starel.forward.prt_wrapper import PetitRadTransForwardModel
+from starel.forward.tierra_wrapper import TierraForwardModel
+from starel.models import AtmosphericState, BackendConfig
 
 
 def build_state() -> AtmosphericState:

@@ -9,7 +9,7 @@ REQUIRED = {
     "examples/comparison/compare.html",
     "examples/opacity_pairs/decisions.csv",
     "examples/comparison/template.csv",
-    "src/tierra_plus/paired.py",
+    "src/starel/paired.py",
 }
 
 

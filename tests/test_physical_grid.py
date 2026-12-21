@@ -3,14 +3,14 @@
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics.physical_grid import (
+from starel.diagnostics.physical_grid import (
     FiniteSpectralGrid,
     calibration_radius,
     remove_offset,
     shifted_bin_integrals,
 )
-from tierra_plus.forward.tabulated import bin_tabulated_spectrum
-from tierra_plus.models import Spectrum
+from starel.forward.tabulated import bin_tabulated_spectrum
+from starel.models import Spectrum
 
 
 def test_shifted_integral_matches_direct_piecewise_linear_integration():

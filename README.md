@@ -1,15 +1,24 @@
-# Tierra+
+# STAREL
 
-**Which model still works when the spectrum changes?**
+**STAREL** (**St**ellar and **A**tmospheric **R**etrieval **E**valuation **L**ibrary)
+is a Python package for testing how reliably astronomers can infer the
+properties of stars and exoplanet atmospheres from spectra.
 
-A cooler companion can bias the temperature inferred from a spectrum.
-Would a second view help? With `tierra_plus`, you can hold the source fixed,
-change the observation and compare each estimate with the known answer.
+The library provides tools for Bayesian inference, spectral model comparison
+and the evaluation of retrieval uncertainties. In simulations, you can hold
+the source fixed and measure how much the inferred temperature or composition
+changes with light from an unresolved companion, molecular opacity assumptions,
+clouds, instrumental noise or incomplete wavelength coverage.
 
-[Quick start](#quick-start) · [Tutorials](https://tierra-plus.readthedocs.io/en/latest/tutorials/index.html) · [Examples](https://tierra-plus.readthedocs.io/en/latest/examples.html) · [API reference](https://tierra-plus.readthedocs.io/en/latest/api/index.html) · [Research report](RESEARCH.md)
+STAREL includes experiments with synthetic spectra and published atmosphere
+grids. The [WASP-39b example](examples/results/wasp39-prism/README.md)
+compares a published atmospheric template with a flat spectrum using transit
+observations from the James Webb Space Telescope.
 
-[![CI](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/tierra-plus/actions/workflows/ci.yml)
-[![Documentation](https://readthedocs.org/projects/tierra-plus/badge/?version=latest)](https://tierra-plus.readthedocs.io/en/latest/)
+[Quick start](#quick-start) · [Tutorials](https://starel.readthedocs.io/en/latest/tutorials/index.html) · [Examples](https://starel.readthedocs.io/en/latest/examples.html) · [API reference](https://starel.readthedocs.io/en/latest/api/index.html) · [Research report](RESEARCH.md)
+
+[![CI](https://github.com/Vectigen/starel/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/starel/actions/workflows/ci.yml)
+[![Documentation](https://readthedocs.org/projects/starel/badge/?version=latest)](https://starel.readthedocs.io/en/latest/)
 
 ## Installation
 
@@ -19,15 +28,15 @@ Use Python 3.11 or later in a virtual environment. Install from a checkout
 to get the example data and scripts used below.
 
 ```bash
-git clone https://github.com/Vectigen/tierra-plus.git
-cd tierra-plus
+git clone https://github.com/Vectigen/starel.git
+cd starel
 python -m pip install .
-tierra-plus --help
+starel --help
 ```
 
 The core package requires NumPy. For nested sampling with `dynesty`, run
-`python -m pip install ".[inference]"`. The command is `tierra-plus` and
-the Python import is `tierra_plus`.
+`python -m pip install ".[inference]"`. The command is `starel` and
+the Python import is `starel`.
 
 ### Development installation
 
@@ -39,7 +48,7 @@ uv run pytest -q
 ```
 
 With this installation, prefix commands with `uv run`, for example
-`uv run tierra-plus --help`.
+`uv run starel --help`.
 
 ## Quick start
 
@@ -48,7 +57,7 @@ Each method predicts the same two states under clean and noisy conditions.
 Suppose one in four observations will be noisy.
 
 ```bash
-tierra-plus compare examples/comparison/template.csv \
+starel compare examples/comparison/template.csv \
   --baseline A --candidate B --second noisy --fraction 0.25
 ```
 
@@ -65,7 +74,7 @@ mix. Try `--fraction 0.5` to reverse the ranking. The two methods tie when
 one third of observations are noisy.
 
 To explore the same comparison without Python, download
-[compare.html](https://github.com/Vectigen/tierra-plus/raw/main/examples/comparison/compare.html),
+[compare.html](https://github.com/Vectigen/starel/raw/main/examples/comparison/compare.html),
 open it locally and select **Open predictions** to load the CSV. The
 comparison runs offline.
 
@@ -94,13 +103,13 @@ determines whether the difference isolates a cause.
 
 ### Posterior samples
 
-Use `tierra_plus.paired.from_samples` to convert equally weighted posterior
+Use `starel.paired.from_samples` to convert equally weighted posterior
 draws into medians and central intervals. Here each simulated observation
 has three posterior samples.
 
 ```python
 from pathlib import Path
-from tierra_plus.paired import from_samples
+from starel.paired import from_samples
 
 rows = []
 for arm, bias in [("A", 0.5), ("B", 0.25)]:
@@ -118,7 +127,7 @@ before writing the CSV. See the [import guide](examples/comparison/README.md).
 
 ### Auditing a spectral grid
 
-`tierra-plus audit` evaluates one observation against a supplied grid and
+`starel audit` evaluates one observation against a supplied grid and
 reports whether to accept the estimate or abstain. The [input guide](docs/reliability-audit.md#input-bundles)
 describes the separate support, calibration, validation and observation files.
 To run the bundled [audit demonstration](examples/results/reliability-audit/README.md)
@@ -139,7 +148,7 @@ demonstrates the software's acceptance path.
 
 ### Paired comparisons
 
-`tierra-plus compare` scores each condition separately and at the requested
+`starel compare` scores each condition separately and at the requested
 mixture. Mean absolute error measures distance from truth. Paired change
 measures how far the estimate moves between conditions. A constant prediction
 can score perfectly on stability while missing the truth.
@@ -157,7 +166,7 @@ spectrum alone cannot separate their amplitudes. A prior can still produce
 a finite posterior. Change `overlap` from `0.0` to `1.0` to explore this limit.
 
 ```python
-from tierra_plus.diagnostics import gaussian_posterior, spectral_design
+from starel.diagnostics import gaussian_posterior, spectral_design
 
 design = spectral_design(
     template=[0.020, 0.021, 0.019],
@@ -177,12 +186,12 @@ nuisance-response cap. That frontier is not a universal bound on nonlinear model
 
 `Spectrum` stores validated spectral measurements. `SpectralLikelihood`
 uses bounded uniform priors, and `NestedSampler` returns weighted posterior
-samples. The [retrieval tutorial](https://tierra-plus.readthedocs.io/en/latest/tutorials/retrieval.html) compares the
+samples. The [retrieval tutorial](https://starel.readthedocs.io/en/latest/tutorials/retrieval.html) compares the
 sampler with an analytic linear solution.
 
 ```bash
 uv run --extra inference python examples/synthetic_retrieval.py \
-  --seed 42 --output /tmp/tierra-demo.json
+  --seed 42 --output /tmp/starel-demo.json
 ```
 
 The [20-run check](examples/results/README.md) fixes the truth and repeats
@@ -274,12 +283,12 @@ experiment settings.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 uv run --with h5py==3.16.0 python -m examples.causal_reliability \
   --config examples/configs/causal-reliability-v1.json \
-  --output /tmp/tierra-causal
+  --output /tmp/starel-causal
 ```
 
 ## Contributing
 
-[Open an issue](https://github.com/Vectigen/tierra-plus/issues) with the
+[Open an issue](https://github.com/Vectigen/starel/issues) with the
 command, Python version, input format and smallest example that reproduces
 the problem. For a new scientific comparison, include the baseline, data
 split, acceptance rule and failed checks. See the [research criteria](BACKLOG.md)
@@ -296,7 +305,7 @@ uv run python scripts/bootstrap_public_data.py --verify-only
 
 ## Citation and license
 
-Cite [Tierra+](CITATION.cff) with the commit and input manifests used in
+Cite [STAREL](CITATION.cff) with the commit and input manifests used in
 your analysis. The code uses the [Apache License 2.0](LICENSE). Published
 spectra and [prepared grids](examples/data/physical-grid/README.md) retain
 their own attribution and CC BY 4.0 terms.

@@ -17,7 +17,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from tierra_plus.diagnostics.physical_grid import shifted_bin_integrals
+from starel.diagnostics.physical_grid import shifted_bin_integrals
 
 ROOT = Path(__file__).resolve().parents[1]
 OBSERVATION_HASH = "02fa509fc8cd81eaa8451a378a72cb3df7488cfcf5ea83c3b74c978f978d884c"

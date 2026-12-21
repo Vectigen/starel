@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tierra-plus"
-version = "0.2.0"
-description = "Causal reliability experiments and analytic controls for spectral inverse models."
+name = "starel"
+version = "0.2.1"
+description = "Stellar and Atmospheric Retrieval Evaluation Library"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -40,8 +40,12 @@ docs = [
   "sphinx>=8.0.0,<9.0.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/Vectigen/starel"
+Documentation = "https://starel.readthedocs.io/en/latest/"
+
 [project.scripts]
-tierra-plus = "tierra_plus.cli:main"
+starel = "starel.cli:main"
 
 [dependency-groups]
 dev = [
@@ -75,7 +79,7 @@ target-version = "py311"
 select = ["B", "E", "F", "I", "UP"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=tierra_plus --cov-report=term-missing --strict-markers"
+addopts = "--cov=starel --cov-report=term-missing --strict-markers"
 testpaths = ["tests"]
 pythonpath = ["."]
 
@@ -84,11 +88,11 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 mypy_path = "src"
-packages = ["tierra_plus"]
+packages = ["starel"]
 
 [tool.coverage.run]
 branch = true
-source = ["tierra_plus"]
+source = ["starel"]
 
 [tool.coverage.report]
 show_missing = true
@@ -96,7 +100,7 @@ skip_covered = false
 
 
 [tool.hatch.build.targets.wheel.force-include]
-"data/public" = "tierra_plus/data/public"
+"data/public" = "starel/data/public"
 
 [tool.hatch.build.targets.sdist]
 only-include = [

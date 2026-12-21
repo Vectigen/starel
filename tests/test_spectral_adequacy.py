@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics.adequacy import SpectralAdequacy
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.diagnostics.adequacy import SpectralAdequacy
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
 
 
 def test_predictive_density_matches_direct_correlated_gaussian_mixture():

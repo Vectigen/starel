@@ -3,7 +3,7 @@ from math import comb
 
 import pytest
 
-from tierra_plus.diagnostics.optical import conditional_tail
+from starel.diagnostics.optical import conditional_tail
 
 
 def test_conditional_probability_by_integer_enumeration():
@@ -40,7 +40,7 @@ def test_line_conditional_by_exhausting_small_count_tables():
     from itertools import product
     from math import factorial, prod
 
-    from tierra_plus.diagnostics.optical import shape_tail
+    from starel.diagnostics.optical import shape_tail
 
     y = (3, 0, 6, 0)
     gains = (1, 2, 3, 4)

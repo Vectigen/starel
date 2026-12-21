@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
 
 from .bobcat import BANDS, COORDS, TEMPERATURES
 from .panels import LABELS, Array, Library, challenge_panels

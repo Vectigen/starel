@@ -22,8 +22,8 @@ import numpy as np
 
 from examples.physical_grid_reliability import digest, load_grid, nuisance_grid
 from examples.replay_physical_grid import regenerate_draws
-from tierra_plus.diagnostics.adequacy import SpectralAdequacy
-from tierra_plus.diagnostics.physical_grid import calibration_radius
+from starel.diagnostics.adequacy import SpectralAdequacy
+from starel.diagnostics.physical_grid import calibration_radius
 
 ROOT = Path(__file__).resolve().parents[1]
 METHODS = ("grid_marginal", "augmented_network")

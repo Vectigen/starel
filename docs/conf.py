@@ -1,6 +1,6 @@
-"""Sphinx configuration for Tierra+."""
+"""Sphinx configuration for STAREL."""
 
-project = "Tierra+"
+project = "STAREL"
 author = "Vectigen"
 extensions = [
     "myst_parser",
@@ -10,7 +10,7 @@ extensions = [
 templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "README.md"]
 html_theme = "furo"
-html_title = "Tierra+"
+html_title = "STAREL"
 copyright = "Vectigen"
 html_theme_options = {
     "light_css_variables": {
@@ -22,7 +22,7 @@ html_theme_options = {
         "color-brand-content": "#dedede",
     },
 }
-html_css_files = ["tierra.css"]
+html_css_files = ["starel.css"]
 autodoc_member_order = "bysource"
 autodoc_typehints_format = "short"
 html_static_path = ["_static"]
@@ -38,7 +38,7 @@ def _link_archived_result(app, docname, source):
     if docname in {"cross-grid-protocol", "sonora-photometry-protocol"}:
         path = "examples/results/sonora-photometry-evaluation/README.md"
         commit = "c18347f1ef22a9bece6b1e1d14d04f0de0115aef"
-        url = f"https://github.com/Vectigen/tierra-plus/blob/{commit}/{path}"
+        url = f"https://github.com/Vectigen/starel/blob/{commit}/{path}"
         source[0] = source[0].replace(f"](../{path})", f"]({url})")
 
 

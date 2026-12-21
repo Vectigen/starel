@@ -12,7 +12,7 @@ Each state has one draw. A draw identifies a simulated observation, while
 posterior samples describe uncertainty about that observation.
 
 ```bash
-tierra-plus compare examples/comparison/template.csv \
+starel compare examples/comparison/template.csv \
   --baseline A --candidate B --second noisy --fraction 0.25
 ```
 
@@ -20,7 +20,7 @@ tierra-plus compare examples/comparison/template.csv \
 
 ```python
 from pathlib import Path
-from tierra_plus.paired import compare
+from starel.paired import compare
 
 raw = Path("examples/comparison/template.csv").read_bytes()
 for fraction in (0, 0.25, 1 / 3, 0.5, 1):
@@ -54,7 +54,7 @@ A high conditional coverage can coexist with low yield.
 ## Import posterior samples
 
 ```python
-from tierra_plus.paired import compare, from_samples
+from starel.paired import compare, from_samples
 
 rows = []
 for arm, bias in [("A", 0.5), ("B", 0.25)]:

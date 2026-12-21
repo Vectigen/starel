@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "Tierra+"
-message: "If you use Tierra+ in scientific work, please cite the software and describe the exact data/manifests used."
+title: "STAREL — Stellar and Atmospheric Retrieval Evaluation Library"
+message: "If you use STAREL in scientific work, please cite the software and describe the exact data/manifests used."
 type: software
 authors:
   - name: "Vectigen"
-repository-code: "https://github.com/Vectigen/tierra-plus"
+repository-code: "https://github.com/Vectigen/starel"
 license: "Apache-2.0"
-version: "0.2.0"
+version: "0.2.1"

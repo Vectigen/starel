@@ -3,7 +3,7 @@ import pytest
 
 from examples.cloud_audit.mixture import PRIMARY, bank, crps, infer
 from examples.cloud_audit.panels import CLOUDS, COORDS, GRAVITIES, Library
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
 
 
 def test_prior_and_single_limit_against_original_integrator():

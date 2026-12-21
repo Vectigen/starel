@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from tierra_plus.diagnostics.selective import best_pair_coverage, whiten_colours
+from starel.diagnostics.selective import best_pair_coverage, whiten_colours
 
 from .bobcat import BANDS
 from .experiment import CAP, SIGMA

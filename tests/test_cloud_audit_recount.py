@@ -1,7 +1,7 @@
 import pytest
 
 from examples.cloud_audit.recount import recount, recurrence
-from tierra_plus.diagnostics.optical import conditional_tail
+from starel.diagnostics.optical import conditional_tail
 
 
 def test_distinct_table_enumeration_handles_zeros():

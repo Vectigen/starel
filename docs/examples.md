@@ -4,12 +4,12 @@ Each example pairs a scientific question with a calculation you can inspect.
 
 | Question | Work through | Inspect the evidence |
 |---|---|---|
-| Can a steadier estimate be worse? | [Compare two estimators](tutorials/compare.md) | [Carbon-to-oxygen predictions](https://github.com/Vectigen/tierra-plus/tree/main/examples/opacity_pairs) |
+| Can a steadier estimate be worse? | [Compare two estimators](tutorials/compare.md) | [Carbon-to-oxygen predictions](https://github.com/Vectigen/starel/tree/main/examples/opacity_pairs) |
 | Can the star change a transit spectrum? | [Vary spot coverage](tutorials/contamination.md) | [Stellar intensity assumptions](theory/index.md) |
 | Which information comes from the prior? | [Vary spectral overlap](tutorials/geometry.md) | [Controlled study](causal-reliability-protocol.md) |
 | Does a second view help? | [Replay photon counts](tutorials/rotation.md) | [Receiver drift](receiver-stress-design.md) |
 | Should a retrieval report a value? | [Interpret an abstention](tutorials/audit.md) | [Cloud challenge](sonora-photometry-protocol.md) |
-| How closely does sampling match an analytic solution? | [Run a retrieval](tutorials/retrieval.md) | [Repeated noise trials](https://github.com/Vectigen/tierra-plus/tree/main/examples/results) |
+| How closely does sampling match an analytic solution? | [Run a retrieval](tutorials/retrieval.md) | [Repeated noise trials](https://github.com/Vectigen/starel/tree/main/examples/results) |
 
 ## From simulation to observations
 
@@ -18,7 +18,7 @@ moved 22.7% less than the pooled fit, but error increased in all four
 held-out groups. Both opacity and noise changed. The comparison cannot
 separate their individual effects.
 
-In the [WASP-39b example](https://github.com/Vectigen/tierra-plus/tree/main/examples/results/wasp39-prism),
+In the [WASP-39b example](https://github.com/Vectigen/starel/tree/main/examples/results/wasp39-prism),
 a fixed model fits the observed spectrum better than a flat line.
 Both leave excess residual scatter under independent errors. The same
 data informed template selection, so this checks a conditional fit.

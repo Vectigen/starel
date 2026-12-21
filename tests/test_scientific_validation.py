@@ -7,12 +7,12 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from tierra_plus.contamination import contaminate_transit
-from tierra_plus.forward.opacity import get_opacity_model
-from tierra_plus.forward.opacity.ensemble import load_benchmark_case, posterior_weights_for_case
-from tierra_plus.inference import NestedSampler, NestedSamplerConfig
-from tierra_plus.inference.spectral import SpectralLikelihood, UniformPrior
-from tierra_plus.models import Spectrum
+from starel.contamination import contaminate_transit
+from starel.forward.opacity import get_opacity_model
+from starel.forward.opacity.ensemble import load_benchmark_case, posterior_weights_for_case
+from starel.inference import NestedSampler, NestedSamplerConfig
+from starel.inference.spectral import SpectralLikelihood, UniformPrior
+from starel.models import Spectrum
 
 
 @pytest.mark.parametrize("values", [(np.nan, 1), (np.inf, 1)])

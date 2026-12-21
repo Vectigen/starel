@@ -2,19 +2,19 @@
 
 Start with the [two-direction experiment](../tutorials/geometry.md). The linear functions use whitened coordinates. The network module contains the learned controls.
 
-## `tierra_plus.diagnostics.linear`
+## `starel.diagnostics.linear`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.linear
+.. automodule:: starel.diagnostics.linear
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.diagnostics.network`
+## `starel.diagnostics.network`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.network
+.. automodule:: starel.diagnostics.network
    :members:
    :undoc-members:
    :show-inheritance:

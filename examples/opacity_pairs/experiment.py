@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from examples.opacity_pairs.fetch import HERE, TEST, TRAIN, digest, filekey, files
-from tierra_plus.paired import COLUMNS, compare
+from starel.paired import COLUMNS, compare
 
 ARMS = ("constant", "clean_only", "pooled", "matched", "shifted")
 SHARDS = (7773, 7774, 7775, 7776)

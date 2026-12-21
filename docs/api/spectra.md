@@ -2,37 +2,37 @@
 
 Wavelengths in `Spectrum` are in microns. Supply intensities on a common grid for the [stellar contamination example](../tutorials/contamination.md).
 
-## `tierra_plus.models`
+## `starel.models`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.models
+.. automodule:: starel.models
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.contamination`
+## `starel.contamination`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.contamination
+.. automodule:: starel.contamination
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.forward.tabulated`
+## `starel.forward.tabulated`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.forward.tabulated
+.. automodule:: starel.forward.tabulated
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.forward.opacity.ensemble`
+## `starel.forward.opacity.ensemble`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.forward.opacity.ensemble
+.. automodule:: starel.forward.opacity.ensemble
    :members:
    :undoc-members:
    :show-inheritance:

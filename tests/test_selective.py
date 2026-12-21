@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics.selective import whiten_colours
+from starel.diagnostics.selective import whiten_colours
 
 
 def test_gls_distance_agrees_with_profiled_grey_shift():
@@ -34,7 +34,7 @@ def test_bad_covariance_fails_closed(bad):
 def test_selective_limit_and_unconditional_bayes_error():
     from statistics import NormalDist
 
-    from tierra_plus.diagnostics.selective import best_pair_coverage as bound
+    from starel.diagnostics.selective import best_pair_coverage as bound
 
     assert bound(0, 0.1) == 0.5
     assert bound(2, 1) == pytest.approx(NormalDist().cdf(1))
@@ -46,7 +46,7 @@ def test_selective_limit_and_unconditional_bayes_error():
 
 
 def test_selective_limit_against_a_blind_gaussian_simulation():
-    from tierra_plus.diagnostics.selective import best_pair_coverage
+    from starel.diagnostics.selective import best_pair_coverage
 
     rng = np.random.default_rng(78)
     labels = rng.choice([-1, 1], size=100000)

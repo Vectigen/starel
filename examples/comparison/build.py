@@ -8,7 +8,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from tierra_plus.paired import COLUMNS, compare
+from starel.paired import COLUMNS, compare
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "results" / "blend-transfer" / "decisions.csv"

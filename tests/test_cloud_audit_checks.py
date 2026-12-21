@@ -3,7 +3,7 @@ import pytest
 
 from examples.cloud_audit.checks import direct_fit, validate_ledger
 from examples.cloud_audit.experiment import Decision
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
 
 
 def test_scalar_likelihood_and_duplicate_control():

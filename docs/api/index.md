@@ -1,6 +1,6 @@
 # Python API
 
-Install `tierra-plus` and import `tierra_plus`. The reference below is built
+Install `starel` and import `starel`. The reference below is built
 from Python signatures and docstrings. Use the search box for an individual
 function or open the {ref}`Python module index <modindex>`.
 

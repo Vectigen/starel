@@ -1,6 +1,6 @@
 # Conditional reliability audit
 
-`tierra-plus audit` turns a finite spectral grid into an operational inference and
+`starel audit` turns a finite spectral grid into an operational inference and
 abstention report. It is meant for a user who already has model spectra, a labelled
 calibration set, a separate labelled validation set and one unlabelled observation.
 It does not call the deferred atmosphere backends.
@@ -71,7 +71,7 @@ Run the physical-asset demonstration from a source checkout:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-uv run python -m examples.reliability_audit_demo --output /tmp/tierra-audit-demo
+uv run python -m examples.reliability_audit_demo --output /tmp/starel-audit-demo
 ```
 
 It prepares disjoint subsets of the already exposed PICASO RCTE grid, checks the
@@ -87,7 +87,7 @@ the 70% floor, although all 22 selected discrete intervals cover. An earlier dem
 that did not apply the boundary rule during validation is retained privately as
 invalidated development evidence. All of these states and outcomes are exposed, so
 none is fresh atmospheric evidence. The
-[standalone four-case record](https://github.com/Vectigen/tierra-plus/blob/main/examples/results/reliability-audit/README.md)
+[standalone four-case record](https://github.com/Vectigen/starel/blob/main/examples/results/reliability-audit/README.md)
 preserves the exact gates, Wilson intervals and macOS reference-run output hashes.
 Exact report bytes are expected only within the same numerical environment;
 portable replay compares low-order floating metrics with absolute tolerance 1e-9
@@ -96,7 +96,7 @@ and relative tolerance 1e-12 while keeping decisions and counts exact.
 To audit prepared bundles directly:
 
 ```bash
-tierra-plus audit \
+starel audit \
   --support /path/to/support \
   --calibration /path/to/calibration \
   --validation /path/to/validation \

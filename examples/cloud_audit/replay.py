@@ -114,7 +114,7 @@ def main():
     )
     if not args.full and args.archives is None:
         return
-    with TemporaryDirectory(prefix="tierra-replay-") as wd:
+    with TemporaryDirectory(prefix="starel-replay-") as wd:
         path = Path(wd)
         grid = path / "grid"
         if args.archives is not None:

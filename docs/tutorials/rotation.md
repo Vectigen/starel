@@ -48,5 +48,5 @@ while acceptance fell from 80.4% to 76.8%. Report all three quantities
 along with single-star errors and the assumed calibration stability.
 
 {download}`Explore all nine conditions <../../examples/results/rotation/explorer.html>`
-or inspect the [count records](https://github.com/Vectigen/tierra-plus/tree/main/examples/results/rotation).
+or inspect the [count records](https://github.com/Vectigen/starel/tree/main/examples/results/rotation).
 These are synthetic measurements. The trial does not measure telescope performance.

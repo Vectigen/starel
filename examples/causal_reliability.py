@@ -20,13 +20,13 @@ from statistics import NormalDist
 
 import numpy as np
 
-from tierra_plus.diagnostics.linear import (
+from starel.diagnostics.linear import (
     constrained_linear_estimator,
     gaussian_posterior_operator,
     nuisance_projected_gls,
     spectral_design,
 )
-from tierra_plus.diagnostics.network import TanhRegressor, fit
+from starel.diagnostics.network import TanhRegressor, fit
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "examples/configs/causal-reliability-v1.json"
@@ -427,10 +427,10 @@ def run(config: dict, output: Path, *, smoke: bool = False) -> dict:
     source_paths = [
         "examples/causal_reliability.py",
         "examples/wasp39_validation.py",
-        "src/tierra_plus/diagnostics/linear.py",
-        "src/tierra_plus/diagnostics/network.py",
-        "src/tierra_plus/forward/tabulated.py",
-        "src/tierra_plus/models.py",
+        "src/starel/diagnostics/linear.py",
+        "src/starel/diagnostics/network.py",
+        "src/starel/forward/tabulated.py",
+        "src/starel/models.py",
         "docs/causal-reliability-protocol.md",
         "examples/configs/causal-reliability-v1.json",
     ]

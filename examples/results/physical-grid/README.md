@@ -108,10 +108,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   uv run python -m examples.physical_grid_reliability \
   --grid examples/data/physical-grid/rcte \
   --external-grid examples/data/physical-grid/photochemical \
-  --output /tmp/tierra-physical-main
+  --output /tmp/starel-physical-main
 # Render only from the recorded result; no estimator reruns.
 uv run --with matplotlib python -m examples.plot_physical_grid \
-  --report examples/results/physical-grid/report.json.gz --output /tmp/tierra-physical-summary
+  --report examples/results/physical-grid/report.json.gz --output /tmp/starel-physical-summary
 ```
 
 Original raw draws and the uncompressed run are retained unchanged in the research

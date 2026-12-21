@@ -2,10 +2,10 @@
 
 Use the same state and draw identifiers across both panels. The comparison accepts CSV bytes. See the [worked example](../tutorials/compare.md).
 
-## `tierra_plus.paired`
+## `starel.paired`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.paired
+.. automodule:: starel.paired
    :members:
    :undoc-members:
    :show-inheritance:

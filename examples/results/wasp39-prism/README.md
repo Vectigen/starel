@@ -10,7 +10,7 @@ settings, diagnostics and inputs are retained in `result.json.gz`.
 ```bash
 uv sync --locked --dev --extra inference
 uv run --extra inference --with h5py==3.16.0 --with matplotlib \
-  python examples/wasp39_validation.py --seed 42 --output /tmp/tierra-wasp39
+  python examples/wasp39_validation.py --seed 42 --output /tmp/starel-wasp39
 ```
 
 The example retains all 127 bins whose inferred lower edge is at least 2.3 µm,

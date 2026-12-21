@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from tierra_plus.forward.tabulated import bin_tabulated_spectrum
-from tierra_plus.models import Spectrum
+from starel.forward.tabulated import bin_tabulated_spectrum
+from starel.models import Spectrum
 
 
 def test_piecewise_linear_bin_integrals_and_units():

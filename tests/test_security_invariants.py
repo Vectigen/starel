@@ -9,10 +9,10 @@ import numpy as np
 import pytest
 
 from scripts import bootstrap_public_data as bootstrap
-from tierra_plus.forward.opacity import get_opacity_model
-from tierra_plus.forward.opacity.ensemble import BenchmarkCase, posterior_weights_for_case
-from tierra_plus.models import Spectrum
-from tierra_plus.provenance.hash import content_hash, hash_bytes
+from starel.forward.opacity import get_opacity_model
+from starel.forward.opacity.ensemble import BenchmarkCase, posterior_weights_for_case
+from starel.models import Spectrum
+from starel.provenance.hash import content_hash, hash_bytes
 
 
 def case_with_error(sigma: float, *, both_wrong: bool = False) -> BenchmarkCase:
@@ -134,7 +134,7 @@ def test_failed_download_leaves_no_unverified_public_asset(tmp_path, monkeypatch
     with pytest.raises((OSError, ValueError)):
         bootstrap.download_verified_asset(asset, tmp_path)
     assert not asset.resolve_path(tmp_path).exists()
-    assert not list(tmp_path.rglob(".tierra-download-*"))
+    assert not list(tmp_path.rglob(".starel-download-*"))
 
 
 def test_verified_download_does_not_overwrite_concurrent_symlink(tmp_path, monkeypatch):
@@ -152,7 +152,7 @@ def test_verified_download_does_not_overwrite_concurrent_symlink(tmp_path, monke
         bootstrap.download_verified_asset(asset, tmp_path)
     assert target.read_bytes() == b"must remain unchanged"
     assert destination.is_symlink()
-    assert not list(tmp_path.rglob(".tierra-download-*"))
+    assert not list(tmp_path.rglob(".starel-download-*"))
 
 
 def test_verified_download_publishes_exact_verified_bytes(tmp_path, monkeypatch):
@@ -163,4 +163,4 @@ def test_verified_download_publishes_exact_verified_bytes(tmp_path, monkeypatch)
     )
     path = bootstrap.download_verified_asset(downloadable_asset(), tmp_path)
     assert path.read_bytes() == b"verified"
-    assert not list(tmp_path.rglob(".tierra-download-*"))
+    assert not list(tmp_path.rglob(".starel-download-*"))

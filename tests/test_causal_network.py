@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics.network import TanhRegressor, _loss_and_gradients, fit
+from starel.diagnostics.network import TanhRegressor, _loss_and_gradients, fit
 
 
 def test_analytic_gradients_match_central_differences():

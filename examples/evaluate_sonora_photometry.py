@@ -14,8 +14,8 @@ from typing import Any, cast
 import numpy as np
 from numpy.typing import NDArray
 
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
-from tierra_plus.provenance import hash_bytes
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.provenance import hash_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "examples/configs/sonora-diamondback-photometry-v1.json"

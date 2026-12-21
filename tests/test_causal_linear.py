@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics import (
+from starel.diagnostics import (
     constrained_linear_estimator,
     gaussian_posterior,
     gaussian_posterior_operator,

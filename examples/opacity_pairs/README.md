@@ -54,7 +54,7 @@ of those estimators.
 
 ```sh
 uv run pytest -q tests/test_opacity_pairs.py
-uv run tierra-plus compare examples/opacity_pairs/decisions.csv \
+uv run starel compare examples/opacity_pairs/decisions.csv \
   --baseline pooled --candidate matched --second perturbed --fraction 0.5 --unit C/O
 ```
 
@@ -80,6 +80,6 @@ may differ in the last decimals. Investigate any mismatched reproduction.
 
 Derived from Kellen Heraty, [Amortized Opacity Marginalization](https://huggingface.co/datasets/Kaileh57/opacity-marginalization/tree/9e8eb0d43f53c8c9fa8899a49855d03928f274d7),
 [paper](https://arxiv.org/abs/2609.01665), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Tierra+ selected the subset, masked incomplete channels, fit the five models
+STAREL selected the subset, masked incomplete channels, fit the five models
 and computed intervals. The derived prediction tables carry the same data
 license. The repository software license applies to the code.

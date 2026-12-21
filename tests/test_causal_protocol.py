@@ -13,9 +13,9 @@ import numpy as np
 import pytest
 
 from examples import causal_reliability as experiment
-from tierra_plus.diagnostics import spectral_design
-from tierra_plus.diagnostics.network import TanhRegressor
-from tierra_plus.models import Spectrum
+from starel.diagnostics import spectral_design
+from starel.diagnostics.network import TanhRegressor
+from starel.models import Spectrum
 
 
 @pytest.fixture

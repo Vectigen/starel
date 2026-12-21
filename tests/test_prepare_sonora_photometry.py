@@ -13,7 +13,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-from tierra_plus.provenance import hash_bytes, hash_path
+from starel.provenance import hash_bytes, hash_path
 
 
 def _load_module() -> ModuleType:
@@ -180,4 +180,10 @@ def test_public_preparation_record_binds_protocol_and_adapter() -> None:
     assert record["protocol_sha256"] == hash_path(
         root / "examples/configs/sonora-diamondback-photometry-v1.json"
     )
-    assert record["adapter_sha256"] == hash_path(root / "scripts/prepare_sonora_photometry.py")
+    # Keep the historical preparation digest pinned across the package rename.
+    adapter = (root / "scripts/prepare_sonora_photometry.py").read_bytes()
+    assert adapter.count(b"from starel.") == adapter.count(b"starel/0.1") == 1
+    archived = adapter.replace(b"from starel.", b"from tierra_plus.").replace(
+        b"starel/0.1", b"tierra-plus/0.1"
+    )
+    assert hashlib.sha256(archived).hexdigest() == record["adapter_sha256"]

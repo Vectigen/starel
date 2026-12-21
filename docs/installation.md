@@ -4,16 +4,16 @@ Use Python 3.11 or later. Clone the repository so that paths to the example
 spectra, scripts and CSV files resolve from the same working directory.
 
 ```bash
-git clone https://github.com/Vectigen/tierra-plus.git
-cd tierra-plus
+git clone https://github.com/Vectigen/starel.git
+cd starel
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-tierra-plus --version
+starel --version
 ```
 
 On Windows PowerShell, activate with `.venv\\Scripts\\Activate.ps1`.
-If the command is missing, check that `python -m pip show tierra-plus`
+If the command is missing, check that `python -m pip show starel`
 reports the environment you just activated.
 
 ## Optional dependencies

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 import numpy as np
 from numpy.typing import NDArray
 
-from tierra_plus.provenance import hash_bytes, hash_path
+from starel.provenance import hash_bytes, hash_path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "examples/configs/sonora-diamondback-photometry-v1.json"
@@ -54,7 +54,7 @@ def _download(url: str, maximum_bytes: int) -> bytes:
     parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Sonora downloads require an unauthenticated HTTPS URL")
-    request = urllib.request.Request(url, headers={"User-Agent": "tierra-plus/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "starel/0.1"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:  # nosec B310
             payload = bytes(response.read(maximum_bytes + 1))

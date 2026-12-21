@@ -25,7 +25,7 @@ From the repository root with Python 3.11 and uv, run
 
 ```sh
 uv sync --locked
-uv run tierra-plus compare examples/comparison/template.csv \
+uv run starel compare examples/comparison/template.csv \
   --baseline A --candidate B --second noisy --fraction 0.25 > comparison.json
 ```
 
@@ -35,7 +35,7 @@ refers to one simulated observation, regardless of posterior sample count.
 
 ```python
 from pathlib import Path
-from tierra_plus.paired import from_samples
+from starel.paired import from_samples
 
 rows = [
     (arm, panel, f"state-{y}", "r0", y, [y - 1, y, y + 1], True)
@@ -106,5 +106,5 @@ The temperature example derives from [Morley et al., Diamondback](https://doi.or
 and [Marley et al., Bobcat](https://doi.org/10.5281/zenodo.5063476). The C/O
 example uses [Heraty's synthetic spectra](https://huggingface.co/datasets/Kaileh57/opacity-marginalization).
 All three datasets are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Tierra+ added the predictions, model routing and diagnostics. Retain these
+STAREL added the predictions, model routing and diagnostics. Retain these
 credits when sharing the examples.

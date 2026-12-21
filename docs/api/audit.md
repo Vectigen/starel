@@ -2,28 +2,28 @@
 
 Keep calibration and validation states separate. Read the [bundle specification](../reliability-audit.md) before setting thresholds.
 
-## `tierra_plus.reliability`
+## `starel.reliability`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.reliability
+.. automodule:: starel.reliability
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.diagnostics.selective`
+## `starel.diagnostics.selective`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.selective
+.. automodule:: starel.diagnostics.selective
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.diagnostics.adequacy`
+## `starel.diagnostics.adequacy`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.adequacy
+.. automodule:: starel.diagnostics.adequacy
    :members:
    :undoc-members:
    :show-inheritance:

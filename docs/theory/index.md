@@ -30,7 +30,7 @@ All three intensity spectra must share the planet's wavelength sampling and unit
 This excludes occulted active regions, limb dependence, and time-variable maps.
 [Rackham, Apai & Giampapa (2018)](https://arxiv.org/abs/1711.05691) motivates this
 transit-light-source model. [STCTM (Piaulet-Ghorayeb, 2025)](https://arxiv.org/abs/2508.19297)
-is a fuller stellar-contamination retrieval framework; Tierra+ currently provides
+is a fuller stellar-contamination retrieval framework; STAREL currently provides
 only the mixing operator, not STCTM's atmosphere grids or stellar retrieval.
 
 The synthetic example is an implementation check against a linear-Gaussian solution.
