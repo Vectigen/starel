@@ -57,3 +57,27 @@ on local replay. Reject mixed evidence, malformed records and altered
 reports. Compare a second implementation against the fixtures. Replaying
 the same calculation alone cannot verify calibration or the underlying
 physical interpretation.
+
+## Transfer across two conditions
+
+Retrospective design, 22 December 2026. The aggregate results are public.
+Freeze the following calculation before counting the matched transitions.
+Use the existing [blend experiment](../results/blend-transfer/README.md)
+at revision `7f44582`. The SHA-256 of its `decisions.csv` is
+`211898dd250a6903d3ed36349a48b0bc36e57484b4b953988aa5996d469927d2`.
+
+* Keep all three methods, 36 temperature–metallicity states and 32 paired
+  draws per state. Compare single star to blend in this direction.
+  Treat one state and draw as one pair. Reuse of the same state limits
+  generalization.
+* Classify each interval as rejected, accepted and missing its label,
+  or accepted and covering it. Cross-tabulate all nine transitions per
+  method. Report how many covered intervals stay covered, how many
+  lose coverage or acceptance, and how many new successes replace them.
+  Count the states affected by at least one loss and by at least one gain.
+* Check the matrix against direct set intersections from the original CSV,
+  bypassing the library's reader and estimate logic. Require exact counts
+  and the known margins 881/477, 826/808 and 914/913 for single, mixture
+  and widen respectively. A disagreement blocks interpretation.
+* Preserve all outcomes. No fitting, population rate, uncertainty level,
+  causal attribution or new detection is inferred from these counts.
