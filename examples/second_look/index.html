@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look · STAREL</title>
+<link rel="stylesheet" href="style.css">
+<style>
+a { color: #075e55; text-underline-offset: .18em }
+h2 { font: 600 1.12rem/1.4 system-ui, sans-serif; letter-spacing: 0 }
+pre { overflow-x: auto; padding: 0 1em; background: #eff4f5; font-size: .85rem }
+pre code { overflow-wrap: normal; margin: .8rem 0 }
+</style>
+<main>
+<header><strong>STAREL &nbsp; / &nbsp; Second Look</strong><span>Public examples</span></header>
+<h1>What could change the result?</h1>
+<p class="intro">Open a report and compare it with its input table. Every example uses
+simulated values. The reports work offline. You only need Python to run a new check.</p>
+<section>
+<h2><a href="positions.html">Does a faint spot follow the sky?</a></h2>
+<p>Find the example where one night carries the entire result. Compare it
+with a detector feature observed at four camera angles.</p>
+<a href="positions.csv" download>Position table</a> · <a href="positions.json">Full results</a>
+</section>
+<section>
+<h2><a href="timing.html">Did the power fade before the telescope drifted?</a></h2>
+<p>Compare the first two cases. A change to the clock correction reverses
+the order. Inspect what happens when the intervals touch or a sample is missing.</p>
+<a href="timing.csv" download>Event table</a> · <a href="timing.json">Full results</a>
+</section>
+<section>
+<h2><a href="transfer.html">Which estimates survive on a single exposure?</a></h2>
+<p>Both panels had two successes. None of the same trials succeeded twice.</p>
+<a href="transfer.csv" download>Prediction table</a> · <a href="transfer.json">Full results</a>
+</section>
+<section>
+<h2><a href="blends.html">One fewer success hid 255 changes</a></h2>
+<p>In 1,152 simulated pairs, the widened interval lost 128 successes and
+gained 127. Look for the difference between rejection and a wrong interval.</p>
+<a href="blends.csv" download>Matched simulations</a> · <a href="blends.json">Full results</a>
+</section>
+<section>
+<h2>Review a project</h2>
+<p>Use the <a href="worksheet.md" download>worksheet</a> to record the question,
+alternative explanation and planned publication. Keep private logs and
+unpublished measurements out of the application. See the
+<a href="https://www.noether.one/grants">Second Look Grants page</a> for details.</p>
+<p>With the STAREL version in <a href="VERSION" download>VERSION</a> installed,
+run these commands from this folder to check the examples.</p>
+<pre><code>starel second-look positions positions.csv --tolerance-mas 2 --verify positions.json
+starel second-look timing timing.csv --verify timing.json
+starel second-look transfer transfer.csv --second exposure --kind simulation --verify transfer.json
+starel second-look transfer blends.csv --second blend --kind simulation --verify blends.json</code></pre>
+<p>For your own check, copy a table, replace the examples and change the
+evidence label. Choose a tolerance from independent controls. Replace
+<code style="display:inline">--verify …</code> with <code style="display:inline">--html &gt; review.html</code>
+to create your own report. See the <a href="protocol.md" download>control plan</a>
+and <a href="https://github.com/Vectigen/starel">STAREL repository</a>.</p>
+</section>
+<footer>STAREL · Vectigen · <a href="LICENSE" download>Software license</a> ·
+<a href="SHA256SUMS" download>File digests</a>
+<p>The blend table reformats <a href="https://github.com/Vectigen/starel/tree/7f44582/examples/results/blend-transfer">published simulated predictions</a>
+from selected filters with added noise and blended light. Underlying models by
+<a href="https://doi.org/10.5281/zenodo.12735103">Morley et al.</a> and
+<a href="https://doi.org/10.5281/zenodo.5063476">Marley et al.</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></footer>
+</main>
+</html>

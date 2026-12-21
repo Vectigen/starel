@@ -1,5 +1,9 @@
 """Sphinx configuration for STAREL."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 project = "STAREL"
 author = "Vectigen"
 extensions = [
@@ -42,5 +46,16 @@ def _link_archived_result(app, docname, source):
         source[0] = source[0].replace(f"](../{path})", f"]({url})")
 
 
+def _build_second_look_kit(app, exception):
+    if exception is None and app.builder.name == "html":
+        target = Path(app.outdir).resolve() / "_static" / "second-look.zip"
+        subprocess.run(
+            [sys.executable, "-m", "examples.second_look.kit", str(target)],
+            cwd=Path(app.srcdir).parent,
+            check=True,
+        )
+
+
 def setup(app):
     app.connect("source-read", _link_archived_result)
+    app.connect("build-finished", _build_second_look_kit)

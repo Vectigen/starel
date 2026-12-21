@@ -17,6 +17,12 @@ question, then keep the detailed review record locally.
 
 ## Try an example
 
+To prepare the reports and blank worksheet for a class or review session,
+run `python -m examples.second_look.kit dist/second-look.zip` from the
+installed checkout. The builder uses only the bundled simulations and
+the checked public table. Unzip and open `index.html` to read the reports
+without installing anything. The documentation build includes the same kit.
+
 From a checkout containing this directory, use Python 3.11 or later and
 `python -m pip install .`. The examples ship with the package. Run these
 commands in an empty working directory.

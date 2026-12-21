@@ -16,6 +16,9 @@ REQUIRED = {
     "src/starel/second_look/report.css",
     "examples/second_look/worksheet.md",
     "examples/second_look/replay.py",
+    "examples/second_look/index.html",
+    "examples/second_look/kit.py",
+    "examples/second_look/protocol.md",
     "examples/results/blend-transfer/decisions.csv",
 }
 

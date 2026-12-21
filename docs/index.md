@@ -31,6 +31,9 @@ the sky or detector, bounds the order of a power fade and pointing drift,
 and traces which retrievals fail across conditions. Run one example
 locally and save the report for independent review.
 
+<a href="_static/second-look.zip" download>Download the Second Look kit</a>
+and open `index.html` after unzipping. All four example reports work offline.
+
 ## Explore the data
 
 {download}`Download the offline comparison tool <../examples/comparison/compare.html>`

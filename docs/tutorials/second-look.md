@@ -1,5 +1,9 @@
 # Check a result across observations
 
+<a href="../_static/second-look.zip" download>Download the offline kit</a>
+for four reports, their input tables and a review worksheet. Unzip
+the folder and open `index.html`. Reading the examples requires no installation.
+
 Choose one check. Run it in a local directory with STAREL 0.2.2 or a
 checkout containing `starel second-look`. Each command prints JSON by
 default. Add `--html` to create a printable report with no network requests.
