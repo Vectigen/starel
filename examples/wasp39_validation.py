@@ -1,7 +1,7 @@
 """Conditional fixed-template check on published WASP-39b JWST PRISM data.
 
 Run with: uv run --extra inference --with h5py==3.16.0 --with matplotlib \
-    python examples/wasp39_validation.py --output /tmp/tierra-wasp39
+    python examples/wasp39_validation.py --output /tmp/starel-wasp39
 
 The PICASO template was fitted to these observations by the original authors.
 This checks data handling and conditional inference, not independent atmospheric
@@ -21,11 +21,11 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from tierra_plus.forward.tabulated import bin_tabulated_spectrum
-from tierra_plus.inference import NestedSampler, NestedSamplerConfig
-from tierra_plus.inference.spectral import SpectralLikelihood, UniformPrior
-from tierra_plus.models import Spectrum
-from tierra_plus.provenance import content_hash
+from starel.forward.tabulated import bin_tabulated_spectrum
+from starel.inference import NestedSampler, NestedSamplerConfig
+from starel.inference.spectral import SpectralLikelihood, UniformPrior
+from starel.models import Spectrum
+from starel.provenance import content_hash
 
 DATA = Path(__file__).parent / "data" / "wasp39-prism"
 HASHES = {
@@ -151,7 +151,7 @@ def run(seed: int = 42) -> dict:
         "kind": "real_data_conditional_fixed_template_check",
         "inputs": inputs,
         "input_sha256": content_hash(inputs),
-        "versions": {p: version(p) for p in ("tierra-plus", "numpy", "dynesty", "scipy", "h5py")},
+        "versions": {p: version(p) for p in ("starel", "numpy", "dynesty", "scipy", "h5py")},
         "fits": {"flat_depth": flat, "published_picaso_plus_offset": picaso},
         "conditional_delta_log_evidence": (
             picaso["posterior"]["log_evidence"] - flat["posterior"]["log_evidence"]

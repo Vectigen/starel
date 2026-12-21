@@ -1,6 +1,6 @@
 """Seeded two-parameter spectral retrieval with an analytic regression check.
 
-Run: uv run --extra inference python examples/synthetic_retrieval.py --output /tmp/tierra-demo.json
+Run: uv run --extra inference python examples/synthetic_retrieval.py --output /tmp/starel-demo.json
 The Gaussian feature is an illustrative basis, not a radiative-transfer calculation.
 """
 
@@ -14,10 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
-from tierra_plus.inference import NestedSampler, NestedSamplerConfig
-from tierra_plus.inference.spectral import SpectralLikelihood, UniformPrior
-from tierra_plus.models import Spectrum
-from tierra_plus.provenance import content_hash
+from starel.inference import NestedSampler, NestedSamplerConfig
+from starel.inference.spectral import SpectralLikelihood, UniformPrior
+from starel.models import Spectrum
+from starel.provenance import content_hash
 
 
 def run(seed: int = 42) -> dict[str, object]:
@@ -57,7 +57,7 @@ def run(seed: int = 42) -> dict[str, object]:
         "kind": "synthetic_software_validation",
         "inputs": inputs,
         "input_sha256": content_hash(inputs),
-        "versions": {name: version(name) for name in ("tierra-plus", "numpy", "dynesty")},
+        "versions": {name: version(name) for name in ("starel", "numpy", "dynesty")},
         "posterior": asdict(result),
         "posterior_mean": mean.tolist(),
         "analytic_mean": analytic_mean.tolist(),

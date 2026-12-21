@@ -232,12 +232,12 @@ el("file").onchange=event=>{
   event.target.value="";
   if (list.length) openFile(list);
 };
-el("sample").onclick=()=>save(sample,"text/csv","tierra-template.csv");
-el("demoCSV").onclick=()=>save(DEMO,"text/csv","tierra-simulation.csv");
-el("save").onclick=()=>{if(current)save(JSON.stringify(current,null,2)+"\n","application/json","tierra-comparison.json");};
+el("sample").onclick=()=>save(sample,"text/csv","starel-template.csv");
+el("demoCSV").onclick=()=>save(DEMO,"text/csv","starel-simulation.csv");
+el("save").onclick=()=>{if(current)save(JSON.stringify(current,null,2)+"\n","application/json","starel-comparison.json");};
 el("reset").onclick=()=>openFile();
 el("opacity").onclick=()=>openFile(undefined,true);
-el("coCSV").onclick=()=>save(OPACITY,"text/csv","tierra-opacity.csv");
+el("coCSV").onclick=()=>save(OPACITY,"text/csv","starel-opacity.csv");
 window.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("dropping");});
 window.addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("dropping");});
 window.addEventListener("drop",e=>{

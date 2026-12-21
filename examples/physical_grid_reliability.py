@@ -20,8 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-from tierra_plus.diagnostics.network import fit
-from tierra_plus.diagnostics.physical_grid import (
+from starel.diagnostics.network import fit
+from starel.diagnostics.physical_grid import (
     FiniteSpectralGrid,
     calibration_radius,
     remove_offset,
@@ -471,7 +471,7 @@ def run(grid: Path, output: Path, external_grid: Path | None = None, smoke: bool
         "started_utc": started,
         "elapsed_seconds": time.monotonic() - clock,
         "platform": platform.platform(),
-        "versions": {p: version(p) for p in ("tierra-plus", "numpy")},
+        "versions": {p: version(p) for p in ("starel", "numpy")},
         "inputs": {
             "rcte_manifest": manifest,
             "photochemical_manifest": external[0] if external else None,

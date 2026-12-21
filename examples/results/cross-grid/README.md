@@ -38,7 +38,7 @@ centres has means ±d/2 and unit variance. At fixed acceptance, selecting the
 largest absolute values maximizes conditional accuracy. Choose t so
 Φ(d/2 − t) + Φ(−d/2 − t) equals acceptance. Divide the first term by
 acceptance to obtain the best possible conditional coverage for intervals
-too narrow to contain both labels. The [code](../../../src/tierra_plus/diagnostics/selective.py)
+too narrow to contain both labels. The [code](../../../src/starel/diagnostics/selective.py)
 tests that formula against independent sampling.
 
 **Zero of 1,440 starting states** fell below 85% maximum coverage at 70%

@@ -4,7 +4,7 @@ from importlib.metadata import version
 
 import pytest
 
-from tierra_plus.cli import (
+from starel.cli import (
     PETITRADTRANS_SOURCE_URL,
     TIERRA_SOURCE_URL,
     _build_backend,
@@ -17,7 +17,7 @@ def test_cli_version_exits_cleanly(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--version"])
 
     captured = capsys.readouterr()
-    assert captured.out.split()[-1] == version("tierra-plus")
+    assert captured.out.split()[-1] == version("starel")
 
 
 def test_cli_retrieve_reports_unconfigured_backend(

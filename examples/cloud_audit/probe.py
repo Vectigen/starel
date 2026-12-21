@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import fmean
 
-from tierra_plus.diagnostics.optical import conditional_tail
+from starel.diagnostics.optical import conditional_tail
 
 from .__main__ import ROOT, export, sha
 from .experiment import DRAWS

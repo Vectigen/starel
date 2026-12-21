@@ -3,7 +3,7 @@
 **Question: does an inverse model use spectral evidence, or a nuisance correlation
 that stops holding at deployment?**
 
-This is Tierra's focused research direction. The target is a failure we can cause,
+This is STAREL’s focused research direction. The target is a failure we can cause,
 measure and distinguish from ordinary Bayesian prior dependence. The first experiment
 is a controlled model organism, anchored to public spectral assets. It does not test
 an existing atmospheric neural retrieval or establish a molecular detection.

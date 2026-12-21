@@ -1867,8 +1867,8 @@ wheels = [
 ]
 
 [[package]]
-name = "tierra-plus"
-version = "0.2.0"
+name = "starel"
+version = "0.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },

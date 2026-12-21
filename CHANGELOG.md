@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.1.0 · 22 December 2026
+
+- Renamed Tierra+ to STAREL. Install the new checkout with `python -m pip install .`, replace `import tierra_plus` with `import starel` and use `starel` in place of `tierra-plus` on the command line.
+- Existing paired report schema identifiers and archived experiment records remain unchanged. The separate upstream `tierra` backend keeps its original name.
+
 ## 0.2.0.0 · 17 December 2026 · For review
 
 - Added the offline paired comparison, CSV import, posterior sample adapter and matching command-line reports.

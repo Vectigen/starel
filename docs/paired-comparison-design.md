@@ -1,7 +1,7 @@
 # Paired comparison design
 
 17 December 2026 · Fixed before computing the crossings. The six marginal
-results in [the original experiment](https://github.com/Vectigen/tierra-plus/blob/ee2d30897493954ccf4264221f478a846b2845fe/examples/results/blend-transfer/README.md)
+results in [the original experiment](https://github.com/Vectigen/starel/blob/ee2d30897493954ccf4264221f478a846b2845fe/examples/results/blend-transfer/README.md)
 are already public. This is a decision analysis of those simulations. It
 does not estimate the fraction of real sources that are blends.
 

@@ -1,7 +1,7 @@
 # Tutorials
 
 Start with the [installation guide](../installation.md). Run each tutorial
-from the repository root. The first three use only NumPy and Tierra+.
+from the repository root. The first three use only NumPy and STAREL.
 The optical replay uses saved experiment records. The final retrieval
 requires the optional `inference` extra.
 

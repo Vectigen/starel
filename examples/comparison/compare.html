@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
-<title>Tierra+ · Paired model comparison</title>
+<title>STAREL · Paired model comparison</title>
 <style>
 :root{--paper:#f6f5ef;--ink:#102e2b;--mid:#495f58;--sea:#006a61;--rust:#a33a19;--line:#c9d1c9;--mist:#e2ebe4}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Avenir Next","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
@@ -70,7 +70,7 @@ th,td{padding:9px 3px}table{font-size:.82rem}#metrics th:first-child{width:34%}#
 </style></head>
 <body>
 <header>
-<div class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 23V7m7-4v24M16 9v12m7-16v20m7-14v8"/></svg><span>Tierra<sup>+</sup></span></div>
+<div class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 23V7m7-4v24M16 9v12m7-16v20m7-14v8"/></svg><span>STAREL</span></div>
 <nav aria-label="Comparison files">
 <button id="reset" class="link">Temperature</button><button id="opacity" class="link">C/O study</button>
 <button id="sample">CSV template</button>
@@ -121,10 +121,10 @@ th,td{padding:9px 3px}table{font-size:.82rem}#metrics th:first-child{width:34%}#
 <p>Each line connects the all-trial errors at the two extremes. The slider changes the assumed mix while keeping the distribution within each panel fixed. A crossing marks a change in ranking. Deleting one whole state at a time shows sensitivity to the state grid. The resulting range has no confidence level.</p>
 <p>Joint yield counts accepted intervals that contain the truth, divided by all attempts. A miss is accepted and outside the interval. Conditional coverage divides joint yield by acceptance and is undefined when nothing was accepted. Increasing width alone can improve coverage.</p>
 <p>Positive changes indicate larger values, with rates shown in percentage points. Paired change is the mean absolute difference in the two estimates for each matched state and draw. Its value stays fixed across population mixes. A constant estimate gives zero change even when it is wrong.</p>
-<p>The temperature demo uses Sonora Diamondback (Morley et al., doi.org/10.5281/zenodo.12735103) and Bobcat (Marley et al., doi.org/10.5281/zenodo.5063476), both CC BY 4.0. Tierra+ calculated the predictions and observing choices for 36 simulated brown dwarf states with 32 shared photometric draws. The first three choices use one atmosphere, a mixture or a widened interval. The other nine use simulated optical counts to choose a fit at a fixed test threshold. They reuse the same predictions. Receiver changes and unknown directions can spoil the decision. These data cannot establish a real blend fraction or hardware performance.</p>
-<p>The second study compares five small models on 512 held-out pairs from Kellen Heraty’s opacity simulations (arXiv 2609.01665, dataset revision 9e8eb0d, CC BY 4.0, huggingface.co/datasets/Kaileh57/opacity-marginalization). Tierra+ produced these predictions after removing incomplete training bands. Perturbations and noise can both differ. These models and scores are independent of the paper’s reported estimators.</p>
+<p>The temperature demo uses Sonora Diamondback (Morley et al., doi.org/10.5281/zenodo.12735103) and Bobcat (Marley et al., doi.org/10.5281/zenodo.5063476), both CC BY 4.0. STAREL calculated the predictions and observing choices for 36 simulated brown dwarf states with 32 shared photometric draws. The first three choices use one atmosphere, a mixture or a widened interval. The other nine use simulated optical counts to choose a fit at a fixed test threshold. They reuse the same predictions. Receiver changes and unknown directions can spoil the decision. These data cannot establish a real blend fraction or hardware performance.</p>
+<p>The second study compares five small models on 512 held-out pairs from Kellen Heraty’s opacity simulations (arXiv 2609.01665, dataset revision 9e8eb0d, CC BY 4.0, huggingface.co/datasets/Kaileh57/opacity-marginalization). STAREL produced these predictions after removing incomplete training bands. Perturbations and noise can both differ. These models and scores are independent of the paper’s reported estimators.</p>
 </details>
-</main><footer><span>Tierra+ &nbsp; / &nbsp; Paired predictions v1</span><span>Offline · No data transfer</span></footer>
+</main><footer><span>STAREL &nbsp; / &nbsp; Paired predictions v1</span><span>Offline · No data transfer</span></footer>
 <div id="drop">Drop one CSV to compare</div>
 <script>
 "use strict";
@@ -515,12 +515,12 @@ el("file").onchange=event=>{
   event.target.value="";
   if (list.length) openFile(list);
 };
-el("sample").onclick=()=>save(sample,"text/csv","tierra-template.csv");
-el("demoCSV").onclick=()=>save(DEMO,"text/csv","tierra-simulation.csv");
-el("save").onclick=()=>{if(current)save(JSON.stringify(current,null,2)+"\n","application/json","tierra-comparison.json");};
+el("sample").onclick=()=>save(sample,"text/csv","starel-template.csv");
+el("demoCSV").onclick=()=>save(DEMO,"text/csv","starel-simulation.csv");
+el("save").onclick=()=>{if(current)save(JSON.stringify(current,null,2)+"\n","application/json","starel-comparison.json");};
 el("reset").onclick=()=>openFile();
 el("opacity").onclick=()=>openFile(undefined,true);
-el("coCSV").onclick=()=>save(OPACITY,"text/csv","tierra-opacity.csv");
+el("coCSV").onclick=()=>save(OPACITY,"text/csv","starel-opacity.csv");
 window.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("dropping");});
 window.addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("dropping");});
 window.addEventListener("drop",e=>{

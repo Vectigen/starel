@@ -14,7 +14,7 @@ evidence of failure in an existing physical retrieval system.
 The [protocol](../../../docs/causal-reliability-protocol.md),
 [configuration](../../configs/causal-reliability-v1.json) and measured source were
 committed before the main run at
-[`733dc0d`](https://github.com/Vectigen/tierra-plus/commit/733dc0dccc7e8704d78f11e0916fd1d879fb3adb).
+[`733dc0d`](https://github.com/Vectigen/starel/commit/733dc0dccc7e8704d78f11e0916fd1d879fb3adb).
 This is a local prospective specification, not an external preregistration.
 The source was clean when execution started at 2026-10-14 12:56:52 UTC. No model,
 threshold or intervention was selected after inspecting these test results.
@@ -123,9 +123,9 @@ uv sync --dev
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 uv run --with h5py==3.16.0 python -m examples.causal_reliability \
   --config examples/configs/causal-reliability-v1.json \
-  --output /tmp/tierra-causal-v1
+  --output /tmp/starel-causal-v1
 uv run --with matplotlib python examples/plot_causal_reliability.py \
-  --report /tmp/tierra-causal-v1/report.json --output /tmp/tierra-causal-v1/summary.png
+  --report /tmp/starel-causal-v1/report.json --output /tmp/starel-causal-v1/summary.png
 ```
 
 The run used NumPy on the available Apple M1 Mac, with one BLAS thread. Runtime

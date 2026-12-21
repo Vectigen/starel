@@ -6,7 +6,7 @@ overlap of the two whitened signatures.
 
 ```python
 import numpy as np
-from tierra_plus.diagnostics import (
+from starel.diagnostics import (
     gaussian_posterior, nuisance_projected_gls, spectral_design,
 )
 

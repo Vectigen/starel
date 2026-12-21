@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tierra_plus.cli import main
-from tierra_plus.provenance import hash_path
-from tierra_plus.reliability import AuditCriteria, run_reliability_audit
+from starel.cli import main
+from starel.provenance import hash_path
+from starel.reliability import AuditCriteria, run_reliability_audit
 
 
 def _digest(value: str) -> str:
@@ -431,9 +431,20 @@ def test_physical_demo_replays_public_four_case_record(
             "acfaae944edbf10993af7cb6f567c49ee62b3f397cba6d471acaaa0059db0920"
         ),
     }
-    assert hash_path(Path(demo.__file__)) == record["writer_source_sha256"]
-    method = Path(__file__).resolve().parents[1] / "src/tierra_plus/reliability.py"
-    assert hash_path(method) == record["method_source_sha256"]
+    # The archived run predates STAREL. Reconstruct only the old package
+    # identifiers and compare every byte against the original source digests.
+    writer = Path(demo.__file__).read_bytes()
+    assert writer.count(b"from starel.") == 2
+    original_writer = writer.replace(b"from starel.", b"from tierra_plus.")
+    assert hashlib.sha256(original_writer).hexdigest() == record["writer_source_sha256"]
+    method = Path(__file__).resolve().parents[1] / "src/starel/reliability.py"
+    source = method.read_bytes()
+    assert source.count(b"from starel") == 3
+    assert source.count(b'"name": "starel"') == 1
+    original_method = source.replace(b"from starel", b"from tierra_plus").replace(
+        b'"name": "starel"', b'"name": "tierra-plus"'
+    )
+    assert hashlib.sha256(original_method).hexdigest() == record["method_source_sha256"]
     assert summary == {
         "full_heldout": "abstain",
         "geometry_mismatch": "rejected",

@@ -1,1 +1,1 @@
-"""Helper scripts for Tierra+."""
+"""Helper scripts for STAREL."""

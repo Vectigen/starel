@@ -4,7 +4,7 @@ From a source checkout:
 
 ```bash
 uv sync --dev --extra inference
-uv run --extra inference python examples/synthetic_retrieval.py --seed 42 --output /tmp/tierra-demo.json
+uv run --extra inference python examples/synthetic_retrieval.py --seed 42 --output /tmp/starel-demo.json
 ```
 
 The model is a baseline transit depth plus a Gaussian-shaped basis function centered

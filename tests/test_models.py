@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from tierra_plus.models import AtmosphericState, BackendConfig, Spectrum
+from starel.models import AtmosphericState, BackendConfig, Spectrum
 
 
 def test_spectrum_rejects_length_mismatch() -> None:

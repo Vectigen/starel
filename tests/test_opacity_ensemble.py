@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tierra_plus.forward.opacity.ensemble import (
+from starel.forward.opacity.ensemble import (
     load_benchmark_case,
     posterior_weights_for_case,
 )

@@ -1,4 +1,4 @@
-"""Verify or fetch public Tierra+ data assets.
+"""Verify or fetch public STAREL data assets.
 
 The first repository slice ships tracked fixtures and manifest records for larger public data
 sources. Assets without a direct download URL must be acquired manually from their public provider.
@@ -14,13 +14,13 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from tierra_plus.forward.opacity import (
+from starel.forward.opacity import (
     default_data_root,
     load_opacity_manifest,
     verify_opacity_asset,
 )
-from tierra_plus.models import OpacityModelSpec
-from tierra_plus.provenance.hash import hash_path
+from starel.models import OpacityModelSpec
+from starel.provenance.hash import hash_path
 
 
 def download_verified_asset(asset: OpacityModelSpec, data_root: Path) -> Path:
@@ -33,7 +33,7 @@ def download_verified_asset(asset: OpacityModelSpec, data_root: Path) -> Path:
     path = asset.resolve_path(data_root)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        dir=path.parent, prefix=".tierra-download-", delete=False
+        dir=path.parent, prefix=".starel-download-", delete=False
     ) as f:
         temporary = Path(f.name)
     try:

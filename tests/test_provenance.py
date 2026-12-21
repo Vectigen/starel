@@ -4,10 +4,10 @@ import io
 import json
 from pathlib import Path
 
-from tierra_plus.models import BackendConfig
-from tierra_plus.provenance.hash import content_hash, hash_path
-from tierra_plus.provenance.log import RunLogEntry, append_run_log_entry, load_run_log_entries
-from tierra_plus.provenance.replay import ReplayAsset, ReplayManifest
+from starel.models import BackendConfig
+from starel.provenance.hash import content_hash, hash_path
+from starel.provenance.log import RunLogEntry, append_run_log_entry, load_run_log_entries
+from starel.provenance.replay import ReplayAsset, ReplayManifest
 
 
 def test_content_hash_is_stable_for_json_payload_ordering() -> None:

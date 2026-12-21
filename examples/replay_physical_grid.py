@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tierra_plus.diagnostics.network import TanhRegressor
+from starel.diagnostics.network import TanhRegressor
 
 ROOT = Path(__file__).resolve().parents[1]
 

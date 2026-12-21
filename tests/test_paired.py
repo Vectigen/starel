@@ -7,8 +7,8 @@ import subprocess
 import pytest
 
 from examples.comparison.build import CASES, HERE, PHOTONS, demo, reference, render, stress
-from tierra_plus.cli import main
-from tierra_plus.paired import compare
+from starel.cli import main
+from starel.paired import compare
 
 CSV = HERE / "template.csv"
 SAMPLE = CSV.read_bytes()
@@ -118,7 +118,7 @@ def test_javascript_matches_python():
 
 
 def test_export_equal_weight_draws():
-    from tierra_plus.paired import from_samples
+    from starel.paired import from_samples
 
     rows = [
         (arm, panel, str(s), "0", s, [s - 1.0, s + 0.5, s + 1.0], True)

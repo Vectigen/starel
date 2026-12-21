@@ -17,8 +17,8 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from tierra_plus.provenance import hash_path
-from tierra_plus.reliability import run_reliability_audit, write_audit_report
+from starel.provenance import hash_path
+from starel.reliability import run_reliability_audit, write_audit_report
 
 ROOT = Path(__file__).resolve().parents[1]
 FloatArray = NDArray[np.float64]

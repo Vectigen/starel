@@ -8,8 +8,8 @@ planet is unchanged. Here we hold the planet fixed and vary only spot coverage.
 
 ```python
 import numpy as np
-from tierra_plus.models import Spectrum
-from tierra_plus.contamination import contaminate_transit
+from starel.models import Spectrum
+from starel.contamination import contaminate_transit
 
 planet = Spectrum((1.1, 1.4, 1.7), (0.01,) * 3, (0.0001,) * 3)
 for fraction in (0.0, 0.1):

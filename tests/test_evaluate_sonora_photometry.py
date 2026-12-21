@@ -8,7 +8,7 @@ from types import ModuleType
 import numpy as np
 import pytest
 
-from tierra_plus.diagnostics.physical_grid import FiniteSpectralGrid
+from starel.diagnostics.physical_grid import FiniteSpectralGrid
 
 
 def _load_module() -> ModuleType:

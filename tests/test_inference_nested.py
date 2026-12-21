@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-import tierra_plus.inference.nested as nested_module
-from tierra_plus.exceptions import IntegrationNotConfiguredError
-from tierra_plus.inference import NestedSampler, NestedSamplerConfig, Sampler, SamplerResult
+import starel.inference.nested as nested_module
+from starel.exceptions import IntegrationNotConfiguredError
+from starel.inference import NestedSampler, NestedSamplerConfig, Sampler, SamplerResult
 
 
 @dataclass(frozen=True)

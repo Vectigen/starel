@@ -2,19 +2,19 @@
 
 These functions describe simulated measurements. See the [field rotation tutorial](../tutorials/rotation.md) for a matched comparison.
 
-## `tierra_plus.diagnostics.optical`
+## `starel.diagnostics.optical`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.optical
+.. automodule:: starel.diagnostics.optical
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.diagnostics.physical_grid`
+## `starel.diagnostics.physical_grid`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.diagnostics.physical_grid
+.. automodule:: starel.diagnostics.physical_grid
    :members:
    :undoc-members:
    :show-inheritance:

@@ -1,12 +1,14 @@
-# Tierra+
+# STAREL
+
+**Stellar and Atmospheric Retrieval Evaluation Library**
 
 **Which model still works when the spectrum changes?**
 
 A cooler companion can make a brown dwarf appear colder. A change in the
-instrument can make a single star look like a pair. With `tierra_plus` you can
+instrument can make a single star look like a pair. With `starel` you can
 simulate both effects and measure how often an inference method confuses them.
 
-[Install Tierra+](installation.md) · [Run your first comparison](tutorials/compare.md) · [Python API](api/index.md) · [GitHub](https://github.com/Vectigen/tierra-plus)
+[Install STAREL](installation.md) · [Run your first comparison](tutorials/compare.md) · [Python API](api/index.md) · [GitHub](https://github.com/Vectigen/starel)
 
 ## One source, two views
 

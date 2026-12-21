@@ -1,8 +1,8 @@
 # Can rotating a blended source improve a temperature estimate?
 
-**Tierra+ · Methods and results · 17 December 2026 · Synthetic study, unreviewed**
+**STAREL · Methods and results · 17 December 2026 · Synthetic study, unreviewed**
 
-[Full results](examples/results/rotation/README.md) · [Explorer](examples/results/rotation/explorer.html) · [Conditional tests](src/tierra_plus/diagnostics/optical.py) · [Reproduction](#reproduce-the-experiments) · [Related research](#what-is-different-here)
+[Full results](examples/results/rotation/README.md) · [Explorer](examples/results/rotation/explorer.html) · [Conditional tests](src/starel/diagnostics/optical.py) · [Reproduction](#reproduce-the-experiments) · [Related research](#what-is-different-here)
 
 See also the [population decision analysis](examples/comparison/README.md) and [test on another group’s simulated spectra](examples/opacity_pairs/README.md).
 

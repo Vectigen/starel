@@ -29,7 +29,7 @@ Keep the model grid fixed. Set the threshold using calibration cases and
 evaluate it on new validation states before opening the observation.
 
 ```bash
-tierra-plus audit --help
+starel audit --help
 ```
 
 Inspect the failure reasons before changing any threshold. A measurement
@@ -38,4 +38,4 @@ A failed validation floor calls for a new study with independent cases.
 Even a successful audit remains conditional on the supplied grid and the
 population represented by validation.
 
-[Audit API](../api/audit.md) · [Recorded cases](https://github.com/Vectigen/tierra-plus/tree/main/examples/results/reliability-audit)
+[Audit API](../api/audit.md) · [Recorded cases](https://github.com/Vectigen/starel/tree/main/examples/results/reliability-audit)

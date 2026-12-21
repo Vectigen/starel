@@ -2,28 +2,28 @@
 
 Use `dynesty` through the optional inference extra. Preserve sample weights when summarising a [retrieval](../tutorials/retrieval.md).
 
-## `tierra_plus.inference.spectral`
+## `starel.inference.spectral`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.inference.spectral
+.. automodule:: starel.inference.spectral
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.inference.base`
+## `starel.inference.base`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.inference.base
+.. automodule:: starel.inference.base
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.inference.nested`
+## `starel.inference.nested`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.inference.nested
+.. automodule:: starel.inference.nested
    :members:
    :undoc-members:
    :show-inheritance:

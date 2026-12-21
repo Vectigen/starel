@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from tierra_plus.forward.opacity import (
+from starel.forward.opacity import (
     get_opacity_model,
     load_opacity_manifest,
     verify_opacity_asset,
 )
-from tierra_plus.models import OpacityModelSpec
+from starel.models import OpacityModelSpec
 
 
 def test_load_opacity_manifest_returns_expected_model() -> None:

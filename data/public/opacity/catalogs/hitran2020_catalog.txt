@@ -1,4 +1,4 @@
-HITRAN2020 public catalog placeholder for Tierra+.
+HITRAN2020 public catalog placeholder for STAREL.
 Source landing page: https://hitran.org/
 Tracked purpose: local manifest verification and loader metadata only.
 Real line-list downloads require user-managed acquisition from the public provider.

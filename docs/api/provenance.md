@@ -2,28 +2,28 @@
 
 Use a byte digest for exact files and a structured digest for configuration values. Record both when replaying a run.
 
-## `tierra_plus.provenance.hash`
+## `starel.provenance.hash`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.provenance.hash
+.. automodule:: starel.provenance.hash
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.provenance.log`
+## `starel.provenance.log`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.provenance.log
+.. automodule:: starel.provenance.log
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-## `tierra_plus.provenance.replay`
+## `starel.provenance.replay`
 
 ```{eval-rst}
-.. automodule:: tierra_plus.provenance.replay
+.. automodule:: starel.provenance.replay
    :members:
    :undoc-members:
    :show-inheritance:

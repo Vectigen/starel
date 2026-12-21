@@ -41,7 +41,7 @@ so it cannot directly measure coverage in this contract
 ## Frozen ingestion
 
 The machine-readable protocol is
-[`examples/configs/sonora-diamondback-photometry-v1.json`](https://github.com/Vectigen/tierra-plus/blob/main/examples/configs/sonora-diamondback-photometry-v1.json).
+[`examples/configs/sonora-diamondback-photometry-v1.json`](https://github.com/Vectigen/starel/blob/main/examples/configs/sonora-diamondback-photometry-v1.json).
 It was frozen before any inference or challenge metric was computed. It pins the
 DOI, CC BY 4.0 license, archive URL, byte count, MD5 from Zenodo, an independent
 SHA-256, the three selected member hashes, table schema, coordinate axes, partition
