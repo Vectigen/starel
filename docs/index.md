@@ -8,6 +8,10 @@ A cooler companion can make a brown dwarf appear colder. A change in the
 instrument can make a single star look like a pair. With `starel` you can
 simulate both effects and measure how often an inference method confuses them.
 
+```bash
+pip install starel
+```
+
 [Install STAREL](installation.md) · [Run your first comparison](tutorials/compare.md) · [Python API](api/index.md) · [GitHub](https://github.com/Vectigen/starel)
 
 ## One source, two views
