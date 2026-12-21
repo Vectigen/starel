@@ -12,6 +12,7 @@ compare
 contamination
 geometry
 rotation
+second-look
 audit
 retrieval
 ```

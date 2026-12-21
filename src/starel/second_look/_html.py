@@ -45,7 +45,7 @@ def _positions(case: dict[str, Any]) -> str:
     for block, row in case["without_block"].items():
         body += (
             f"<tr><th>{escape(block)}</th>"
-            f'<td>{errors["sky"][block]:.10g}</td><td>{errors["detector"][block]:.10g}</td>'
+            f'<td>{errors["sky"][block]:.5g}</td><td>{errors["detector"][block]:.5g}</td>'
             f'<td>{row["outcome"]}</td></tr>'
         )
     return body + "</tbody></table>"
@@ -106,6 +106,7 @@ def render(result: dict[str, Any]) -> str:
         limit = settings["tolerance_mas"]
         intro = (
             f"Hold out one block at a time. Every radial error must be ≤ {limit} mas. "
+            "Tables show rounded errors. "
             "The last column repeats the entire comparison without that block. "
             "A frame preference alone cannot identify a companion."
         )

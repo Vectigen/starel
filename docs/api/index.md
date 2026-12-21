@@ -8,6 +8,7 @@ function or open the {ref}`Python module index <modindex>`.
 :maxdepth: 1
 
 comparison
+second-look
 diagnostics
 audit
 optical

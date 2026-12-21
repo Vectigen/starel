@@ -24,6 +24,13 @@ When the receiver response changed, the same rule flagged 96.5% of single
 stars. [Replay the experiment](tutorials/rotation.md) to trace those rates
 back to the recorded photon counts.
 
+## Revisit an observation
+
+[Second Look](tutorials/second-look.md) checks whether an offset follows
+the sky or detector, bounds the order of a power fade and pointing drift,
+and traces which retrievals fail across conditions. Run one example
+locally and save the report for independent review.
+
 ## Explore the data
 
 {download}`Download the offline comparison tool <../examples/comparison/compare.html>`

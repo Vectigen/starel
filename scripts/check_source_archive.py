@@ -10,6 +10,13 @@ REQUIRED = {
     "examples/opacity_pairs/decisions.csv",
     "examples/comparison/template.csv",
     "src/starel/paired.py",
+    "src/starel/second_look/positions.csv",
+    "src/starel/second_look/timing.csv",
+    "src/starel/second_look/transfer.csv",
+    "src/starel/second_look/report.css",
+    "examples/second_look/worksheet.md",
+    "examples/second_look/replay.py",
+    "examples/results/blend-transfer/decisions.csv",
 }
 
 

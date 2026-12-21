@@ -8,6 +8,7 @@ Each example pairs a scientific question with a calculation you can inspect.
 | Can the star change a transit spectrum? | [Vary spot coverage](tutorials/contamination.md) | [Stellar intensity assumptions](theory/index.md) |
 | Which information comes from the prior? | [Vary spectral overlap](tutorials/geometry.md) | [Controlled study](causal-reliability-protocol.md) |
 | Does a second view help? | [Replay photon counts](tutorials/rotation.md) | [Receiver drift](receiver-stress-design.md) |
+| Do the same predictions succeed? | [Revisit matched trials](tutorials/second-look.md) | [Count lost and gained intervals](https://github.com/Vectigen/starel/tree/main/examples/second_look) |
 | Should a retrieval report a value? | [Interpret an abstention](tutorials/audit.md) | [Cloud challenge](sonora-photometry-protocol.md) |
 | How closely does sampling match an analytic solution? | [Run a retrieval](tutorials/retrieval.md) | [Repeated noise trials](https://github.com/Vectigen/starel/tree/main/examples/results) |
 
