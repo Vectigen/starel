@@ -11,8 +11,8 @@ question that could change your conclusion.
 
 [Noether Labs' Second Look Grants](https://www.noether.one/grants)
 offer in-kind support for telescope archive and optical station work.
-A description of the observations is enough to apply. These checks are
-optional. Use the [one-page worksheet](worksheet.md) to outline the
+Describe your observations, question and planned output in the introduction.
+These checks are optional. Use the [worksheet](worksheet.md) to outline the
 question, then keep the detailed review record locally.
 
 ## Try an example

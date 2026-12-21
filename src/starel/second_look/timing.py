@@ -50,14 +50,14 @@ def _order(records: list[list[str]]) -> dict[str, Any]:
             raise ValueError("Use at most one fade and one drift row per case")
         windows[event] = _window(fields)
 
-    missing = [event for event in _EVENTS if windows.get(event) is None]
+    complete = {event: windows.get(event) for event in _EVENTS}
+    missing = [event for event, bounds in complete.items() if bounds is None]
     result: dict[str, Any] = {
         "decision": "unknown",
         "missing_or_incomplete": missing,
         "window_ms": {
             event: [x / 2 for x in bounds] if bounds is not None else None
-            for event in _EVENTS
-            for bounds in [windows.get(event)]
+            for event, bounds in complete.items()
         },
         "drift_minus_fade_ms": None,
     }

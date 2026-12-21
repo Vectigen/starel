@@ -93,6 +93,24 @@ def test_repeats_cannot_supply_independent_blocks():
         evaluate(rows + ["observation,test,b,v1,90,11,0,1"])
 
 
+def test_frame_at_exact_boundary_and_signed_roll():
+    records = [
+        f"observation,test,b{i},v{i},{angle},{x},0,1"
+        for i, (angle, x) in enumerate(((0, 10), (90, 10), (180, 10), (-90, 12)))
+    ]
+    result = evaluate(records)
+    assert result["worst_mas"]["sky"] == 2
+    assert result["decision"] == "sky"
+    raw = HEADER + "\n".join(records).encode()
+    below = check_positions(raw, tolerance_mas=1.999)["cases"]["test"]
+    assert below["decision"] == "neither"
+
+
+def test_long_invalid_number():
+    with pytest.raises(ValueError, match="decimal"):
+        evaluate(["check,test,b,v,0," + "9" * 8000 + "bad,0,1"])
+
+
 @pytest.mark.parametrize("tolerance", [0, -1, math.inf, math.nan, True])
 def test_tolerance(tolerance):
     with pytest.raises(ValueError):

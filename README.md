@@ -103,7 +103,8 @@ starel second-look positions visits.csv --tolerance-mas 2 --html > visits.html
 Open `visits.html` locally. The
 [review worksheet](https://github.com/Vectigen/starel/blob/main/examples/second_look/worksheet.md)
 is optional for [Second Look Grants](https://www.noether.one/grants).
-An application needs only a description of the data.
+Introduce yourself, describe your data, and explain the question and
+planned publication. Keep the underlying files local.
 
 ## Usage
 

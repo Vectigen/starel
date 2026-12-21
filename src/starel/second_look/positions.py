@@ -22,7 +22,7 @@ class _Visit:
 
 
 def _number(value: str, limit: float) -> float:
-    if not re.fullmatch(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", value):
+    if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", value):
         raise ValueError("Use decimal values for roll and both offsets")
     x = float(value)
     if not abs(x) <= limit:
@@ -46,10 +46,8 @@ def _read_visits(records: list[list[str]]) -> dict[str, _Visit]:
     return visits
 
 
-def _mean(values: list[complex]) -> complex:
-    return complex(math.fsum(v.real for v in values), math.fsum(v.imag for v in values)) / len(
-        values
-    )
+def _sum(values: list[complex]) -> complex:
+    return complex(math.fsum(v.real for v in values), math.fsum(v.imag for v in values))
 
 
 class _Frame:
@@ -57,8 +55,8 @@ class _Frame:
 
     def __init__(self, blocks: dict[str, list[complex]]) -> None:
         self.blocks = blocks
-        self.means = {b: _mean(v) for b, v in blocks.items()}
-        self.total = _mean(list(self.means.values())) * len(blocks)
+        self.means = {b: _sum(v) / len(v) for b, v in blocks.items()}
+        self.total = _sum(list(self.means.values()))
 
     def residuals(self, drop: str | None = None) -> dict[str, float]:
         total = self.total
@@ -114,7 +112,8 @@ def _compare(records: list[list[str]], limit: float) -> dict[str, Any]:
     decision = _outcome(worst["sky"], worst["detector"], limit)
     deletions = {}
     for block in sorted(sky):
-        s, d = (max(frame.residuals(block).values()) for frame in frames.values())
+        s = max(frames["sky"].residuals(block).values())
+        d = max(frames["detector"].residuals(block).values())
         deletions[block] = {"sky_mas": s, "detector_mas": d, "outcome": _outcome(s, d, limit)}
     result.update(
         held_out_mas=errors,

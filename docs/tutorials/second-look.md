@@ -1,18 +1,19 @@
 # Check a result across observations
 
-<a href="../_static/second-look.zip" download>Download the offline kit</a>
-for four reports, their input tables and a review worksheet. Unzip
-the folder and open `index.html`. Reading the examples requires no installation.
+The [documentation home](../index.md) offers a downloadable kit with
+four reports, their input tables and a review worksheet. Unzip the folder
+and open `index.html`. Reading the examples requires no installation.
 
 Choose one check. Run it in a local directory with STAREL 0.2.2 or a
 checkout containing `starel second-look`. Each command prints JSON by
 default. Add `--html` to create a printable report with no network requests.
 The examples below use simulated values.
 
-For [Second Look Grants](https://www.noether.one/grants), a description
-of the data is enough to apply. The {download}`review worksheet <../../examples/second_look/worksheet.md>`
-can help plan an independent check after that. Keep identifying labels,
-logs and unpublished measurements private.
+For [Second Look Grants](https://www.noether.one/grants), introduce
+yourself and describe the data, question and proposed publication.
+Use the {download}`review worksheet <../../examples/second_look/worksheet.md>`
+to plan an independent check. Keep identifying labels, logs and
+unpublished measurements private.
 
 ## Does the offset follow the sky?
 
