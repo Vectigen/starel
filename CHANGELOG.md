@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.2.0 · 22 December 2026 · For review
+
+- Added `starel second-look` for held-out sky and detector positions, event timing bounds and matched changes in interval coverage and acceptance.
+- Added offline HTML reports, JSON replay, packaged CSV examples and an optional worksheet for independent review. The documentation build creates a downloadable teaching kit.
+- Recounted three methods on the existing 1,152 simulated pairs per method. The widened intervals lost 128 successes and gained 127. The existing `compare` output remains unchanged.
+
 ## 0.2.1.0 · 22 December 2026
 
 - Renamed Tierra+ to STAREL. Install the new checkout with `python -m pip install .`, replace `import tierra_plus` with `import starel` and use `starel` in place of `tierra-plus` on the command line.
