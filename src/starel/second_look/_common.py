@@ -49,7 +49,7 @@ def identifier(value: str) -> None:
 
 
 def report(
-    raw: bytes, track: str, kind: str, cases: dict[str, Any], **settings: float
+    raw: bytes, track: str, kind: str, cases: dict[str, Any], **settings: float | str
 ) -> dict[str, Any]:
     return {
         "schema": SCHEMA,
