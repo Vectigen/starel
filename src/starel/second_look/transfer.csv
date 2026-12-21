@@ -1,0 +1,9 @@
+arm,panel,state,draw,truth,estimate,lower,upper,accepted
+fit,stack,cool,1,1000,1000,950,1050,1
+fit,stack,cool,2,1000,1000,950,1050,1
+fit,stack,warm,1,1500,1500,1450,1550,0
+fit,stack,warm,2,1500,1600,1550,1650,1
+fit,exposure,cool,1,1000,1000,950,1050,0
+fit,exposure,cool,2,1000,1100,1050,1150,1
+fit,exposure,warm,1,1500,1500,1450,1550,1
+fit,exposure,warm,2,1500,1500,1450,1550,1

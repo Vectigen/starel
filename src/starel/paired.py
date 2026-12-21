@@ -26,7 +26,9 @@ def _number(text: str, line: int) -> float:
     return float(text)
 
 
-def _read(raw: bytes) -> tuple[dict[Key, Values], list[str], list[str], list[str], int]:
+def _read(
+    raw: bytes, *, single_method: bool = False
+) -> tuple[dict[Key, Values], list[str], list[str], list[str], int]:
     if len(raw) > LIMIT:
         raise ValueError("Maximum file size is 16 MiB")
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
@@ -59,7 +61,9 @@ def _read(raw: bytes) -> tuple[dict[Key, Values], list[str], list[str], list[str
         data[key] = (abs(p - y), covered, accepted - covered, accepted, hi - lo, p)
         arms[arm] = panels[panel] = None
         keys[state].add(draw)
-    if len(panels) != 2 or len(arms) < 2 or len(keys) < 2:
+    if len(panels) != 2 or (len(arms) < 2 and not single_method) or len(keys) < 2:
+        if single_method:
+            raise ValueError("Supply exactly two panels and at least two states")
         raise ValueError("Supply exactly two panels, at least two methods and two states")
     counts = {len(group) for group in keys.values()}
     if len(counts) != 1 or len(data) != len(arms) * 2 * len(keys) * max(counts):

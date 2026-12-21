@@ -81,6 +81,31 @@ To explore the same comparison without Python, download
 open it locally and select **Open predictions** to load the CSV. The
 comparison runs offline.
 
+## Second Look
+
+Test an interpretation before you publish it. In the
+[blend simulations](https://github.com/Vectigen/starel/tree/main/examples/second_look),
+one method went from 914 successful intervals to 913. Matching the
+trials revealed 128 losses and 127 gains. A success requires both
+acceptance and coverage of the known temperature.
+
+Use the [Second Look guide](https://github.com/Vectigen/starel/blob/main/docs/tutorials/second-look.md)
+to compare positions at different camera angles, check whether a fade
+preceded pointing drift or trace individual retrieval failures. From a
+checkout with the new command, try this simulated example offline.
+
+```sh
+python -m pip install .
+starel second-look example positions > visits.csv
+starel second-look positions visits.csv --tolerance-mas 2 --html > visits.html
+```
+
+Open `visits.html` locally. The
+[review worksheet](https://github.com/Vectigen/starel/blob/main/examples/second_look/worksheet.md)
+is optional for [Second Look Grants](https://www.noether.one/grants).
+Introduce yourself, describe your data, and explain the question and
+planned publication. Keep the underlying files local.
+
 ## Usage
 
 ### Data format

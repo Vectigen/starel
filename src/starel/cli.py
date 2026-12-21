@@ -15,6 +15,7 @@ from starel.forward.tierra_wrapper import TierraForwardModel
 from starel.models import AtmosphericState, BackendConfig
 from starel.paired import LIMIT, compare
 from starel.reliability import AuditCriteria, run_reliability_audit, write_audit_report
+from starel.second_look import _cli as second_look
 
 TIERRA_SOURCE_URL = "https://github.com/disruptiveplanets/tierra"
 PETITRADTRANS_SOURCE_URL = "https://gitlab.com/mauricemolli/petitRADTRANS"
@@ -26,6 +27,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="starel")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command")
+
+    second_look.configure(
+        subparsers.add_parser(
+            "second-look", help="Check positions, event timing or paired outcomes."
+        )
+    )
 
     paired = subparsers.add_parser("compare", help="Compare paired predictions in two panels.")
     paired.add_argument("csv", type=Path)
@@ -100,6 +107,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "second-look":
+        return second_look.run(args)
     if args.command == "compare":
         try:
             with args.csv.open("rb") as src:

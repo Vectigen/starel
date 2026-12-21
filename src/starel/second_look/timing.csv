@@ -1,0 +1,11 @@
+kind,case,event,last_clear_ms,first_changed_ms,stamp,duration_ms,correction_ms,error_ms
+simulation,clean,fade,90,95,start,2,0,1
+simulation,clean,drift,110,115,start,2,0,1
+simulation,clock,fade,90,95,start,2,50,1
+simulation,clock,drift,110,115,start,2,0,1
+simulation,uncertain,fade,90,95,mid,5,0,10
+simulation,uncertain,drift,110,115,end,4,0,10
+simulation,touch,fade,0,5,start,3,0,0
+simulation,touch,drift,8,10,start,1,0,0
+simulation,gap,fade,90,95,start,2,0,1
+simulation,gap,drift,,115,start,2,0,1
