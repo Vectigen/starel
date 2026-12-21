@@ -6,13 +6,13 @@ observation, including those the pipeline would reject.
 
 ## Match observations
 
-Open {download}`template.csv <../../examples/comparison/template.csv>`.
+Save {download}`template.csv <../../examples/comparison/template.csv>` in your working directory.
 The eight rows cross two methods with two states and two conditions.
 Each state has one draw. A draw identifies a simulated observation, while
 posterior samples describe uncertainty about that observation.
 
 ```bash
-starel compare examples/comparison/template.csv \
+starel compare template.csv \
   --baseline A --candidate B --second noisy --fraction 0.25
 ```
 
@@ -22,7 +22,7 @@ starel compare examples/comparison/template.csv \
 from pathlib import Path
 from starel.paired import compare
 
-raw = Path("examples/comparison/template.csv").read_bytes()
+raw = Path("template.csv").read_bytes()
 for fraction in (0, 0.25, 1 / 3, 0.5, 1):
     result = compare(raw, baseline="A", candidate="B",
                      second="noisy", fraction=fraction)
