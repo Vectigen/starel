@@ -1,36 +1,91 @@
-# STAREL
+<p align="center">
+  <a href="https://starel.readthedocs.io/en/latest/">
+    <img src="https://raw.githubusercontent.com/Vectigen/.github/c5b789f4738ecdc32a490fdce5cf47005f55c60b/assets/starel.png" alt="STAREL" width="100%">
+  </a>
+</p>
+
+<p align="center"><strong>Test what a spectrum can tell you about a star or planet.</strong></p>
+
+<p align="center">
+  <a href="#quick-start">Quick&nbsp;start</a> &nbsp;·&nbsp;
+  <a href="https://starel.readthedocs.io/en/latest/tutorials/index.html">Tutorials</a> &nbsp;·&nbsp;
+  <a href="https://starel.readthedocs.io/en/latest/examples.html">Examples</a> &nbsp;·&nbsp;
+  <a href="https://starel.readthedocs.io/en/latest/api/index.html">API</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Vectigen/starel/blob/main/RESEARCH.md">Research&nbsp;report</a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/starel/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/starel?color=434343"></a>
+  <a href="https://github.com/Vectigen/starel/actions/workflows/ci.yml"><img alt="Workflow status" src="https://github.com/Vectigen/starel/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://starel.readthedocs.io/en/latest/"><img alt="Documentation" src="https://readthedocs.org/projects/starel/badge/?version=latest"></a>
+</p>
 
 **STAREL** (**St**ellar and **A**tmospheric **R**etrieval **E**valuation **L**ibrary)
-is a Python package for testing how reliably astronomers can infer the
-properties of stars and exoplanet atmospheres from spectra.
+is a Python package for testing how reliably astronomers can infer temperature and composition from spectra.
 
-The library provides tools for Bayesian inference, spectral model comparison
-and the evaluation of retrieval uncertainties. In simulations, you can hold
-the source fixed and measure how much the inferred temperature or composition
-changes with light from an unresolved companion, molecular opacity assumptions,
-clouds, instrumental noise or incomplete wavelength coverage.
+In a simulation you can observe the same star twice, add light from a faint companion to one observation and measure how far the inferred temperature moves. STAREL pairs the observations so you can see which estimates improve, which fail and which uncertainty intervals still contain the truth.
 
-STAREL includes experiments with synthetic spectra and published atmosphere
-grids. The [WASP-39b example](https://github.com/Vectigen/starel/blob/main/examples/results/wasp39-prism/README.md)
-compares a published atmospheric template with a flat spectrum using transit
-observations from the James Webb Space Telescope.
-
-[Quick start](#quick-start) · [Tutorials](https://starel.readthedocs.io/en/latest/tutorials/index.html) · [Examples](https://starel.readthedocs.io/en/latest/examples.html) · [API reference](https://starel.readthedocs.io/en/latest/api/index.html) · [Research report](https://github.com/Vectigen/starel/blob/main/RESEARCH.md)
-
-[![CI](https://github.com/Vectigen/starel/actions/workflows/ci.yml/badge.svg)](https://github.com/Vectigen/starel/actions/workflows/ci.yml)
-[![Documentation](https://readthedocs.org/projects/starel/badge/?version=latest)](https://starel.readthedocs.io/en/latest/)
+- [Compare two retrieval methods](#quick-start) on eight predictions.
+- [Audit individual failures](#second-look) when the success rate barely changes.
+- [Fit a JWST spectrum](https://github.com/Vectigen/starel/blob/main/examples/results/wasp39-prism/README.md) of WASP-39b with a published atmospheric template and a constant transit depth.
 
 ## Installation
 
-Use Python 3.11 or later. In a virtual environment, install [STAREL from PyPI](https://pypi.org/project/starel/) and check the command line.
+Install [STAREL from PyPI](https://pypi.org/project/starel/) in a Python 3.11 or newer virtual environment.
 
 ```bash
 pip install starel
 starel --version
 ```
 
-Use `import starel` in Python. The core package requires NumPy.
-For nested sampling with dynesty, run `pip install "starel[inference]"`.
+Use `import starel` in Python. The core package requires NumPy. For Bayesian inference with dynesty, install `pip install "starel[inference]"`. For the full set of research scripts and spectra, use the [development installation](#development-installation).
+
+## Quick start
+
+**Which method would you use if one in four observations were noisy?** In the [example CSV](https://github.com/Vectigen/starel/blob/main/examples/comparison/template.csv), two methods estimate the same two states under clean and noisy conditions.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Vectigen/starel/v0.2.2/examples/comparison/template.csv
+starel compare template.csv \
+  --baseline A --candidate B --second noisy --fraction 0.25
+```
+
+The command prints JSON. Compare `mixed.mae` with `mean_paired_change`
+for each method.
+
+| Method | Mean absolute error | Mean change between conditions |
+| --- | ---: | ---: |
+| A | 0.50 | 2.00 |
+| B | 0.75 | 1.00 |
+
+**A is more accurate when one observation in four is noisy.** B’s estimates move half as much when noise is added. Try `--fraction 0.5` to reverse the ranking. The two methods tie when
+one third of observations are noisy.
+
+To explore the same comparison without Python, download
+[compare.html](https://github.com/Vectigen/starel/raw/main/examples/comparison/compare.html),
+open it locally and select **Open predictions** to load the CSV. The
+comparison runs offline.
+
+## Second Look
+
+In [1,152 paired simulations](https://github.com/Vectigen/starel/tree/main/examples/second_look), adding light from a companion took one method from **914 successful intervals to 913**. A success means the method accepted the interval and it contained the true primary temperature.
+
+| Kept a success | Lost a success | Gained a success |
+| ---: | ---: | ---: |
+| 786 | 128 | 127 |
+
+The total changed by one. The outcome changed in **255 trials**. Of the 128 losses, 116 were rejections and 12 were accepted intervals that missed the truth.
+
+The [Second Look guide](https://github.com/Vectigen/starel/blob/main/docs/tutorials/second-look.md) covers paired predictions, event timing and astrometry. To try the astrometry example, use STAREL 0.2.2 or later in an empty directory. These commands create a simulated table and a local HTML report.
+
+```sh
+starel second-look example positions > visits.csv
+starel second-look positions visits.csv --tolerance-mas 2 --html > visits.html
+```
+
+Open `visits.html` to see whether a faint source stays fixed on the sky as the camera rotates. The [review worksheet](https://github.com/Vectigen/starel/blob/main/examples/second_look/worksheet.md) is optional for [Second Look Grants](https://www.noether.one/grants). Introduce yourself, describe your data and explain the question and planned publication. Keep the underlying files local.
+
+## Usage
 
 ### Development installation
 
@@ -50,63 +105,6 @@ uv run pytest -q
 
 With this installation, prefix commands with `uv run`, for example
 `uv run starel --help`.
-
-## Quick start
-
-Compare two methods on the [eight-row example](https://github.com/Vectigen/starel/blob/main/examples/comparison/template.csv).
-Each method predicts the same two states under clean and noisy conditions.
-Suppose one in four observations will be noisy. Download the CSV into your
-working directory and run the comparison.
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/Vectigen/starel/v0.2.1/examples/comparison/template.csv
-starel compare template.csv \
-  --baseline A --candidate B --second noisy --fraction 0.25
-```
-
-The command prints JSON. Compare `mixed.mae` with `mean_paired_change`
-for each method.
-
-| Method | Mean absolute error | Mean change between conditions |
-| --- | ---: | ---: |
-| A | 0.50 | 2.00 |
-| B | 0.75 | 1.00 |
-
-B moves half as much when noise is added, yet A is more accurate at this
-mix. Try `--fraction 0.5` to reverse the ranking. The two methods tie when
-one third of observations are noisy.
-
-To explore the same comparison without Python, download
-[compare.html](https://github.com/Vectigen/starel/raw/main/examples/comparison/compare.html),
-open it locally and select **Open predictions** to load the CSV. The
-comparison runs offline.
-
-## Second Look
-
-Test an interpretation before you publish it. In the
-[blend simulations](https://github.com/Vectigen/starel/tree/main/examples/second_look),
-one method went from 914 successful intervals to 913. Matching the
-trials revealed 128 losses and 127 gains. A success requires both
-acceptance and coverage of the known temperature.
-
-Use the [Second Look guide](https://github.com/Vectigen/starel/blob/main/docs/tutorials/second-look.md)
-to compare positions at different camera angles, check whether a fade
-preceded pointing drift or trace individual retrieval failures. From a
-checkout with the new command, try this simulated example offline.
-
-```sh
-python -m pip install .
-starel second-look example positions > visits.csv
-starel second-look positions visits.csv --tolerance-mas 2 --html > visits.html
-```
-
-Open `visits.html` locally. The
-[review worksheet](https://github.com/Vectigen/starel/blob/main/examples/second_look/worksheet.md)
-is optional for [Second Look Grants](https://www.noether.one/grants).
-Introduce yourself, describe your data, and explain the question and
-planned publication. Keep the underlying files local.
-
-## Usage
 
 ### Data format
 
